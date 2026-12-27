@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NFFP SYSTEMS // ARTIFACT &amp; NODE ALLOCATION</title>
+<meta name="description" content="NFFP SYSTEMS Drop 001 (01/50–50/50) & Genesis 3D Access Nodes. 01 Garment = 01 Access Node. Rabat–Salé (34.02° N, 6.84° W)." />
+<link rel="icon" type="image/png" href="./logo.png" />
+<style>
+  :root {
+    --void: #08080A;
+    --panel: #0B0C0F;
+    --white: #F2F2F2;
+    --chrome: #C8CCD0;
+    --gray: #6E7278;
+    --line: rgba(200, 204, 208, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--void);
+    color: var(--white);
+    font-family: "JetBrains Mono", "Space Mono", "Courier New", monospace;
+    line-height: 1.55;
+    overflow-x: hidden;
+    padding: 24px 18px;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(200, 204, 208, 0.09), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  }
+  .hud-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    position: relative;
+    padding: 28px 24px;
+  }
+  .bracket {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--chrome);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .b-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .b-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .b-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .b-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .nav-group { display: flex; align-items: center; gap: 14px; }
+  .nav-link {
+    color: var(--chrome);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .nav-link:hover { border-color: var(--white); color: var(--white); }
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 9px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.2s ease;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    border-color: var(--white);
+    color: var(--void);
+    background: var(--white);
+    font-weight: 700;
+  }
+  .header-block {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .mini-logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 24px rgba(200, 204, 208, 0.15);
+  }
+  .mini-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+  .page-title {
+    font-size: clamp(20px, 3.6vw, 30px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C8CCD0 65%, #7C8087 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .page-sub {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--chrome);
+    text-transform: uppercase;
+  }
+  .artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 780px) { .artifact-grid { grid-template-columns: 1fr; } }
+  .artifact-card {
+    border: 1px solid rgba(242, 242, 242, 0.28);
+    background: linear-gradient(160deg, rgba(200,204,208,0.05), rgba(8,8,10,0.95));
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .card-preview {
+    border: 1px solid var(--line);
+    background: #050507;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+    text-align: center;
+    padding: 12px;
+  }
+  .card-preview img {
+    max-height: 120px;
+    max-width: 120px;
+    object-fit: contain;
+    mix-blend-mode: lighten;
+    margin-bottom: 8px;
+  }
+  .preview-stamp {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .artifact-title {
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .artifact-desc {
+    font-family: "Inter", -apple-system, sans-serif;
+    font-size: 13px;
+    color: #C4C8D0;
+    margin-bottom: 14px;
+  }
+  .spec-list {
+    list-style: none;
+    font-size: 11px;
+    color: var(--chrome);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-bottom: 18px;
+  }
+  .spec-list li { margin-bottom: 5px; }
+  .spec-list li::before { content: "// "; color: var(--gray); }
+  .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+  .cta-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid var(--chrome);
+    padding: 13px 14px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .cta-btn.primary {
+    background: var(--white);
+    color: var(--void);
+    font-weight: 700;
+  }
+  .cta-btn:hover { background: var(--chrome); color: var(--void); }
+  .protocol-banner {
+    border: 1px solid var(--line);
+    background: #070709;
+    padding: 18px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: center;
+  }
+  @media (max-width: 720px) { .protocol-banner { grid-template-columns: 1fr; } }
+  .proto-cell-title { font-size: 11px; color: var(--white); letter-spacing: 0.14em; margin-bottom: 4px; text-transform: uppercase; }
+  .proto-cell-sub { font-size: 11px; color: var(--gray); }
+  .copy-feedback { text-align: center; font-size: 11px; color: var(--chrome); letter-spacing: 0.12em; min-height: 18px; margin-bottom: 12px; }
+  .footer-bar {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .footer-links a { color: var(--chrome); text-decoration: none; margin-left: 12px; }
+  .footer-links a:hover { color: var(--white); }
+</style>
+</head>
+<body>
+<div class="hud-shell">
+  <span class="bracket b-tl"></span>
+  <span class="bracket b-tr"></span>
+  <span class="bracket b-bl"></span>
+  <span class="bracket b-br"></span>
+
+  <div class="top-bar">
+    <div class="nav-group">
+      <a class="nav-link" href="./index.html">&lt;- PORTAL</a>
+      <span>ARTIFACTS // 34.02° N, 6.84° W</span>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+    </div>
+  </div>
+
+  <div class="header-block">
+    <div class="mini-logo">
+      <img src="./logo.png" alt="NFFP SYSTEMS Emblem" />
+    </div>
+    <h1 class="page-title" data-en="ARTIFACT &amp; NODE ALLOCATION" data-fr="ALLOCATION ARTEFACTS &amp; NŒUDS">
+      ARTIFACT &amp; NODE ALLOCATION
+    </h1>
+    <div class="page-sub" data-en="01 GARMENT = 01 ACCESS NODE // STRICTLY 50/50" data-fr="01 VÊTEMENT = 01 NŒUD D'ACCÈS // STRICTEMENT 50/50">
+      01 GARMENT = 01 ACCESS NODE // STRICTLY 50/50
+    </div>
+  </div>
+
+  <div class="artifact-grid">
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 01 // PHYSICAL</span>
+          <span>EDITION: 01/50 — 50/50</span>
+        </div>
+        <div class="card-preview">
+          <img src="./logo.png" alt="Drop 001 Emblem" />
+          <div class="preview-stamp">SERIALIZED TAG // 01/50–50/50 // RABAT–SALÉ</div>
+        </div>
+        <h2 class="artifact-title" data-en="DROP 001 // HEAVYWEIGHT NODE GARMENT" data-fr="DROP 001 // PIÈCE NODE HEAVYWEIGHT">
+          DROP 001 // HEAVYWEIGHT NODE GARMENT
+        </h2>
+        <p class="artifact-desc"
+           data-en="Not retail merch. Each individually numbered heavyweight garment acts as a physical key granting verified entry to closed-door rooms and unlisted sound transmissions."
+           data-fr="Pas du merch commercial. Chaque pièce heavyweight numérotée sert de clé physique donnant accès aux salles privées et transmissions sonores non listées.">
+          Not retail merch. Each individually numbered heavyweight garment acts as a physical key granting verified entry to closed-door rooms and unlisted sound transmissions.
+        </p>
+        <ul class="spec-list">
+          <li>INDIVIDUALLY NUMBERED CHASSIS (01/50 TO 50/50)</li>
+          <li>INCLUDES VERIFIED ACCESS NODE PASS FOR PRIVATE ROOMS</li>
+          <li>LOCAL HANDOFF IN RABAT–SALÉ OR TRACKED DISPATCH</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn primary" href="mailto:artifacts@nffp-systems.xyz?subject=DROP%20001%20NODE%20ALLOCATION%20REQUEST"
+           data-en="REQUEST SERIAL ALLOCATION ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"
+           data-fr="DEMANDER UN NUMÉRO ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ">
+          REQUEST SERIAL ALLOCATION ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </a>
+        <a class="cta-btn" href="https://instagram.com" target="_blank" rel="noopener"
+           data-en="VERIFY AVAILABILITY VIA DM @NFFP.SYSTEMS"
+           data-fr="VÉRIFIER DISPONIBILITÉ VIA DM @NFFP.SYSTEMS">
+          VERIFY AVAILABILITY VIA DM @NFFP.SYSTEMS
+        </a>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 02 // DIGITAL + XR</span>
+          <span>SUPPLY: 50 NODES ONLY</span>
+        </div>
+        <div class="card-preview">
+          <img src="./logo.png" alt="Genesis 3D Access Node" />
+          <div class="preview-stamp">ERC-1155 // BASE &amp; POLYGON // 3D + AUDIO KEY</div>
+        </div>
+        <h2 class="artifact-title" data-en="GENESIS ACCESS NODE (50/50 TOKEN)" data-fr="NŒUD D'ACCÈS GENESIS (JETON 50/50)">
+          GENESIS ACCESS NODE (50/50 TOKEN)
+        </h2>
+        <p class="artifact-desc"
+           data-en="Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Drop 001 clearance."
+           data-fr="Clé d'accès cryptographique sur Base / Polygon associant l'emblème 3D chrome liquide aux archives audio privées et à la priorité Drop 001.">
+          Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Drop 001 clearance.
+        </p>
+        <ul class="spec-list">
+          <li>01 TOKEN = 01 ACCESS NODE (HARD-CAPPED AT 50)</li>
+          <li>UNLOCKS UNLISTED TRANSMISSIONS &amp; SPATIAL/AR ROOMS</li>
+          <li>LOW-GAS EVM DEPLOYMENT (BASE / POLYGON)</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn primary" href="https://github.com" target="_blank" rel="noopener"
+           data-en="INSPECT V1 CONTRACT &amp; MINT PORTAL"
+           data-fr="VOIR CONTRAT V1 &amp; PORTAIL MINT">
+          INSPECT V1 CONTRACT &amp; MINT PORTAL
+        </a>
+        <button class="cta-btn" onclick="copyArtifactsMail()"
+                data-en="COPY ARTIFACTS@NFFP-SYSTEMS.XYZ"
+                data-fr="COPIER ARTIFACTS@NFFP-SYSTEMS.XYZ">
+          COPY ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="protocol-banner">
+    <div>
+      <div class="proto-cell-title">ZERO RESTOCKS</div>
+      <div class="proto-cell-sub">ONCE 50/50 LOCKS, THE ARCHIVE SEALS PERMANENTLY</div>
+    </div>
+    <div>
+      <div class="proto-cell-title">NO SPECTATORS</div>
+      <div class="proto-cell-sub">EVERY ARTIFACT CARRIES ACTIVE FLOOR CLEARANCE</div>
+    </div>
+    <div>
+      <div class="proto-cell-title">DIRECT DESK</div>
+      <div class="proto-cell-sub">ARTIFACTS@NFFP-SYSTEMS.XYZ</div>
+    </div>
+  </div>
+
+  <div class="copy-feedback" id="copy-feedback"></div>
+
+  <div class="footer-bar">
+    <div>NFFP-SYSTEMS.XYZ // NOTHING IS LISTED.</div>
+    <div class="footer-links">
+      <a href="./index.html">PORTAL</a>
+      <a href="https://micro.page" target="_blank" rel="noopener">HUB</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setLang(lang) {
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+  }
+
+  function copyArtifactsMail() {
+    navigator.clipboard.writeText("artifacts@nffp-systems.xyz").then(() => {
+      document.getElementById("copy-feedback").textContent =
+        "COPIED: artifacts@nffp-systems.xyz // INCLUDE PREFERRED SERIAL (01–50) & CITY";
+    });
+  }
+</script>
+</body>
+</html>
+
+  
