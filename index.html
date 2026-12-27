@@ -15,13 +15,7 @@
     --gray: #6E7278;
     --line: rgba(200, 204, 208, 0.22);
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background-color: var(--void);
     color: var(--white);
@@ -33,7 +27,6 @@
       radial-gradient(circle at 50% 0%, rgba(200, 204, 208, 0.09), transparent 60%),
       repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
   }
-
   .hud-shell {
     max-width: 1080px;
     margin: 0 auto;
@@ -42,7 +35,6 @@
     position: relative;
     padding: 28px 24px;
   }
-
   .bracket {
     position: absolute;
     width: 18px;
@@ -55,7 +47,6 @@
   .b-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
   .b-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
   .b-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-
   .top-bar {
     display: flex;
     flex-wrap: wrap;
@@ -70,7 +61,6 @@
     margin-bottom: 24px;
     text-transform: uppercase;
   }
-
   .status-dot {
     display: inline-block;
     width: 7px;
@@ -81,17 +71,8 @@
     box-shadow: 0 0 8px var(--white);
     animation: pulse 2s infinite;
   }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  .lang-switch {
-    display: flex;
-    gap: 6px;
-  }
-
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .lang-switch { display: flex; gap: 6px; }
   .lang-btn {
     background: transparent;
     border: 1px solid var(--line);
@@ -103,21 +84,18 @@
     letter-spacing: 0.1em;
     transition: all 0.2s ease;
   }
-
   .lang-btn.active, .lang-btn:hover {
     border-color: var(--white);
     color: var(--void);
     background: var(--white);
     font-weight: 700;
   }
-
   .hero {
     text-align: center;
     padding: 12px 10px 28px;
     border-bottom: 1px solid var(--line);
     position: relative;
   }
-
   .logo-frame {
     width: 196px;
     height: 196px;
@@ -130,7 +108,6 @@
     border-radius: 50%;
     box-shadow: 0 0 36px rgba(200, 204, 208, 0.16);
   }
-
   .logo-frame img {
     width: 100%;
     height: 100%;
@@ -139,7 +116,6 @@
     display: block;
     mix-blend-mode: lighten;
   }
-
   .hero-title {
     font-size: clamp(22px, 4vw, 34px);
     letter-spacing: 0.18em;
@@ -149,7 +125,6 @@
     -webkit-text-fill-color: transparent;
     margin-bottom: 10px;
   }
-
   .hero-sub {
     font-size: 12px;
     letter-spacing: 0.16em;
@@ -157,7 +132,6 @@
     text-transform: uppercase;
     margin-bottom: 16px;
   }
-
   .manifesto-copy {
     max-width: 720px;
     margin: 0 auto;
@@ -165,7 +139,6 @@
     font-size: 14px;
     color: #D2D5DA;
   }
-
   .divider {
     display: flex;
     align-items: center;
@@ -176,13 +149,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  .divider span.line {
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-    margin: 0 10px;
-  }
-
+  .divider span.line { flex: 1; height: 1px; background: var(--line); margin: 0 10px; }
   .tx-box {
     border: 1px solid rgba(242, 242, 242, 0.35);
     background: linear-gradient(135deg, rgba(200,204,208,0.06), rgba(8,8,10,0.9));
@@ -193,224 +160,50 @@
     gap: 20px;
     align-items: center;
   }
-
-  @media (max-width: 720px) {
-    .tx-box { grid-template-columns: 1fr; }
-  }
-
-  .tx-tag {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .tx-title {
-    font-size: 18px;
-    letter-spacing: 0.12em;
-    color: var(--white);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .tx-rules {
-    font-size: 12px;
-    color: var(--chrome);
-    list-style: none;
-  }
-
-  .tx-rules li {
-    margin-bottom: 4px;
-  }
-
-  .tx-rules li::before {
-    content: "+ ";
-    color: var(--gray);
-  }
-
-  .countdown-panel {
-    border: 1px solid var(--line);
-    padding: 14px;
-    text-align: center;
-    background: #070709;
-  }
-
-  .countdown-label {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: var(--gray);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-  }
-
-  .countdown-timer {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--white);
-  }
-
-  .tally-badge {
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--chrome);
-    letter-spacing: 0.14em;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 780px) {
-    .grid-3 { grid-template-columns: 1fr; }
-  }
-
-  .node-card {
-    border: 1px solid var(--line);
-    padding: 18px;
-    background: rgba(8, 8, 10, 0.7);
-    transition: border-color 0.25s ease;
-  }
-
-  .node-card:hover {
-    border-color: var(--white);
-  }
-
-  .node-index {
-    font-size: 11px;
-    color: var(--gray);
-    letter-spacing: 0.14em;
-    margin-bottom: 6px;
-  }
-
-  .node-title {
-    font-size: 14px;
-    letter-spacing: 0.12em;
-    color: var(--white);
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .node-desc {
-    font-family: "Inter", sans-serif;
-    font-size: 13px;
-    color: #B4B8C0;
-  }
-
-  .dept-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 780px) {
-    .dept-grid { grid-template-columns: 1fr; }
-  }
-
-  .dept-item {
-    border: 1px solid var(--line);
-    padding: 10px 12px;
-    font-size: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    background: #08080A;
-  }
-
-  .dept-label {
-    color: var(--gray);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .dept-mail {
-    color: var(--white);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-  }
-
-  .dept-mail:hover {
-    text-decoration: underline;
-  }
-
-  .cta-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
-  @media (max-width: 680px) {
-    .cta-grid { grid-template-columns: 1fr; }
-  }
-
+  @media (max-width: 720px) { .tx-box { grid-template-columns: 1fr; } }
+  .tx-tag { font-size: 11px; color: var(--gray); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+  .tx-title { font-size: 18px; letter-spacing: 0.12em; color: var(--white); text-transform: uppercase; margin-bottom: 8px; }
+  .tx-rules { font-size: 12px; color: var(--chrome); list-style: none; }
+  .tx-rules li { margin-bottom: 4px; }
+  .tx-rules li::before { content: "+ "; color: var(--gray); }
+  .countdown-panel { border: 1px solid var(--line); padding: 14px; text-align: center; background: #070709; }
+  .countdown-label { font-size: 10px; letter-spacing: 0.16em; color: var(--gray); margin-bottom: 6px; text-transform: uppercase; }
+  .countdown-timer { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--white); }
+  .tally-badge { margin-top: 8px; font-size: 11px; color: var(--chrome); letter-spacing: 0.14em; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 780px) { .grid-3 { grid-template-columns: 1fr; } }
+  .node-card { border: 1px solid var(--line); padding: 18px; background: rgba(8, 8, 10, 0.7); transition: border-color 0.25s ease; }
+  .node-card:hover { border-color: var(--white); }
+  .node-index { font-size: 11px; color: var(--gray); letter-spacing: 0.14em; margin-bottom: 6px; }
+  .node-title { font-size: 14px; letter-spacing: 0.12em; color: var(--white); text-transform: uppercase; margin-bottom: 8px; }
+  .node-desc { font-family: "Inter", sans-serif; font-size: 13px; color: #B4B8C0; }
+  .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+  @media (max-width: 780px) { .dept-grid { grid-template-columns: 1fr; } }
+  .dept-item { border: 1px solid var(--line); padding: 10px 12px; font-size: 11px; display: flex; flex-direction: column; gap: 3px; background: #08080A; }
+  .dept-label { color: var(--gray); letter-spacing: 0.12em; text-transform: uppercase; }
+  .dept-mail { color: var(--white); text-decoration: none; letter-spacing: 0.04em; }
+  .dept-mail:hover { text-decoration: underline; }
+  .cta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 680px) { .cta-grid { grid-template-columns: 1fr; } }
   .cta-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    border: 1px solid var(--chrome);
-    padding: 14px 16px;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--white);
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.2s ease;
+    display: block; text-align: center; text-decoration: none;
+    border: 1px solid var(--chrome); padding: 14px 16px; font-size: 12px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--white);
+    background: transparent; cursor: pointer; font-family: inherit; transition: all 0.2s ease;
   }
-
-  .cta-btn.primary {
-    background: var(--white);
-    color: var(--void);
-    font-weight: 700;
-  }
-
-  .cta-btn:hover {
-    background: var(--chrome);
-    color: var(--void);
-  }
-
-  .copy-feedback {
-    text-align: center;
-    font-size: 11px;
-    color: var(--chrome);
-    letter-spacing: 0.12em;
-    min-height: 18px;
-    margin-bottom: 12px;
-  }
-
+  .cta-btn.primary { background: var(--white); color: var(--void); font-weight: 700; }
+  .cta-btn:hover { background: var(--chrome); color: var(--void); }
+  .copy-feedback { text-align: center; font-size: 11px; color: var(--chrome); letter-spacing: 0.12em; min-height: 18px; margin-bottom: 12px; }
   .footer-bar {
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--gray);
-    text-transform: uppercase;
+    border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; gap: 10px; font-size: 10px; letter-spacing: 0.14em;
+    color: var(--gray); text-transform: uppercase;
   }
-
-  .footer-links a {
-    color: var(--chrome);
-    text-decoration: none;
-    margin-left: 12px;
-  }
-
-  .footer-links a:hover {
-    color: var(--white);
-  }
+  .footer-links a { color: var(--chrome); text-decoration: none; margin-left: 12px; }
+  .footer-links a:hover { color: var(--white); }
 </style>
 </head>
 <body>
-
 <div class="hud-shell">
   <span class="bracket b-tl"></span>
   <span class="bracket b-tr"></span>
@@ -425,7 +218,7 @@
     </div>
   </div>
 
-  <section class="hero">
+  <div class="hero">
     <div class="logo-frame">
       <img src="./logo.png" alt="NFFP SYSTEMS Liquid Chrome Emblem" />
     </div>
@@ -435,3 +228,174 @@
     </div>
     <p class="manifesto-copy"
        data-en="Not a club. Not a retail brand. An independent sound, hardware, and spatial/AR ecosystem operating out of Rabat–Salé. No spectators—everyone involved builds sound, visuals, hardware, or 3D/AR, or steps inside as a verified node."
+       data-fr="Pas un club. Pas une marque commerciale. Un écosystème indépendant dédié au son, au hardware et au spatial/AR basé à Rabat–Salé. Aucun spectateur — chaque membre crée du son, des visuels, du hardware ou de la 3D/AR, ou entre comme nœud vérifié.">
+      Not a club. Not a retail brand. An independent sound, hardware, and spatial/AR ecosystem operating out of Rabat–Salé. No spectators—everyone involved builds sound, visuals, hardware, or 3D/AR, or steps inside as a verified node.
+    </p>
+  </div>
+
+  <div class="divider">
+    <span>+</span><span class="line"></span><span>SYSTEM PROTOCOL // 50/50</span><span class="line"></span><span>+</span>
+  </div>
+
+  <div class="tx-box">
+    <div>
+      <div class="tx-tag" data-en="01 // LAUNCH TRANSMISSION — 31.12.26" data-fr="01 // TRANSMISSION DE LANCEMENT — 31.12.26">
+        01 // LAUNCH TRANSMISSION — 31.12.26
+      </div>
+      <h2 class="tx-title" data-en="PRIVATE ROOM // CAPPED CAPACITY" data-fr="SALLE PRIVÉE // CAPACITÉ LIMITÉE">
+        PRIVATE ROOM // CAPPED CAPACITY
+      </h2>
+      <ul class="tx-rules" id="tx-rules-list">
+        <li>50 NODES ONLY (<s>||||</s> <s>||||</s> 50/50)</li>
+        <li>ZERO DOOR SALES — COORDINATES REVEALED POST-CLEARANCE</li>
+        <li>NO CAMERAS ON THE FLOOR — UNLISTED AUDIO TRANSMISSIONS</li>
+      </ul>
+    </div>
+    <div class="countdown-panel">
+      <div class="countdown-label" data-en="SIGNAL LOCK // 31.12.26 22:00 WET" data-fr="VERROUILLAGE SIGNAL // 31.12.26 22:00 WET">
+        SIGNAL LOCK // 31.12.26 22:00 WET
+      </div>
+      <div class="countdown-timer" id="countdown">--D --H --M --S</div>
+      <div class="tally-badge">01 GARMENT = 01 ACCESS NODE</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="node-card">
+      <div class="node-index">MODULE 01 // AUDIO</div>
+      <h3 class="node-title" data-en="UNLISTED TRANSMISSIONS" data-fr="TRANSMISSIONS NON LISTÉES">UNLISTED TRANSMISSIONS</h3>
+      <p class="node-desc"
+         data-en="Nocturnal hardware sets, industrial electronic releases, and private room acoustics engineered for raw physical presence."
+         data-fr="Sets hardware nocturnes, sorties électroniques industrielles et acoustique de salle privée conçus pour une présence brute.">
+        Nocturnal hardware sets, industrial electronic releases, and private room acoustics engineered for raw physical presence.
+      </p>
+    </div>
+    <div class="node-card">
+      <div class="node-index">MODULE 02 // ARTIFACTS</div>
+      <h3 class="node-title" data-en="DROP 001 ACCESS NODES" data-fr="DROP 001 NŒUDS D'ACCÈS">DROP 001 ACCESS NODES</h3>
+      <p class="node-desc"
+         data-en="50 numbered physical garments (01/50–50/50) functioning as physical access keys to unlisted sound logs and closed-door sessions."
+         data-fr="50 pièces physiques numérotées (01/50–50/50) servant de clés d'accès physiques aux archives sonores et sessions privées.">
+        50 numbered physical garments (01/50–50/50) functioning as physical access keys to unlisted sound logs and closed-door sessions.
+      </p>
+    </div>
+    <div class="node-card">
+      <div class="node-index">MODULE 03 // SPATIAL</div>
+      <h3 class="node-title" data-en="3D / AR ARCHITECTURE" data-fr="ARCHITECTURE 3D / AR">3D / AR ARCHITECTURE</h3>
+      <p class="node-desc"
+         data-en="Open-source Web 3.0 infrastructure, interactive VR/AR character assets, and liquid-chrome visual systems."
+         data-fr="Infrastructure Web 3.0 open-source, personnages interactifs VR/AR et systèmes visuels chrome liquide.">
+        Open-source Web 3.0 infrastructure, interactive VR/AR character assets, and liquid-chrome visual systems.
+      </p>
+    </div>
+  </div>
+
+  <div class="divider">
+    <span>+</span><span class="line"></span><span>DEPARTMENT ROUTING // @NFFP-SYSTEMS.XYZ</span><span class="line"></span><span>+</span>
+  </div>
+
+  <div class="dept-grid">
+    <div class="dept-item">
+      <span class="dept-label">01 // GENERAL SIGNAL</span>
+      <a class="dept-mail" href="mailto:signal@nffp-systems.xyz">signal@nffp-systems.xyz</a>
+    </div>
+    <div class="dept-item">
+      <span class="dept-label">02 // VENUES &amp; BOOKINGS</span>
+      <a class="dept-mail" href="mailto:bookings@nffp-systems.xyz">bookings@nffp-systems.xyz</a>
+    </div>
+    <div class="dept-item">
+      <span class="dept-label">03 // ARTIST &amp; NODE INTAKE</span>
+      <a class="dept-mail" href="mailto:nodes@nffp-systems.xyz">nodes@nffp-systems.xyz</a>
+    </div>
+    <div class="dept-item">
+      <span class="dept-label">04 // EPK &amp; PRESS</span>
+      <a class="dept-mail" href="mailto:press@nffp-systems.xyz">press@nffp-systems.xyz</a>
+    </div>
+    <div class="dept-item">
+      <span class="dept-label">05 // DROP 001 &amp; ARTIFACTS</span>
+      <a class="dept-mail" href="mailto:artifacts@nffp-systems.xyz">artifacts@nffp-systems.xyz</a>
+    </div>
+    <div class="dept-item">
+      <span class="dept-label">06 // GOVERNANCE &amp; OPS</span>
+      <a class="dept-mail" href="mailto:ops@nffp-systems.xyz">ops@nffp-systems.xyz</a>
+    </div>
+  </div>
+
+  <div class="cta-grid">
+    <a class="cta-btn primary" href="https://instagram.com" target="_blank" rel="noopener"
+       data-en="REQUEST CLEARANCE ➔ DM '31' ON @NFFP.SYSTEMS"
+       data-fr="DEMANDER L'ACCÈS ➔ DM '31' SUR @NFFP.SYSTEMS">
+      REQUEST CLEARANCE ➔ DM '31' ON @NFFP.SYSTEMS
+    </a>
+    <button class="cta-btn" onclick="copyEmail()"
+       data-en="02 // NODE EXPANSION — COPY NODES@NFFP-SYSTEMS.XYZ"
+       data-fr="02 // EXPANSION NŒUDS — COPIER NODES@NFFP-SYSTEMS.XYZ">
+      02 // NODE EXPANSION — COPY NODES@NFFP-SYSTEMS.XYZ
+    </button>
+  </div>
+  <div class="copy-feedback" id="copy-feedback"></div>
+
+  <div class="footer-bar">
+    <div>STATUS: ACTIVE // INNER NODES ONLY</div>
+    <div class="footer-links">
+      <a href="https://micro.page" target="_blank" rel="noopener">HUB</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://soundcloud.com" target="_blank" rel="noopener">SOUNDCLOUD</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener">YOUTUBE</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const targetDate = new Date("2026-12-31T22:00:00+01:00").getTime();
+  function updateTimer() {
+    const now = Date.now();
+    const diff = targetDate - now;
+    const el = document.getElementById("countdown");
+    if (diff <= 0) {
+      el.textContent = "TRANSMISSION LIVE // DOORS SEALED";
+      return;
+    }
+    const d = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+    const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    const m = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    el.textContent = `${d}D ${h}H ${m}M ${s}S`;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  function setLang(lang) {
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    const rulesList = document.getElementById("tx-rules-list");
+    if (lang === "fr") {
+      rulesList.innerHTML = `
+        <li>50 NŒUDS UNIQUEMENT (<s>||||</s> <s>||||</s> 50/50)</li>
+        <li>ZÉRO VENTE SUR PLACE — COORDONNÉES RÉVÉLÉES APRÈS VALIDATION</li>
+        <li>AUCUNE CAMÉRA SUR LE FLOOR — TRANSMISSIONS SONORES NON LISTÉES</li>
+      `;
+    } else {
+      rulesList.innerHTML = `
+        <li>50 NODES ONLY (<s>||||</s> <s>||||</s> 50/50)</li>
+        <li>ZERO DOOR SALES — COORDINATES REVEALED POST-CLEARANCE</li>
+        <li>NO CAMERAS ON THE FLOOR — UNLISTED AUDIO TRANSMISSIONS</li>
+      `;
+    }
+  }
+
+  function copyEmail() {
+    navigator.clipboard.writeText("nodes@nffp-systems.xyz").then(() => {
+      document.getElementById("copy-feedback").textContent =
+        "TRANSMISSION COORDINATE COPIED: nodes@nffp-systems.xyz // SUBMIT PORTFOLIO & HANDLES";
+    });
+  }
+</script>
+</body>
+</html>
+
+  
