@@ -243,6 +243,8 @@
   }
   .footer-links a { color: var(--chrome); text-decoration: none; margin-left: 12px; }
   .footer-links a:hover { color: var(--white); }
+  html[data-lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+  html[data-lang="ar"] *{letter-spacing:0!important;text-transform:none!important;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -257,20 +259,17 @@
       <a class="nav-link" href="./index.html">&lt;- PORTAL</a>
       <span>ARTIFACTS // 34.02° N, 6.84° W</span>
     </div>
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
-    </div>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / اللغة"><button type="button" class="lang-btn active" data-l="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-l="fr" aria-pressed="false">FR</button><button type="button" class="lang-btn" data-l="ar" aria-pressed="false" lang="ar">الدارجة</button></div>
   </div>
 
   <div class="header-block">
     <div class="mini-logo">
       <img src="./logo.png" alt="NFFP SYSTEMS Emblem" />
     </div>
-    <h1 class="page-title" data-en="ARTIFACT &amp; NODE ALLOCATION" data-fr="ALLOCATION ARTEFACTS &amp; NŒUDS">
+    <h1 class="page-title">
       ARTIFACT &amp; NODE ALLOCATION
     </h1>
-    <div class="page-sub" data-en="01 GARMENT = 01 ACCESS NODE // STRICTLY 50/50" data-fr="01 VÊTEMENT = 01 NŒUD D'ACCÈS // STRICTEMENT 50/50">
+    <div class="page-sub">
       01 GARMENT = 01 ACCESS NODE // STRICTLY 50/50
     </div>
   </div>
@@ -286,12 +285,10 @@
           <img src="./logo.png" alt="Drop 001 Emblem" />
           <div class="preview-stamp">SERIALIZED TAG // 01/50–50/50 // RABAT–SALÉ</div>
         </div>
-        <h2 class="artifact-title" data-en="DROP 001 // HEAVYWEIGHT NODE GARMENT" data-fr="DROP 001 // PIÈCE NODE HEAVYWEIGHT">
+        <h2 class="artifact-title">
           DROP 001 // HEAVYWEIGHT NODE GARMENT
         </h2>
-        <p class="artifact-desc"
-           data-en="Not retail merch. Each individually numbered heavyweight garment acts as a physical key granting verified entry to closed-door rooms and unlisted sound transmissions."
-           data-fr="Pas du merch commercial. Chaque pièce heavyweight numérotée sert de clé physique donnant accès aux salles privées et transmissions sonores non listées.">
+        <p class="artifact-desc">
           Not retail merch. Each individually numbered heavyweight garment acts as a physical key granting verified entry to closed-door rooms and unlisted sound transmissions.
         </p>
         <ul class="spec-list">
@@ -301,14 +298,10 @@
         </ul>
       </div>
       <div class="btn-stack">
-        <a class="cta-btn primary" href="mailto:artifacts@nffp-systems.xyz?subject=DROP%20001%20NODE%20ALLOCATION%20REQUEST"
-           data-en="REQUEST SERIAL ALLOCATION ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"
-           data-fr="DEMANDER UN NUMÉRO ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ">
+        <a class="cta-btn primary" href="mailto:artifacts@nffp-systems.xyz?subject=DROP%20001%20NODE%20ALLOCATION%20REQUEST">
           REQUEST SERIAL ALLOCATION ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
         </a>
-        <a class="cta-btn" href="https://www.instagram.com/nffp.systems/" target="https://www.instagram.com/nffp.systems/" rel="noopener"
-           data-en="VERIFY AVAILABILITY VIA DM @NFFP.SYSTEMS"
-           data-fr="VÉRIFIER DISPONIBILITÉ VIA DM @NFFP.SYSTEMS">
+        <a class="cta-btn" href="https://www.instagram.com/nffp.systems/" target="https://www.instagram.com/nffp.systems/" rel="noopener">
           VERIFY AVAILABILITY VIA DM @NFFP.SYSTEMS
         </a>
       </div>
@@ -324,12 +317,10 @@
           <img src="./logo.png" alt="Genesis 3D Access Node" />
           <div class="preview-stamp">ERC-1155 // BASE &amp; POLYGON // 3D + AUDIO KEY</div>
         </div>
-        <h2 class="artifact-title" data-en="GENESIS ACCESS NODE (50/50 TOKEN)" data-fr="NŒUD D'ACCÈS GENESIS (JETON 50/50)">
+        <h2 class="artifact-title">
           GENESIS ACCESS NODE (50/50 TOKEN)
         </h2>
-        <p class="artifact-desc"
-           data-en="Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Drop 001 clearance."
-           data-fr="Clé d'accès cryptographique sur Base / Polygon associant l'emblème 3D chrome liquide aux archives audio privées et à la priorité Drop 001.">
+        <p class="artifact-desc">
           Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Drop 001 clearance.
         </p>
         <ul class="spec-list">
@@ -339,14 +330,10 @@
         </ul>
       </div>
       <div class="btn-stack">
-        <span class="cta-btn primary" aria-disabled="true" style="cursor:default;opacity:.75"
-           data-en="MINT PORTAL // COMING SOON"
-           data-fr="PORTAIL MINT // BIENTÔT">
+        <span class="cta-btn primary" aria-disabled="true" style="cursor:default;opacity:.75">
           MINT PORTAL // COMING SOON
         </span>
-        <button class="cta-btn" onclick="copyArtifactsMail()"
-                data-en="COPY ARTIFACTS@NFFP-SYSTEMS.XYZ"
-                data-fr="COPIER ARTIFACTS@NFFP-SYSTEMS.XYZ">
+        <button class="cta-btn" onclick="copyArtifactsMail()">
           COPY ARTIFACTS@NFFP-SYSTEMS.XYZ
         </button>
       </div>
@@ -362,12 +349,10 @@
           <div class="preview-stamp" style="font-size:12px;color:var(--chrome)">3D PRINT // RENDER PENDING</div>
           <div class="preview-stamp" style="margin-top:8px">BLUECYBIN CHARACTER // FIRST PROTOTYPE</div>
         </div>
-        <h2 class="artifact-title" data-en="BLUECYBIN // 3D-PRINTED CHARACTER" data-fr="BLUECYBIN // PERSONNAGE IMPRIMÉ EN 3D">
+        <h2 class="artifact-title">
           BLUECYBIN // 3D-PRINTED CHARACTER
         </h2>
-        <p class="artifact-desc"
-           data-en="The resident DJ as a physical collectible, printed and finished in Rabat–Salé. The first character of the NFFP world."
-           data-fr="Le DJ résident en objet collectionnable, imprimé et fini à Rabat–Salé. Le premier personnage du monde NFFP.">
+        <p class="artifact-desc">
           The resident DJ as a physical collectible, printed and finished in Rabat–Salé. The first character of the NFFP world.
         </p>
         <ul class="spec-list">
@@ -377,9 +362,7 @@
         </ul>
       </div>
       <div class="btn-stack">
-        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20FIGURE%20//%20NOTIFY%20ME"
-           data-en="GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"
-           data-fr="ÊTRE PRÉVENU ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20FIGURE%20//%20NOTIFY%20ME">
           GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
         </a>
       </div>
@@ -395,12 +378,10 @@
           <div class="preview-stamp" style="font-size:12px;color:var(--chrome)">NFT // RENDER PENDING</div>
           <div class="preview-stamp" style="margin-top:8px">BLUECYBIN CHARACTER // DIGITAL EDITION</div>
         </div>
-        <h2 class="artifact-title" data-en="BLUECYBIN // NFT" data-fr="BLUECYBIN // NFT">
+        <h2 class="artifact-title">
           BLUECYBIN // NFT
         </h2>
-        <p class="artifact-desc"
-           data-en="The first digital character of the NFFP open world: a collectible built for artist ownership. Songs, characters and worlds follow, one character for each Node."
-           data-fr="Le premier personnage numérique du monde ouvert NFFP : un collectionnable conçu pour la propriété de l'artiste. Sons, personnages et mondes suivront, un personnage pour chaque Node.">
+        <p class="artifact-desc">
           The first digital character of the NFFP open world: a collectible built for artist ownership. Songs, characters and worlds follow, one character for each Node.
         </p>
         <ul class="spec-list">
@@ -410,9 +391,7 @@
         </ul>
       </div>
       <div class="btn-stack">
-        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20NFT%20//%20NOTIFY%20ME"
-           data-en="GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"
-           data-fr="ÊTRE PRÉVENU ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20NFT%20//%20NOTIFY%20ME">
           GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
         </a>
       </div>
@@ -423,7 +402,6 @@
     <div>
       <div class="proto-cell-title">WEB 3.0 // COMING SOON</div>
       <div class="proto-cell-sub">COLLECTIBLES, SONGS AND CHARACTERS ON-CHAIN. ARTIST-OWNED. NOTHING ON THIS PAGE IS OFFERED FOR SALE YET. NO RETURNS ARE PROMISED.</div>
-      <div class="proto-cell-sub" style="margin-top:6px">COLLECTIBLES, SONS ET PERSONNAGES ON-CHAIN. DÉTENUS PAR L'ARTISTE. RIEN SUR CETTE PAGE N'EST ENCORE EN VENTE. AUCUN RENDEMENT N'EST PROMIS.</div>
     </div>
   </div>
 
@@ -455,19 +433,13 @@
   </div>
 </div>
 
+<script src="./assets/i18n.js"></script>
 <script>
-  function setLang(lang) {
-    document.getElementById("btn-en").classList.toggle("active", lang === "en");
-    document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
-    document.querySelectorAll("[data-en]").forEach(el => {
-      el.textContent = el.getAttribute(`data-${lang}`);
-    });
-  }
 
   function copyArtifactsMail() {
     navigator.clipboard.writeText("artifacts@nffp-systems.xyz").then(() => {
       document.getElementById("copy-feedback").textContent =
-        "COPIED: artifacts@nffp-systems.xyz // INCLUDE PREFERRED SERIAL (01–50) & CITY";
+        NFFP_I18N.tr("COPIED: artifacts@nffp-systems.xyz // INCLUDE PREFERRED SERIAL (01–50) & CITY");
     });
   }
 </script>

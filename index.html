@@ -213,6 +213,15 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
   .rv{opacity:1;transform:none}
   body::before{animation:none}
 }
+
+.langs{display:flex;gap:4px;align-items:center}
+.langs button{background:transparent;border:1px solid var(--deep);color:var(--gray);font:inherit;font-size:11px;letter-spacing:.14em;padding:7px 9px;cursor:pointer;text-transform:uppercase}
+.langs button:hover{color:var(--white);border-color:var(--chrome)}
+.langs button.active{background:var(--white);color:#000;border-color:var(--white)}
+html[data-lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+html[data-lang="ar"] *{letter-spacing:0!important;text-transform:none!important}
+html[data-lang="ar"] .mono,html[data-lang="ar"] .chrome{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+@media (max-width:860px){.langs{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -229,6 +238,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
     <a href="shop.html">Shop</a>
     <a href="#contact">Contact</a>
   </div>
+  <div class="langs mono" role="group" aria-label="Language / Langue / اللغة"><button type="button" data-l="en" class="active" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button><button type="button" data-l="ar" aria-pressed="false" lang="ar">الدارجة</button></div>
   <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance</a>
   <button class="menu mono" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </nav>
@@ -249,19 +259,19 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
     <h1 class="tag chrome">Nothing is listed.</h1>
     <div class="sub mono">
       <p class="en">Observe the signal. Or step inside.</p>
-      <p class="fr" lang="fr">Observe le signal. Ou entre.</p>
+      
     </div>
     <div class="boot" id="boot" aria-hidden="true"></div>
     <div class="hero-ctas">
-      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance / Demander l'accès</a>
+      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance</a>
       <a class="cta ghost mono" href="https://www.instagram.com/nffp.systems" rel="noopener">Observe the signal</a>
     </div>
   </div>
 </header>
 
 <div class="marquee mono" aria-hidden="true"><div>
-  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span><span>Rien n'est listé</span><span>//</span>
-  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span><span>Rien n'est listé</span><span>//</span>
+  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span>
+  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span>
 </div></div>
 
 <main>
@@ -271,13 +281,13 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
     <div class="lead rv">
       <h2 class="chrome">Sound.<br>Hardware.<br>Artifact.</h2>
       <p class="en" style="margin-top:28px">An independent collective operating out of Rabat–Salé. We build sound, analog hardware, wearable artifacts and spatial worlds. Not a club. Not a retail brand.</p>
-      <p class="fr" lang="fr">Un collectif indépendant basé à Rabat–Salé. Nous construisons du son, du hardware analogique, des artefacts portables et des espaces. Pas un club. Pas une marque de retail.</p>
+      
     </div>
     <div class="pillars rv">
-      <div class="pillar"><b>SOUND</b><span>Unlisted transmissions<br><span lang="fr">Transmissions non listées</span></span></div>
-      <div class="pillar"><b>HARDWARE</b><span>Analog, built by hand<br><span lang="fr">Analogique, fait main</span></span></div>
-      <div class="pillar"><b>ARTIFACT</b><span>Numbered garments<br><span lang="fr">Vêtements numérotés</span></span></div>
-      <div class="pillar"><b>SPACE</b><span>Closed-door rooms<br><span lang="fr">Espaces à huis clos</span></span></div>
+      <div class="pillar"><b>SOUND</b><span>Unlisted transmissions</span></div>
+      <div class="pillar"><b>HARDWARE</b><span>Analog, built by hand</span></div>
+      <div class="pillar"><b>ARTIFACT</b><span>Numbered garments</span></div>
+      <div class="pillar"><b>SPACE</b><span>Closed-door rooms</span></div>
     </div>
   </div>
   <div class="stats rv">
@@ -291,13 +301,13 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 <section id="protocol">
   <div class="sec-head mono"><b>02</b><span>Protocol</span><i></i><span>How you enter</span></div>
   <div class="steps rv">
-    <div class="step"><div class="n">01</div><h3>Signal</h3><p class="en">Observe. We publish fragments, never a schedule.</p><p class="fr" lang="fr">Observe. Nous publions des fragments, jamais un programme.</p></div>
-    <div class="step"><div class="n">02</div><h3>Clearance</h3><p class="en">Request access. Every request is verified by hand.</p><p class="fr" lang="fr">Demande l'accès. Chaque demande est vérifiée à la main.</p></div>
-    <div class="step"><div class="n">03</div><h3>Node</h3><p class="en">Receive your number. Your garment is your key.</p><p class="fr" lang="fr">Reçois ton numéro. Ton vêtement est ta clé.</p></div>
+    <div class="step"><div class="n">01</div><h3>Signal</h3><p class="en">Observe. We publish fragments, never a schedule.</p></div>
+    <div class="step"><div class="n">02</div><h3>Clearance</h3><p class="en">Request access. Every request is verified by hand.</p></div>
+    <div class="step"><div class="n">03</div><h3>Node</h3><p class="en">Receive your number. Your garment is your key.</p></div>
   </div>
   <div class="rule rv brackets">
-    <div><p class="en">No spectators.</p><p class="fr" lang="fr" style="font-size:13px">Pas de spectateurs.</p></div>
-    <p style="max-width:52ch;font-size:14px"><span class="en" style="font-family:var(--sans);text-transform:none;letter-spacing:0">Every participant either builds, or enters as a verified Node.</span><br><span class="fr" lang="fr">Chaque participant construit, ou entre comme Node vérifié.</span></p>
+    <div><p class="en">No spectators.</p></div>
+    <p style="max-width:52ch;font-size:14px"><span class="en" style="font-family:var(--sans);text-transform:none;letter-spacing:0">Every participant either builds, or enters as a verified Node.</span></p>
   </div>
 </section>
 
@@ -312,15 +322,15 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
     <div class="rv">
       <h2 class="chrome">Drop 001</h2>
       <p class="en" style="margin-top:24px;font-size:clamp(17px,2vw,22px);max-width:34ch">One garment. One access Node. Numbered 001 to 050.</p>
-      <p class="fr" lang="fr" style="max-width:38ch">Un vêtement. Un Node d'accès. Numéroté de 001 à 050.</p>
+      
       <div class="spec mono">
         <div><span>Edition</span><span>50 pieces</span></div>
-        <div><span>Sizes / Tailles</span><span>M // L</span></div>
-        <div><span>Access / Accès</span><span>Woven QR tag</span></div>
-        <div><span>Terms / Conditions</span><span>Shared privately</span></div>
+        <div><span>Sizes</span><span>M // L</span></div>
+        <div><span>Access</span><span>Woven QR tag</span></div>
+        <div><span>Terms</span><span>Shared privately</span></div>
       </div>
-      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance / Demander l'accès</a>
-      <p class="note">Not every request is accepted. Terms are shared privately with cleared requests.<br><span lang="fr">Toutes les demandes ne sont pas acceptées. Les conditions sont communiquées en privé.</span></p>
+      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance</a>
+      <p class="note">Not every request is accepted. Terms are shared privately with cleared requests.</p>
     </div>
   </div>
 </section>
@@ -333,20 +343,20 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
       <p class="tiny mono" style="margin-bottom:12px">Debut EP</p>
       <h3 class="chrome">Static Before<br>the Signal</h3>
       <p class="en" style="margin-top:18px;max-width:40ch">Unreleased. The first listen is reserved for Nodes.</p>
-      <p class="fr" lang="fr" style="max-width:44ch">Inédit. La première écoute est réservée aux Nodes.</p>
+      
       <button class="sigbtn mono" id="sig" aria-pressed="false">Signal: off</button>
     </div>
-    <span class="chip mono">Unreleased / Inédit</span>
+    <span class="chip mono">Unreleased</span>
   </div>
 </section>
 
 <section id="builders">
   <div class="sec-head mono"><b>05</b><span>Builders</span><i></i><span>Core roster</span></div>
   <div class="roster rv">
-    <div class="node"><em>NODE // 01</em><div><h3>Bluecybin</h3><p>Resident DJ. Analog hardware.<br><span lang="fr">DJ résident. Hardware analogique.</span></p></div></div>
-    <div class="node"><em>NODE // 02</em><div><h3>Beamsound</h3><p>Sound // production<br><span lang="fr">Son // production</span></p></div></div>
-    <div class="node"><em>NODE // 03</em><div><h3>3bi9us</h3><p>Sound // production<br><span lang="fr">Son // production</span></p></div></div>
-    <div class="node"><em>NODE // 04</em><div><h3>Maro</h3><p>Solo node<br><span lang="fr">Node solo</span></p></div></div>
+    <div class="node"><em>NODE // 01</em><div><h3>Bluecybin</h3><p>Resident DJ. Analog hardware.</p></div></div>
+    <div class="node"><em>NODE // 02</em><div><h3>Beamsound</h3><p>Sound // production</p></div></div>
+    <div class="node"><em>NODE // 03</em><div><h3>3bi9us</h3><p>Sound // production</p></div></div>
+    <div class="node"><em>NODE // 04</em><div><h3>Maro</h3><p>Solo node</p></div></div>
   </div>
   <p class="tiny mono" style="margin-top:20px">Affiliated label: Freak Vision</p>
 </section>
@@ -354,9 +364,9 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 <section id="code">
   <div class="sec-head mono"><b>06</b><span>Room code</span><i></i><span>Protocol on the floor</span></div>
   <div class="code rv">
-    <div><b>No cameras</b><p class="en">Stickers over phone lenses at entry. The night is not content.</p><p class="fr" lang="fr">Des stickers sur les objectifs à l'entrée. La nuit n'est pas du contenu.</p></div>
-    <div><b>Nothing is listed</b><p class="en">No public listings, no open guestlists, no door sales.</p><p class="fr" lang="fr">Aucune annonce publique, aucune liste ouverte, aucune vente à la porte.</p></div>
-    <div><b>Private coordinates</b><p class="en">Locations are sent to cleared Nodes only.</p><p class="fr" lang="fr">Les lieux sont envoyés uniquement aux Nodes validés.</p></div>
+    <div><b>No cameras</b><p class="en">Stickers over phone lenses at entry. The night is not content.</p></div>
+    <div><b>Nothing is listed</b><p class="en">No public listings, no open guestlists, no door sales.</p></div>
+    <div><b>Private coordinates</b><p class="en">Locations are sent to cleared Nodes only.</p></div>
   </div>
 </section>
 
@@ -365,16 +375,16 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
   <div class="lead rv">
     <h2 class="chrome">Bring your craft.</h2>
     <p class="en" style="margin-top:26px">Sound, visuals, hardware, garments, 3D. Send your portfolio and what you build. Spectators need not apply.</p>
-    <p class="fr" lang="fr">Son, visuels, hardware, vêtements, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.</p>
+    
     <a class="mail" href="mailto:nodes@nffp-systems.xyz?subject=NODE%20//%20Craft">nodes@nffp-systems.xyz</a>
   </div>
   <div class="dept rv">
-    <a href="mailto:signal@nffp-systems.xyz"><em>01 // Signal</em><b>signal@nffp-systems.xyz</b><span>General transmissions<br><span lang="fr">Transmissions générales</span></span></a>
-    <a href="mailto:bookings@nffp-systems.xyz"><em>02 // Bookings</em><b>bookings@nffp-systems.xyz</b><span>Venues, riders, artists<br><span lang="fr">Lieux, riders, artistes</span></span></a>
-    <a href="mailto:nodes@nffp-systems.xyz"><em>03 // Nodes</em><b>nodes@nffp-systems.xyz</b><span>Builder portfolios<br><span lang="fr">Portfolios de builders</span></span></a>
-    <a href="mailto:press@nffp-systems.xyz"><em>04 // Press</em><b>press@nffp-systems.xyz</b><span>Media and EPK<br><span lang="fr">Médias et EPK</span></span></a>
-    <a href="mailto:artifacts@nffp-systems.xyz"><em>05 // Artifacts</em><b>artifacts@nffp-systems.xyz</b><span>Drop 001, collectibles<br><span lang="fr">Drop 001, collectionnables</span></span></a>
-    <a href="mailto:ops@nffp-systems.xyz"><em>06 // Ops</em><b>ops@nffp-systems.xyz</b><span>Partnerships, grants, governance<br><span lang="fr">Partenariats, subventions, gouvernance</span></span></a>
+    <a href="mailto:signal@nffp-systems.xyz"><em>01 // Signal</em><b>signal@nffp-systems.xyz</b><span>General transmissions</span></a>
+    <a href="mailto:bookings@nffp-systems.xyz"><em>02 // Bookings</em><b>bookings@nffp-systems.xyz</b><span>Venues, riders, artists</span></a>
+    <a href="mailto:nodes@nffp-systems.xyz"><em>03 // Nodes</em><b>nodes@nffp-systems.xyz</b><span>Builder portfolios</span></a>
+    <a href="mailto:press@nffp-systems.xyz"><em>04 // Press</em><b>press@nffp-systems.xyz</b><span>Media and EPK</span></a>
+    <a href="mailto:artifacts@nffp-systems.xyz"><em>05 // Artifacts</em><b>artifacts@nffp-systems.xyz</b><span>Drop 001, collectibles</span></a>
+    <a href="mailto:ops@nffp-systems.xyz"><em>06 // Ops</em><b>ops@nffp-systems.xyz</b><span>Partnerships, grants, governance</span></a>
   </div>
 </section>
 </main>
@@ -394,6 +404,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
   <p class="end mono">End of log 002 // NFFP SYSTEMS // Observe the signal. Or step inside.</p>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -440,7 +451,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
   var btn=document.getElementById('sig'), ac=null, src=null, gain=null;
   btn.addEventListener('click',function(){
     var on=btn.getAttribute('aria-pressed')==='true';
-    if(on){gain.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(function(){try{src.stop()}catch(e){}ac.close();ac=null},450);btn.setAttribute('aria-pressed','false');btn.textContent='Signal: off';return}
+    if(on){gain.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(function(){try{src.stop()}catch(e){}ac.close();ac=null},450);btn.setAttribute('aria-pressed','false');btn.textContent=NFFP_I18N.tr('Signal: off');return}
     try{
       var AC=window.AudioContext||window.webkitAudioContext; ac=new AC();
       var len=ac.sampleRate*3, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0), last=0;
@@ -449,8 +460,8 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
       var f=ac.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=.4;
       gain=ac.createGain(); gain.gain.value=0; src.connect(f); f.connect(gain); gain.connect(ac.destination); src.start();
       gain.gain.linearRampToValueAtTime(.10,ac.currentTime+1);
-      btn.setAttribute('aria-pressed','true'); btn.textContent='Signal: on';
-    }catch(e){btn.textContent='Signal: unavailable'}
+      btn.setAttribute('aria-pressed','true'); btn.textContent=NFFP_I18N.tr('Signal: on');
+    }catch(e){btn.textContent=NFFP_I18N.tr('Signal: unavailable')}
   });
 })();
 </script>
