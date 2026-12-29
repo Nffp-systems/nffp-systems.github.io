@@ -149,7 +149,7 @@
     "ARTIST-OWNED // ROYALTY TERMS PUBLISHED BEFORE ANY SALE": ["DÉTENU PAR L'ARTISTE // CONDITIONS DE ROYALTIES PUBLIÉES AVANT TOUTE VENTE", "الفنان هو المالك // شروط الأرباح كتتنشر قبل أي بيع"],
     "NO SALE OPEN // NO PRICE // NOT AN INVESTMENT": ["AUCUNE VENTE OUVERTE // AUCUN PRIX // PAS UN INVESTISSEMENT", "ما كاين حتى بيع مفتوح // ما كاين ثمن // ماشي استثمار"],
     "A physical collectible character, printed and finished in Rabat–Salé. The first character of the NFFP world.": ["Un personnage collectionnable physique, imprimé et fini à Rabat–Salé. Le premier personnage du monde NFFP.", "شخصية مقتنيات مادية، مطبوعة ومكملة فالرباط–سلا. أول شخصية فعالم NFFP."],
-    "FACELESS BY DESIGN // NO ID": ["SANS VISAGE PAR CHOIX // SANS ID", "بلا وجه بالقصد // بلا هوية"],
+    "MASKED BY DESIGN // NO ID": ["MASQUÉ PAR CHOIX // SANS ID", "مقنّع بالقصد // بلا هوية"],
     "ARTIFACT 05 // DIGITAL": ["ARTEFACT 05 // NUMÉRIQUE", "القطعة 05 // رقمية"],
     "NODE CHARACTER SERIES": ["SÉRIE DE PERSONNAGES NODE", "سلسلة شخصيات Node"],
     "One character for each Node. A numbered cast for an open world, designed with the artists and built to be owned by them.": ["Un personnage pour chaque Node. Une distribution numérotée pour un monde ouvert, conçue avec les artistes et faite pour leur appartenir.", "شخصية لكل Node. فريق مرقم لعالم مفتوح، كيتصاوب مع الفنانين وكيبقى ديالهم."],
