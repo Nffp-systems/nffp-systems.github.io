@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nffp-systems.xyz/sitemap.xml
