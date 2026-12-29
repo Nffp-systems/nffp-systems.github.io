@@ -170,6 +170,12 @@
     color: var(--gray);
     text-transform: uppercase;
   }
+  .artifact-card{position:relative}
+  .card-preview.art{padding:0;height:210px;overflow:hidden}
+  .card-preview.art svg{width:100%;height:100%;display:block}
+  .card-preview{overflow:hidden}
+  .ribbon{position:absolute;top:30px;right:-54px;width:210px;transform:rotate(45deg);background:linear-gradient(180deg,#F2F2F2,#C8CCD0);color:#08080A;text-align:center;font-size:10px;font-weight:700;letter-spacing:.22em;padding:5px 0;z-index:3;box-shadow:0 2px 12px rgba(0,0,0,.55);pointer-events:none;text-transform:uppercase}
+  html[data-lang="ar"] .ribbon{letter-spacing:0!important}
   .artifact-title {
     font-size: 16px;
     letter-spacing: 0.12em;
@@ -248,6 +254,30 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2F2F2"/><stop offset=".3" stop-color="#C8CCD0"/><stop offset=".55" stop-color="#5A5E64"/><stop offset=".75" stop-color="#1E2024"/><stop offset="1" stop-color="#8D939A"/>
+    </linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#C8CCD0" stop-opacity=".30"/><stop offset="1" stop-color="#C8CCD0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gHolo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2F2F2"/><stop offset=".25" stop-color="#8D939A"/><stop offset=".5" stop-color="#C8CCD0"/><stop offset=".75" stop-color="#4A4F55"/><stop offset="1" stop-color="#F2F2F2"/>
+    </linearGradient>
+    <pattern id="pLayers" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".55"/></pattern>
+    <symbol id="fig" viewBox="0 0 120 170">
+      <g fill="none" stroke="#C8CCD0" stroke-width="1.4" stroke-linecap="round">
+        <path d="M60 15V4"/><path d="M48 19L37 8"/><path d="M72 19L83 8"/><path d="M42 29L27 25"/><path d="M78 29L93 25"/>
+        <path d="M28 82L12 104L8 130"/><path d="M92 82L108 104L112 130"/><path d="M44 136L40 162"/><path d="M76 136L80 162"/>
+      </g>
+      <g fill="#F2F2F2"><circle cx="60" cy="4" r="2.6"/><circle cx="37" cy="8" r="2.4"/><circle cx="83" cy="8" r="2.4"/><circle cx="27" cy="25" r="2.2"/><circle cx="93" cy="25" r="2.2"/><circle cx="8" cy="130" r="2.8"/><circle cx="112" cy="130" r="2.8"/><circle cx="40" cy="162" r="2.6"/><circle cx="80" cy="162" r="2.6"/></g>
+      <ellipse cx="60" cy="37" rx="17" ry="21" fill="url(#gChrome)"/>
+      <rect x="53" y="56" width="14" height="10" fill="url(#gChrome)"/>
+      <path d="M26 84Q60 64 94 84L88 136Q60 144 32 136Z" fill="url(#gChrome)"/>
+      <path d="M45 37H75" stroke="#08080A" stroke-width="3" opacity=".55"/>
+      <g fill="url(#pLayers)" opacity=".5"><ellipse cx="60" cy="37" rx="17" ry="21"/><rect x="53" y="56" width="14" height="10"/><path d="M26 84Q60 64 94 84L88 136Q60 144 32 136Z"/></g>
+    </symbol>
+  </defs>
+</svg>
 <div class="hud-shell">
   <span class="bracket b-tl"></span>
   <span class="bracket b-tr"></span>
@@ -313,7 +343,7 @@
           <span>ARTIFACT 02 // DIGITAL + XR</span>
           <span>COMING SOON</span>
         </div>
-        <div class="card-preview">
+        <div class="card-preview"><div class="ribbon">COMING SOON</div>
           <img src="./logo.png" alt="Genesis 3D Access Node" />
           <div class="preview-stamp">ERC-1155 // BASE &amp; POLYGON // 3D + AUDIO KEY</div>
         </div>
@@ -345,17 +375,25 @@
           <span>ARTIFACT 03 // PHYSICAL</span>
           <span>STATUS: COMING SOON</span>
         </div>
-        <div class="card-preview">
-          <div class="preview-stamp" style="font-size:12px;color:var(--chrome)">3D PRINT // RENDER PENDING</div>
-          <div class="preview-stamp" style="margin-top:8px">BLUECYBIN CHARACTER // FIRST PROTOTYPE</div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Bluecybin 3D-printed character, prototype render"><rect width="300" height="210" fill="#050507"/><path d="M0 35H300M0 70H300M0 105H300M0 140H300M0 175H300M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210" stroke="#1a1c20" stroke-width=".6"/>
+<circle cx="150" cy="96" r="96" fill="url(#gGlow)"/>
+<ellipse cx="150" cy="190" rx="58" ry="9" fill="#0d0e11" stroke="#C8CCD0" stroke-width=".8"/>
+<ellipse cx="150" cy="186" rx="50" ry="7" fill="none" stroke="#6E7278" stroke-width=".6"/>
+<ellipse cx="150" cy="182" rx="42" ry="6" fill="none" stroke="#4A4F55" stroke-width=".6"/>
+<use href="#fig" x="90" y="8" width="120" height="170"/>
+<text x="14" y="22" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">PROTOTYPE 01</text><text x="14" y="200" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">3D PRINT // LAYER VIEW</text>
+<rect x="0" y="0" width="300" height="2" fill="#F2F2F2" opacity=".16"><animate attributeName="y" values="0;208;0" dur="7s" repeatCount="indefinite"/></rect>
+</svg>
         </div>
         <h2 class="artifact-title">
           BLUECYBIN // 3D-PRINTED CHARACTER
         </h2>
         <p class="artifact-desc">
-          The resident DJ as a physical collectible, printed and finished in Rabat–Salé. The first character of the NFFP world.
+          A physical collectible character, printed and finished in Rabat–Salé. The first character of the NFFP world.
         </p>
         <ul class="spec-list">
+          <li>FACELESS BY DESIGN // NO ID</li>
           <li>PHYSICAL FIGURE, 3D-PRINTED</li>
           <li>EDITION SIZE AND FINISH: TO BE ANNOUNCED</li>
           <li>NO SALE OPEN // NO PRICE PUBLISHED</li>
@@ -374,9 +412,16 @@
           <span>ARTIFACT 04 // DIGITAL</span>
           <span>STATUS: COMING SOON</span>
         </div>
-        <div class="card-preview">
-          <div class="preview-stamp" style="font-size:12px;color:var(--chrome)">NFT // RENDER PENDING</div>
-          <div class="preview-stamp" style="margin-top:8px">BLUECYBIN CHARACTER // DIGITAL EDITION</div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Bluecybin NFT collectible card, concept render"><rect width="300" height="210" fill="#050507"/>
+<path d="M18 40H72M18 52H58M18 64H66M18 76H48M228 40H282M242 52H282M234 64H282M252 76H282" stroke="#23262b" stroke-width="1.4"/>
+<rect x="98" y="12" width="104" height="186" rx="5" fill="#08080A" stroke="url(#gHolo)" stroke-width="2"/>
+<rect x="106" y="20" width="88" height="130" fill="#0b0c0f"/>
+<circle cx="150" cy="85" r="48" fill="url(#gGlow)"/>
+<use href="#fig" x="114" y="24" width="72" height="102"/>
+<text x="106" y="166" fill="#6E7278" font-size="7.5" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">NFT</text><text x="106" y="179" fill="#F2F2F2" font-size="10" letter-spacing="1.2" text-anchor="start" font-weight="700" font-family="JetBrains Mono,Space Mono,Courier New,monospace">BLUECYBIN</text><text x="106" y="191" fill="#6E7278" font-size="7" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">EDITION // TBA</text>
+<rect x="98" y="12" width="104" height="186" rx="5" fill="url(#gHolo)" opacity=".08"><animate attributeName="opacity" values=".04;.18;.04" dur="4s" repeatCount="indefinite"/></rect>
+</svg>
         </div>
         <h2 class="artifact-title">
           BLUECYBIN // NFT
@@ -392,6 +437,138 @@
       </div>
       <div class="btn-stack">
         <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20NFT%20//%20NOTIFY%20ME">
+          GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </a>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 05 // DIGITAL</span>
+          <span>STATUS: COMING SOON</span>
+        </div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Node character series, ten of fifty slots shown"><rect width="300" height="210" fill="#050507"/>
+<circle cx="52" cy="48" r="48" fill="url(#gGlow)"/><use href="#fig" x="22" y="14" width="40" height="57" opacity="1"/><text x="42" y="86" fill="#F2F2F2" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">001</text><use href="#fig" x="76" y="14" width="40" height="57" opacity=".2"/><text x="96" y="86" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">002</text><use href="#fig" x="130" y="14" width="40" height="57" opacity=".2"/><text x="150" y="86" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">003</text><use href="#fig" x="184" y="14" width="40" height="57" opacity=".2"/><text x="204" y="86" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">004</text><use href="#fig" x="238" y="14" width="40" height="57" opacity=".2"/><text x="258" y="86" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">005</text><use href="#fig" x="22" y="110" width="40" height="57" opacity=".2"/><text x="42" y="182" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">006</text><use href="#fig" x="76" y="110" width="40" height="57" opacity=".2"/><text x="96" y="182" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">007</text><use href="#fig" x="130" y="110" width="40" height="57" opacity=".2"/><text x="150" y="182" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">008</text><use href="#fig" x="184" y="110" width="40" height="57" opacity=".2"/><text x="204" y="182" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">009</text><use href="#fig" x="238" y="110" width="40" height="57" opacity=".2"/><text x="258" y="182" fill="#4A4F55" font-size="8" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">010</text>
+<text x="150" y="205" fill="#6E7278" font-size="7.5" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">001 – 050 // ONE CHARACTER EACH</text>
+</svg>
+        </div>
+        <h2 class="artifact-title">
+          NODE CHARACTER SERIES
+        </h2>
+        <p class="artifact-desc">
+          One character for each Node. A numbered cast for an open world, designed with the artists and built to be owned by them.
+        </p>
+        <ul class="spec-list">
+          <li>50 SLOTS // 001 TO 050 // ONE CHARACTER EACH</li>
+          <li>OWNERSHIP AND PROFIT FOR THE ARTIST</li>
+          <li>CONCEPT STAGE // NO SALE OPEN</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=NODE%20CHARACTER%20SERIES%20//%20NOTIFY%20ME">
+          GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </a>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 06 // SOUND</span>
+          <span>STATUS: COMING SOON</span>
+        </div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Static Before the Signal EP, cover concept"><rect width="300" height="210" fill="#050507"/>
+<circle cx="150" cy="80" r="86" fill="url(#gGlow)"/>
+<rect x="80" y="20" width="140" height="120" fill="#0a0b0d" stroke="#C8CCD0" stroke-width=".8"/><path d="M90 44.0 L91 44.2 L92 44.3 L93 44.4 L94 44.4 L95 44.2 L96 43.9 L97 43.6 L98 43.3 L99 43.2 L100 43.4 L101 43.8 L102 44.3 L103 44.8 L104 45.1 L105 45.1 L106 44.7 L107 44.1 L108 43.3 L109 42.7 L110 42.4 L111 42.6 L112 43.2 L113 44.2 L114 45.1 L115 45.8 L116 46.0 L117 45.6 L118 44.7 L119 43.4 L120 42.3 L121 41.6 L122 41.6 L123 42.3 L124 43.6 L125 45.1 L126 46.3 L127 46.9 L128 46.7 L129 45.6 L130 44.0 L131 42.3 L132 41.0 L133 40.6 L134 41.2 L135 42.7 L136 44.6 L137 46.4 L138 47.5 L139 47.7 L140 46.7 L141 44.9 L142 42.7 L143 40.9 L144 40.0 L145 40.2 L146 41.6 L147 43.7 L148 46.0 L149 47.6 L150 48.3 L151 47.6 L152 45.9 L153 43.6 L154 41.4 L155 39.9 L156 39.7 L157 40.7 L158 42.7 L159 45.1 L160 47.1 L161 48.3 L162 48.1 L163 46.8 L164 44.6 L165 42.3 L166 40.5 L167 39.8 L168 40.3 L169 41.9 L170 44.1 L171 46.2 L172 47.6 L173 47.9 L174 47.1 L175 45.4 L176 43.3 L177 41.5 L178 40.5 L179 40.6 L180 41.6 L181 43.3 L182 45.1 L183 46.5 L184 47.1 L185 46.7 L186 45.6 L187 44.2 L188 42.7 L189 41.8 L190 41.6 L191 42.1 L192 43.1 L193 44.2 L194 45.2 L195 45.7 L196 45.6 L197 45.1 L198 44.4 L199 43.7 L200 43.2" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.35"/><path d="M90 60.4 L91 60.4 L92 60.3 L93 60.1 L94 59.8 L95 59.4 L96 59.2 L97 59.2 L98 59.5 L99 60.0 L100 60.5 L101 61.0 L102 61.3 L103 61.1 L104 60.6 L105 59.8 L106 59.0 L107 58.4 L108 58.2 L109 58.6 L110 59.5 L111 60.6 L112 61.7 L113 62.3 L114 62.3 L115 61.6 L116 60.3 L117 58.8 L118 57.6 L119 57.0 L120 57.3 L121 58.5 L122 60.2 L123 61.9 L124 63.2 L125 63.6 L126 62.9 L127 61.3 L128 59.2 L129 57.2 L130 56.0 L131 56.0 L132 57.1 L133 59.2 L134 61.6 L135 63.6 L136 64.6 L137 64.3 L138 62.6 L139 60.1 L140 57.5 L141 55.6 L142 54.9 L143 55.7 L144 57.9 L145 60.7 L146 63.4 L147 65.1 L148 65.3 L149 64.0 L150 61.4 L151 58.4 L152 55.8 L153 54.5 L154 54.7 L155 56.6 L156 59.4 L157 62.5 L158 64.8 L159 65.7 L160 64.9 L161 62.7 L162 59.7 L163 56.8 L164 54.9 L165 54.5 L166 55.7 L167 58.2 L168 61.2 L169 63.8 L170 65.2 L171 65.1 L172 63.5 L173 60.9 L174 58.1 L175 56.0 L176 55.1 L177 55.7 L178 57.5 L179 59.9 L180 62.3 L181 63.9 L182 64.3 L183 63.4 L184 61.6 L185 59.4 L186 57.6 L187 56.6 L188 56.6 L189 57.6 L190 59.2 L191 60.9 L192 62.1 L193 62.6 L194 62.3 L195 61.4 L196 60.2 L197 59.1 L198 58.5 L199 58.4 L200 58.8" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.45"/><path d="M90 76.2 L91 76.0 L92 75.7 L93 75.4 L94 75.2 L95 75.3 L96 75.6 L97 76.2 L98 76.8 L99 77.2 L100 77.3 L101 77.0 L102 76.4 L103 75.5 L104 74.6 L105 74.1 L106 74.1 L107 74.8 L108 75.8 L109 77.1 L110 78.2 L111 78.6 L112 78.3 L113 77.3 L114 75.7 L115 74.1 L116 72.9 L117 72.6 L118 73.3 L119 74.9 L120 76.9 L121 78.8 L122 80.0 L123 80.0 L124 78.8 L125 76.6 L126 74.2 L127 72.2 L128 71.2 L129 71.6 L130 73.4 L131 76.1 L132 78.8 L133 80.9 L134 81.5 L135 80.5 L136 78.1 L137 75.0 L138 72.1 L139 70.2 L140 70.1 L141 71.7 L142 74.7 L143 78.1 L144 81.0 L145 82.5 L146 82.0 L147 79.8 L148 76.4 L149 72.8 L150 70.1 L151 69.1 L152 70.2 L153 73.0 L154 76.7 L155 80.2 L156 82.5 L157 82.9 L158 81.2 L159 78.0 L160 74.2 L161 70.9 L162 69.2 L163 69.4 L164 71.6 L165 75.1 L166 78.8 L167 81.6 L168 82.7 L169 81.9 L170 79.3 L171 75.8 L172 72.5 L173 70.3 L174 69.8 L175 71.1 L176 73.8 L177 77.1 L178 79.9 L179 81.4 L180 81.3 L181 79.7 L182 77.1 L183 74.3 L184 72.1 L185 71.3 L186 71.8 L187 73.5 L188 75.8 L189 78.0 L190 79.4 L191 79.7 L192 78.9 L193 77.4 L194 75.7 L195 74.2 L196 73.5 L197 73.6 L198 74.4 L199 75.5 L200 76.5" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.55"/><path d="M90 91.6 L91 91.4 L92 91.3 L93 91.5 L94 91.8 L95 92.4 L96 92.9 L97 93.2 L98 93.2 L99 92.8 L100 92.0 L101 91.1 L102 90.4 L103 90.0 L104 90.2 L105 91.1 L106 92.3 L107 93.6 L108 94.5 L109 94.8 L110 94.2 L111 92.8 L112 91.1 L113 89.4 L114 88.5 L115 88.5 L116 89.6 L117 91.6 L118 93.8 L119 95.7 L120 96.5 L121 96.0 L122 94.3 L123 91.7 L124 89.1 L125 87.2 L126 86.6 L127 87.7 L128 90.1 L129 93.3 L130 96.2 L131 98.0 L132 98.0 L133 96.3 L134 93.1 L135 89.5 L136 86.6 L137 85.1 L138 85.7 L139 88.2 L140 91.9 L141 95.8 L142 98.6 L143 99.6 L144 98.3 L145 95.1 L146 90.9 L147 87.0 L148 84.4 L149 84.2 L150 86.2 L151 90.0 L152 94.4 L153 98.2 L154 100.1 L155 99.7 L156 97.0 L157 92.8 L158 88.3 L159 85.0 L160 83.7 L161 84.9 L162 88.2 L163 92.6 L164 96.8 L165 99.5 L166 100.0 L167 98.2 L168 94.5 L169 90.2 L170 86.5 L171 84.5 L172 84.7 L173 87.1 L174 90.8 L175 94.7 L176 97.8 L177 99.0 L178 98.2 L179 95.6 L180 92.0 L181 88.7 L182 86.5 L183 86.0 L184 87.2 L185 89.8 L186 92.8 L187 95.4 L188 96.8 L189 96.7 L190 95.3 L191 93.0 L192 90.7 L193 89.0 L194 88.4 L195 88.9 L196 90.1 L197 91.8 L198 93.2 L199 94.0 L200 94.1" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.65"/><path d="M90 107.5 L91 107.6 L92 108.0 L93 108.5 L94 109.0 L95 109.2 L96 109.1 L97 108.5 L98 107.7 L99 106.9 L100 106.2 L101 106.0 L102 106.5 L103 107.5 L104 108.8 L105 110.0 L106 110.8 L107 110.7 L108 109.8 L109 108.2 L110 106.4 L111 104.9 L112 104.2 L113 104.6 L114 106.2 L115 108.4 L116 110.7 L117 112.4 L118 112.8 L119 111.8 L120 109.5 L121 106.6 L122 104.0 L123 102.4 L124 102.4 L125 104.1 L126 107.2 L127 110.6 L128 113.5 L129 114.8 L130 114.1 L131 111.6 L132 107.8 L133 103.9 L134 101.1 L135 100.3 L136 101.7 L137 105.1 L138 109.5 L139 113.6 L140 116.1 L141 116.3 L142 114.0 L143 109.8 L144 105.0 L145 101.0 L146 99.0 L147 99.6 L148 102.8 L149 107.5 L150 112.5 L151 116.2 L152 117.5 L153 116.0 L154 112.1 L155 107.0 L156 102.1 L157 99.0 L158 98.5 L159 100.9 L160 105.3 L161 110.5 L162 115.0 L163 117.4 L164 116.9 L165 113.9 L166 109.2 L167 104.1 L168 100.3 L169 98.9 L170 100.1 L171 103.6 L172 108.3 L173 112.8 L174 115.8 L175 116.4 L176 114.5 L177 110.8 L178 106.5 L179 102.7 L180 100.7 L181 100.9 L182 103.1 L183 106.6 L184 110.3 L185 113.2 L186 114.3 L187 113.5 L188 111.3 L189 108.2 L190 105.4 L191 103.6 L192 103.2 L193 104.2 L194 106.2 L195 108.5 L196 110.2 L197 111.1 L198 111.0 L199 110.0 L200 108.6" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.75"/><path d="M90 124.2 L91 124.6 L92 124.9 L93 125.0 L94 124.8 L95 124.2 L96 123.5 L97 122.7 L98 122.2 L99 122.2 L100 122.9 L101 124.0 L102 125.3 L103 126.3 L104 126.8 L105 126.4 L106 125.3 L107 123.5 L108 121.7 L109 120.5 L110 120.2 L111 121.0 L112 122.9 L113 125.3 L114 127.6 L115 128.9 L116 128.8 L117 127.2 L118 124.5 L119 121.5 L120 119.0 L121 117.8 L122 118.5 L123 121.0 L124 124.5 L125 128.0 L126 130.6 L127 131.3 L128 129.8 L129 126.5 L130 122.2 L131 118.3 L132 116.0 L133 115.9 L134 118.3 L135 122.5 L136 127.4 L137 131.3 L138 133.2 L139 132.4 L140 129.1 L141 124.1 L142 118.9 L143 115.2 L144 113.9 L145 115.7 L146 120.0 L147 125.6 L148 130.8 L149 134.0 L150 134.4 L151 131.6 L152 126.6 L153 120.7 L154 115.8 L155 113.2 L156 113.9 L157 117.5 L158 123.1 L159 128.9 L160 133.3 L161 134.9 L162 133.3 L163 129.0 L164 123.2 L165 117.7 L166 114.1 L167 113.5 L168 116.0 L169 120.8 L170 126.4 L171 131.2 L172 133.8 L173 133.4 L174 130.3 L175 125.5 L176 120.4 L177 116.5 L178 115.0 L179 116.1 L180 119.5 L181 124.0 L182 128.3 L183 131.1 L184 131.7 L185 130.0 L186 126.7 L187 122.9 L188 119.7 L189 117.9 L190 118.1 L191 119.9 L192 122.7 L193 125.6 L194 127.7 L195 128.4 L196 127.8 L197 126.2 L198 124.3 L199 122.6 L200 121.7" fill="none" stroke="#C8CCD0" stroke-width=".9" opacity="0.85"/>
+<text x="150" y="162" fill="#F2F2F2" font-size="9" letter-spacing="1.5" text-anchor="middle" font-weight="700" font-family="JetBrains Mono,Space Mono,Courier New,monospace">STATIC BEFORE THE SIGNAL</text>
+<text x="150" y="178" fill="#6E7278" font-size="7.5" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">UNRELEASED // 1ST EP</text>
+<text x="150" y="196" fill="#4A4F55" font-size="7" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">40 HZ</text>
+</svg>
+        </div>
+        <h2 class="artifact-title">
+          STATIC BEFORE THE SIGNAL // DEBUT EP
+        </h2>
+        <p class="artifact-desc">
+          The unreleased first EP of NFFP SYSTEMS. Heard first by Nodes. Released later, on our terms.
+        </p>
+        <ul class="spec-list">
+          <li>UNRELEASED // NO DATE PUBLISHED</li>
+          <li>NODES HEAR IT FIRST</li>
+          <li>FORMAT AND RELEASE TERMS: TO BE ANNOUNCED</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=STATIC%20BEFORE%20THE%20SIGNAL%20//%20NOTIFY%20ME">
+          GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </a>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 07 // DIGITAL + 3D</span>
+          <span>STATUS: COMING SOON</span>
+        </div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Neuron emblem, 3D wireframe preview"><rect width="300" height="210" fill="#050507"/><path d="M0 35H300M0 70H300M0 105H300M0 140H300M0 175H300M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210" stroke="#1a1c20" stroke-width=".6"/>
+<circle cx="150" cy="100" r="92" fill="url(#gGlow)"/>
+<g><animateTransform attributeName="transform" type="rotate" from="0 150 100" to="360 150 100" dur="48s" repeatCount="indefinite"/>
+<g stroke="#C8CCD0" stroke-width=".8" opacity=".8"><line x1="150" y1="100" x2="212.0" y2="100.0"/><line x1="150" y1="100" x2="193.8" y2="143.8"/><line x1="150" y1="100" x2="150.0" y2="162.0"/><line x1="150" y1="100" x2="106.2" y2="143.8"/><line x1="150" y1="100" x2="88.0" y2="100.0"/><line x1="150" y1="100" x2="106.2" y2="56.2"/><line x1="150" y1="100" x2="150.0" y2="38.0"/><line x1="150" y1="100" x2="193.8" y2="56.2"/><line x1="212.0" y1="100.0" x2="193.8" y2="143.8"/><line x1="193.8" y1="143.8" x2="150.0" y2="162.0"/><line x1="150.0" y1="162.0" x2="106.2" y2="143.8"/><line x1="106.2" y1="143.8" x2="88.0" y2="100.0"/><line x1="88.0" y1="100.0" x2="106.2" y2="56.2"/><line x1="106.2" y1="56.2" x2="150.0" y2="38.0"/><line x1="150.0" y1="38.0" x2="193.8" y2="56.2"/><line x1="193.8" y1="56.2" x2="212.0" y2="100.0"/><line x1="177.8" y1="111.2" x2="193.8" y2="143.8"/><line x1="138.8" y1="127.8" x2="106.2" y2="143.8"/><line x1="122.2" y1="88.8" x2="106.2" y2="56.2"/><line x1="161.2" y1="72.2" x2="193.8" y2="56.2"/></g><circle cx="212.0" cy="100.0" r="3" fill="#F2F2F2"/><circle cx="193.8" cy="143.8" r="3" fill="#F2F2F2"/><circle cx="150.0" cy="162.0" r="3" fill="#F2F2F2"/><circle cx="106.2" cy="143.8" r="3" fill="#F2F2F2"/><circle cx="88.0" cy="100.0" r="3" fill="#F2F2F2"/><circle cx="106.2" cy="56.2" r="3" fill="#F2F2F2"/><circle cx="150.0" cy="38.0" r="3" fill="#F2F2F2"/><circle cx="193.8" cy="56.2" r="3" fill="#F2F2F2"/><circle cx="177.8" cy="111.2" r="2.2" fill="#C8CCD0"/><circle cx="138.8" cy="127.8" r="2.2" fill="#C8CCD0"/><circle cx="122.2" cy="88.8" r="2.2" fill="#C8CCD0"/><circle cx="161.2" cy="72.2" r="2.2" fill="#C8CCD0"/><circle cx="150" cy="100" r="9" fill="url(#gChrome)"/></g>
+<text x="14" y="22" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">.GLB // 3D EMBLEM</text><text x="14" y="200" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">WIREFRAME PREVIEW</text>
+</svg>
+        </div>
+        <h2 class="artifact-title">
+          NEURON EMBLEM // 3D SCULPTURE
+        </h2>
+        <p class="artifact-desc">
+          The liquid-chrome glass-neuron emblem as a digital 3D object, built for screens, AR rooms and print.
+        </p>
+        <ul class="spec-list">
+          <li>.GLB FILE // VIEW IN 3D AND AR</li>
+          <li>MADE IN-HOUSE // ARTIST-OWNED</li>
+          <li>RELEASE TERMS: TO BE ANNOUNCED</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=NEURON%20EMBLEM%20//%20NOTIFY%20ME">
+          GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
+        </a>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div>
+        <div class="card-meta">
+          <span>ARTIFACT 08 // PHYSICAL</span>
+          <span>STATUS: COMING SOON</span>
+        </div>
+        <div class="card-preview art"><div class="ribbon">COMING SOON</div>
+          <svg viewBox="0 0 300 210" role="img" aria-label="NFFP master sign, 60 centimetre blueprint render"><rect width="300" height="210" fill="#050507"/><path d="M0 35H300M0 70H300M0 105H300M0 140H300M0 175H300M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210" stroke="#1a1c20" stroke-width=".6"/>
+<circle cx="150" cy="76" r="84" fill="url(#gGlow)"/><rect x="88" y="18" width="124" height="116" fill="none" stroke="#2B2E33" stroke-width=".8"/><rect x="92" y="22" width="124" height="116" fill="none" stroke="#3a3e44" stroke-width=".8"/><rect x="96" y="26" width="124" height="116" fill="none" stroke="#4A4F55" stroke-width=".8"/><rect x="100" y="30" width="124" height="116" fill="none" stroke="#6E7278" stroke-width=".8"/><rect x="104" y="34" width="124" height="116" fill="none" stroke="#8D939A" stroke-width=".8"/>
+<rect x="106" y="34" width="124" height="116" fill="#0a0b0d" stroke="#F2F2F2" stroke-width="1"/><path d="M82 18H94M88 12V24" stroke="#C8CCD0" stroke-width=".8"/><path d="M206 18H218M212 12V24" stroke="#C8CCD0" stroke-width=".8"/><path d="M82 134H94M88 128V140" stroke="#C8CCD0" stroke-width=".8"/><path d="M206 134H218M212 128V140" stroke="#C8CCD0" stroke-width=".8"/>
+<text x="168" y="86" fill="#F2F2F2" font-size="13" letter-spacing="2" text-anchor="middle" font-weight="700" font-family="JetBrains Mono,Space Mono,Courier New,monospace">NOTHING</text><text x="168" y="104" fill="#F2F2F2" font-size="13" letter-spacing="2" text-anchor="middle" font-weight="700" font-family="JetBrains Mono,Space Mono,Courier New,monospace">IS LISTED.</text>
+<path d="M88 160H212" stroke="#C8CCD0" stroke-width=".8"/><path d="M88.0 158v10" stroke="#6E7278" stroke-width=".7"/><path d="M100.4 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M112.8 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M125.2 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M137.6 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M150.0 158v10" stroke="#6E7278" stroke-width=".7"/><path d="M162.4 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M174.8 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M187.2 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M199.6 158v6" stroke="#6E7278" stroke-width=".7"/><path d="M212.0 158v10" stroke="#6E7278" stroke-width=".7"/>
+<text x="150" y="184" fill="#F2F2F2" font-size="9" letter-spacing="1.5" text-anchor="middle" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">60 CM</text><text x="14" y="22" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">5-LAYER BLUEPRINT</text>
+</svg>
+        </div>
+        <h2 class="artifact-title">
+          MASTER SIGN // 60 CM
+        </h2>
+        <p class="artifact-desc">
+          The NFFP sign that marks the room. Layered blueprint build, made by hand in Rabat–Salé.
+        </p>
+        <ul class="spec-list">
+          <li>60 CM // 5-LAYER BUILD</li>
+          <li>OPTIONAL LED EDGE</li>
+          <li>EDITION AND PRICE: NOT PUBLISHED</li>
+        </ul>
+      </div>
+      <div class="btn-stack">
+        <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=MASTER%20SIGN%20//%20NOTIFY%20ME">
           GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ
         </a>
       </div>
@@ -435,6 +612,9 @@
 
 <script src="./assets/i18n.js"></script>
 <script>
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".card-preview svg").forEach(function (v) { if (v.pauseAnimations) v.pauseAnimations(); });
+  }
 
   function copyArtifactsMail() {
     navigator.clipboard.writeText("artifacts@nffp-systems.xyz").then(() => {
