@@ -264,17 +264,34 @@
       <stop offset="0" stop-color="#F2F2F2"/><stop offset=".25" stop-color="#8D939A"/><stop offset=".5" stop-color="#C8CCD0"/><stop offset=".75" stop-color="#4A4F55"/><stop offset="1" stop-color="#F2F2F2"/>
     </linearGradient>
     <pattern id="pLayers" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".55"/></pattern>
-    <symbol id="fig" viewBox="0 0 120 170">
-      <g fill="none" stroke="#C8CCD0" stroke-width="1.4" stroke-linecap="round">
-        <path d="M60 15V4"/><path d="M48 19L37 8"/><path d="M72 19L83 8"/><path d="M42 29L27 25"/><path d="M78 29L93 25"/>
-        <path d="M28 82L12 104L8 130"/><path d="M92 82L108 104L112 130"/><path d="M44 136L40 162"/><path d="M76 136L80 162"/>
-      </g>
-      <g fill="#F2F2F2"><circle cx="60" cy="4" r="2.6"/><circle cx="37" cy="8" r="2.4"/><circle cx="83" cy="8" r="2.4"/><circle cx="27" cy="25" r="2.2"/><circle cx="93" cy="25" r="2.2"/><circle cx="8" cy="130" r="2.8"/><circle cx="112" cy="130" r="2.8"/><circle cx="40" cy="162" r="2.6"/><circle cx="80" cy="162" r="2.6"/></g>
-      <ellipse cx="60" cy="37" rx="17" ry="21" fill="url(#gChrome)"/>
-      <rect x="53" y="56" width="14" height="10" fill="url(#gChrome)"/>
-      <path d="M26 84Q60 64 94 84L88 136Q60 144 32 136Z" fill="url(#gChrome)"/>
-      <path d="M45 37H75" stroke="#08080A" stroke-width="3" opacity=".55"/>
-      <g fill="url(#pLayers)" opacity=".5"><ellipse cx="60" cy="37" rx="17" ry="21"/><rect x="53" y="56" width="14" height="10"/><path d="M26 84Q60 64 94 84L88 136Q60 144 32 136Z"/></g>
+    <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <symbol id="fig" viewBox="0 0 120 220">
+      <!-- boots + legs -->
+      <path d="M34 124H86L88 190H68L62 142H58L52 190H32Z" fill="#101214"/>
+      <ellipse cx="44" cy="158" rx="8" ry="7" fill="#1b1e21"/><ellipse cx="76" cy="158" rx="8" ry="7" fill="#1b1e21"/>
+      <path d="M28 190H52L55 212H22Z" fill="#0a0b0c" stroke="#2a2d30" stroke-width=".8"/><path d="M68 190H92L98 212H65Z" fill="#0a0b0c" stroke="#2a2d30" stroke-width=".8"/>
+      <path d="M33 199H50M70 199H87" stroke="#3a3e42" stroke-width="1"/>
+      <!-- torso -->
+      <path d="M34 66H86L94 112L90 126H30L26 112Z" fill="#4a4f55"/>
+      <rect x="52" y="64" width="16" height="62" fill="#0b0d0c"/>
+      <path d="M34 96H55V124H31Z" fill="#1f4a2c"/><path d="M85 96H65V124H89Z" fill="#1f4a2c"/>
+      <path d="M34 70H52V94H36Z" fill="#5a6068" opacity=".6"/><path d="M86 70H68V94H84Z" fill="#5a6068" opacity=".6"/>
+      <path d="M60 60V126" stroke="#8CFF7A" stroke-width="1" opacity=".85"/>
+      <rect x="31" y="124" width="58" height="5" fill="#0b0d0c"/>
+      <!-- arms, hands in pockets -->
+      <path d="M34 66L21 92L25 118L37 120L38 92Z" fill="#454a50"/><path d="M86 66L99 92L95 118L83 120L82 92Z" fill="#454a50"/>
+      <path d="M21 108L25 118L37 120L38 112Z" fill="#1f4a2c"/><path d="M99 108L95 118L83 120L82 112Z" fill="#1f4a2c"/>
+      <circle cx="29" cy="82" r="3.4" fill="none" stroke="#9aa0a6" stroke-width=".8"/>
+      <!-- collar + hood -->
+      <path d="M38 52L50 46V68L33 76Z" fill="#2c3036"/><path d="M82 52L70 46V68L87 76Z" fill="#2c3036"/>
+      <path d="M40 36Q40 8 60 8Q80 8 80 36L77 54Q60 62 43 54Z" fill="#0b0d0c" stroke="#23272b" stroke-width="1"/>
+      <!-- mask seams + eyes + respirator -->
+      <path d="M47 18Q60 12 73 18M46 28Q44 40 48 52M74 28Q76 40 72 52" fill="none" stroke="#8CFF7A" stroke-width="1.1" opacity=".9"/>
+      <g filter="url(#fGlow)" fill="#8CFF7A" opacity=".9"><path d="M48 31L57 34L56 38L47 35Z"/><path d="M72 31L63 34L64 38L73 35Z"/></g>
+      <path d="M48.5 31.6L56.5 34.4L55.8 37L47.8 34.6Z" fill="#E9FFD9"/><path d="M71.5 31.6L63.5 34.4L64.2 37L72.2 34.6Z" fill="#E9FFD9"/>
+      <path d="M52 43H68L66 55H54Z" fill="#17191b" stroke="#2f3338" stroke-width=".8"/>
+      <path d="M56 46V53M60 46V53M64 46V53" stroke="#4a4f55" stroke-width=".9"/>
+      <!-- print layers over everything -->
     </symbol>
   </defs>
 </svg>
@@ -376,11 +393,11 @@
           <span>STATUS: COMING SOON</span>
         </div>
         <div class="card-preview art"><div class="ribbon">COMING SOON</div>
-          <svg viewBox="0 0 300 210" role="img" aria-label="Bluecybin 3D-printed character, prototype render"><rect width="300" height="210" fill="#050507"/><path d="M0 35H300M0 70H300M0 105H300M0 140H300M0 175H300M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210" stroke="#1a1c20" stroke-width=".6"/>
+          <svg viewBox="0 0 300 210" role="img" aria-label="Bluecybin masked character, 3D-print prototype render"><rect width="300" height="210" fill="#050507"/><path d="M0 35H300M0 70H300M0 105H300M0 140H300M0 175H300M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210" stroke="#1a1c20" stroke-width=".6"/>
 <circle cx="150" cy="96" r="96" fill="url(#gGlow)"/>
-<ellipse cx="150" cy="190" rx="58" ry="9" fill="#0d0e11" stroke="#C8CCD0" stroke-width=".8"/>
-<ellipse cx="150" cy="186" rx="50" ry="7" fill="none" stroke="#6E7278" stroke-width=".6"/>
-<ellipse cx="150" cy="182" rx="42" ry="6" fill="none" stroke="#4A4F55" stroke-width=".6"/>
+<ellipse cx="150" cy="178" rx="58" ry="9" fill="#0d0e11" stroke="#C8CCD0" stroke-width=".8"/>
+<ellipse cx="150" cy="174" rx="50" ry="7" fill="none" stroke="#6E7278" stroke-width=".6"/>
+<ellipse cx="150" cy="170" rx="42" ry="6" fill="none" stroke="#4A4F55" stroke-width=".6"/>
 <use href="#fig" x="90" y="8" width="120" height="170"/>
 <text x="14" y="22" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">PROTOTYPE 01</text><text x="14" y="200" fill="#6E7278" font-size="8" letter-spacing="1.5" text-anchor="start" font-weight="400" font-family="JetBrains Mono,Space Mono,Courier New,monospace">3D PRINT // LAYER VIEW</text>
 <rect x="0" y="0" width="300" height="2" fill="#F2F2F2" opacity=".16"><animate attributeName="y" values="0;208;0" dur="7s" repeatCount="indefinite"/></rect>
@@ -393,7 +410,7 @@
           A physical collectible character, printed and finished in Rabat–Salé. The first character of the NFFP world.
         </p>
         <ul class="spec-list">
-          <li>FACELESS BY DESIGN // NO ID</li>
+          <li>MASKED BY DESIGN // NO ID</li>
           <li>PHYSICAL FIGURE, 3D-PRINTED</li>
           <li>EDITION SIZE AND FINISH: TO BE ANNOUNCED</li>
           <li>NO SALE OPEN // NO PRICE PUBLISHED</li>
