@@ -99,6 +99,8 @@
     "Sound, visuals, hardware, garments, 3D. Send your portfolio and what you build. Spectators need not apply.": ["Son, visuels, hardware, vêtements, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.", "الصوت، الصورة، الهاردوير، الحوايج، 3D. صيفط البورتفوليو ديالك وشنو كتصاوب. المتفرجين ماشي هنا."],
     "01 // Signal": ["01 // Signal", "01 // Signal"], "02 // Bookings": ["02 // Réservations", "02 // الحجوزات"], "03 // Nodes": ["03 // Nodes", "03 // Nodes"],
     "04 // Press": ["04 // Presse", "04 // الصحافة"], "05 // Artifacts": ["05 // Artefacts", "05 // القطع"], "06 // Ops": ["06 // Ops", "06 // Ops"],
+    "07 // Bluecybin": ["07 // Bluecybin", "07 // Bluecybin"],
+    "The human sentiment of the system": ["Le sentiment humain du système", "الإحساس الإنساني ديال السيستيم"],
     "General transmissions": ["Transmissions générales", "رسائل عامة"], "Venues, riders, artists": ["Lieux, riders, artistes", "فضاءات، ريدرز، فنانين"],
     "Builder portfolios": ["Portfolios de builders", "بورتفوليوهات ديال Builders"], "Media and EPK": ["Médias et EPK", "الإعلام وEPK"],
     "Drop 001, collectibles": ["Drop 001, collectionnables", "Drop 001، المقتنيات"], "Partnerships, grants, governance": ["Partenariats, subventions, gouvernance", "الشراكات، الدعم، الحكامة"],
