@@ -1,4 +1,3 @@
-markdown
 # NFFP.SYSTEMS // PUBLIC PORTAL (`nffp-systems.xyz`)
 
 **Coordinates:** `34.02° N, 6.84° W // RABAT–SALÉ`  
@@ -13,4 +12,14 @@ Official web portal for **NFFP SYSTEMS** (*Not Free Free Party*)—an independen
 * `press@nffp-systems.xyz` — 2026–2050 EPK & media inquiries
 * `artifacts@nffp-systems.xyz` — Drop 001 numbered garments (`01/50–50/50`) & Web 3.0 Access Nodes
 * `ops@nffp-systems.xyz` — Split sheets, association governance & partnerships
-Utilisez le code avec précaution.
+
+## Site
+Static, dependency-free. `index.html` is the portal; assets live in `assets/`. No build step.
+Deployed by GitHub Pages with the custom domain in `CNAME`.
+
+### Brand rules baked into the portal
+- Void black `#08080A`, signal white `#F2F2F2`, chrome `#C8CCD0`, tactical gray `#6E7278`.
+- `--signal` (red) is used only for the live status dot. Set it to `var(--chrome)` for strict monochrome.
+- EN and FR stacked on every public block. No emojis. No price. No fabric specs. No public event announcement.
+- Never commit passwords, API keys, wallet keys or form secrets.
+

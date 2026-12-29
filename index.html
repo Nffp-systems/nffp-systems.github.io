@@ -1,412 +1,458 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NFFP SYSTEMS // PROTOCOL PORTAL</title>
-<meta name="description" content="NFFP SYSTEMS (34.02° N, 6.84° W // Rabat–Salé). Not a club. Not a retail brand. Independent sound, hardware, and spatial/AR ecosystem. 50 nodes only." />
-<link rel="icon" type="image/png" href="./logo.png" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NFFP SYSTEMS // NOTHING IS LISTED. // Rabat–Salé</title>
+<meta name="description" content="NFFP SYSTEMS is an independent sound, hardware and wearable-artifact collective in Rabat–Salé. 50 Nodes only. Nothing is listed. / Collectif indépendant de son, de hardware et d'artefacts portables à Rabat–Salé.">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NFFP SYSTEMS // NOTHING IS LISTED.">
+<meta property="og:description" content="Observe the signal. Or step inside. / Observe le signal. Ou entre.">
+<link rel="canonical" href="https://nffp-systems.xyz/">
+<meta property="og:url" content="https://nffp-systems.xyz/">
+<meta property="og:image" content="https://nffp-systems.xyz/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","url":"https://nffp-systems.xyz/","name":"NFFP SYSTEMS","alternateName":"Not Free Free Party","description":"Independent sound, hardware and wearable-artifact collective in Rabat–Salé, Morocco.","email":"signal@nffp-systems.xyz","areaServed":"Rabat–Salé, Morocco","sameAs":["https://www.instagram.com/nffp.systems","https://www.tiktok.com/@nffp.systems","https://www.youtube.com/@nffp.systems","https://github.com/Nffp-systems"]}
+</script>
 <style>
-  :root {
-    --void: #08080A;
-    --panel: #0B0C0F;
-    --white: #F2F2F2;
-    --chrome: #C8CCD0;
-    --gray: #6E7278;
-    --line: rgba(200, 204, 208, 0.22);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background-color: var(--void);
-    color: var(--white);
-    font-family: "JetBrains Mono", "Space Mono", "Courier New", monospace;
-    line-height: 1.55;
-    overflow-x: hidden;
-    padding: 24px 18px;
-    background-image:
-      radial-gradient(circle at 50% 0%, rgba(200, 204, 208, 0.09), transparent 60%),
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
-  }
-  .hud-shell {
-    max-width: 1080px;
-    margin: 0 auto;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    position: relative;
-    padding: 28px 24px;
-  }
-  .bracket {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-color: var(--chrome);
-    border-style: solid;
-    pointer-events: none;
-  }
-  .b-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-  .b-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
-  .b-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
-  .b-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-  .top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--gray);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 14px;
-    margin-bottom: 24px;
-    text-transform: uppercase;
-  }
-  .status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: var(--white);
-    border-radius: 50%;
-    margin-right: 6px;
-    box-shadow: 0 0 8px var(--white);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  .lang-switch { display: flex; gap: 6px; }
-  .lang-btn {
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--gray);
-    font-family: inherit;
-    font-size: 11px;
-    padding: 3px 9px;
-    cursor: pointer;
-    letter-spacing: 0.1em;
-    transition: all 0.2s ease;
-  }
-  .lang-btn.active, .lang-btn:hover {
-    border-color: var(--white);
-    color: var(--void);
-    background: var(--white);
-    font-weight: 700;
-  }
-  .hero {
-    text-align: center;
-    padding: 12px 10px 28px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
-  .logo-frame {
-    width: 196px;
-    height: 196px;
-    margin: 0 auto 20px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #000000;
-    border-radius: 50%;
-    box-shadow: 0 0 36px rgba(200, 204, 208, 0.16);
-  }
-  .logo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 50%;
-    display: block;
-    mix-blend-mode: lighten;
-  }
-  .hero-title {
-    font-size: clamp(22px, 4vw, 34px);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    background: linear-gradient(180deg, #FFFFFF 0%, #C8CCD0 65%, #7C8087 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
-  }
-  .hero-sub {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--chrome);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .manifesto-copy {
-    max-width: 720px;
-    margin: 0 auto;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px;
-    color: #D2D5DA;
-  }
-  .divider {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--gray);
-    font-size: 11px;
-    margin: 22px 0;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .divider span.line { flex: 1; height: 1px; background: var(--line); margin: 0 10px; }
-  .tx-box {
-    border: 1px solid rgba(242, 242, 242, 0.35);
-    background: linear-gradient(135deg, rgba(200,204,208,0.06), rgba(8,8,10,0.9));
-    padding: 20px;
-    margin-bottom: 24px;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 20px;
-    align-items: center;
-  }
-  @media (max-width: 720px) { .tx-box { grid-template-columns: 1fr; } }
-  .tx-tag { font-size: 11px; color: var(--gray); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
-  .tx-title { font-size: 18px; letter-spacing: 0.12em; color: var(--white); text-transform: uppercase; margin-bottom: 8px; }
-  .tx-rules { font-size: 12px; color: var(--chrome); list-style: none; }
-  .tx-rules li { margin-bottom: 4px; }
-  .tx-rules li::before { content: "+ "; color: var(--gray); }
-  .countdown-panel { border: 1px solid var(--line); padding: 14px; text-align: center; background: #070709; }
-  .countdown-label { font-size: 10px; letter-spacing: 0.16em; color: var(--gray); margin-bottom: 6px; text-transform: uppercase; }
-  .countdown-timer { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: var(--white); }
-  .tally-badge { margin-top: 8px; font-size: 11px; color: var(--chrome); letter-spacing: 0.14em; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
-  @media (max-width: 780px) { .grid-3 { grid-template-columns: 1fr; } }
-  .node-card { border: 1px solid var(--line); padding: 18px; background: rgba(8, 8, 10, 0.7); transition: border-color 0.25s ease; }
-  .node-card:hover { border-color: var(--white); }
-  .node-index { font-size: 11px; color: var(--gray); letter-spacing: 0.14em; margin-bottom: 6px; }
-  .node-title { font-size: 14px; letter-spacing: 0.12em; color: var(--white); text-transform: uppercase; margin-bottom: 8px; }
-  .node-desc { font-family: "Inter", sans-serif; font-size: 13px; color: #B4B8C0; }
-  .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
-  @media (max-width: 780px) { .dept-grid { grid-template-columns: 1fr; } }
-  .dept-item { border: 1px solid var(--line); padding: 10px 12px; font-size: 11px; display: flex; flex-direction: column; gap: 3px; background: #08080A; }
-  .dept-label { color: var(--gray); letter-spacing: 0.12em; text-transform: uppercase; }
-  .dept-mail { color: var(--white); text-decoration: none; letter-spacing: 0.04em; }
-  .dept-mail:hover { text-decoration: underline; }
-  .cta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
-  @media (max-width: 680px) { .cta-grid { grid-template-columns: 1fr; } }
-  .cta-btn {
-    display: block; text-align: center; text-decoration: none;
-    border: 1px solid var(--chrome); padding: 14px 16px; font-size: 12px;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--white);
-    background: transparent; cursor: pointer; font-family: inherit; transition: all 0.2s ease;
-  }
-  .cta-btn.primary { background: var(--white); color: var(--void); font-weight: 700; }
-  .cta-btn:hover { background: var(--chrome); color: var(--void); }
-  .copy-feedback { text-align: center; font-size: 11px; color: var(--chrome); letter-spacing: 0.12em; min-height: 18px; margin-bottom: 12px; }
-  .footer-bar {
-    border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap;
-    justify-content: space-between; gap: 10px; font-size: 10px; letter-spacing: 0.14em;
-    color: var(--gray); text-transform: uppercase;
-  }
-  .footer-links a { color: var(--chrome); text-decoration: none; margin-left: 12px; }
-  .footer-links a:hover { color: var(--white); }
+:root{
+  --void:#08080A; --black:#000; --white:#F2F2F2; --chrome:#C8CCD0; --gray:#6E7278; --deep:#2B2E33; --line:#1b1d21;
+  --signal:#E81E32; /* single live-status accent. Set to var(--chrome) for strict monochrome. */
+  --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--void)}
+body{background:var(--void);color:var(--white);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--chrome);color:var(--void)}
+:focus-visible{outline:1px solid var(--chrome);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--void);padding:8px 12px;font-family:var(--mono);font-size:12px;z-index:100}
+.skip:focus{left:8px}
+
+/* analog texture */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.055;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:89;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px);opacity:.35}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);opacity:.6}
+
+/* type */
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em}
+.tiny{font-size:11px;color:var(--gray)}
+.chrome{background:linear-gradient(100deg,#fff 0%,var(--chrome) 28%,var(--gray) 50%,var(--chrome) 72%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+h1,h2,h3{font-family:var(--mono);text-transform:uppercase;font-weight:700;letter-spacing:.04em;line-height:1.05}
+h2{font-size:clamp(30px,5.6vw,68px)}
+.en{color:var(--white)}
+.fr{color:var(--gray);margin-top:.35em}
+.fr[lang]{font-style:normal}
+.lead .en{font-size:clamp(18px,2.2vw,26px);font-weight:300;max-width:34ch}
+.lead .fr{font-size:clamp(15px,1.7vw,19px);max-width:40ch}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:linear-gradient(to bottom,rgba(8,8,10,.92),rgba(8,8,10,0));backdrop-filter:blur(3px)}
+.mark{display:flex;align-items:center;gap:10px;font-size:12px}
+.mark img{width:30px;height:30px}
+.links{display:flex;gap:26px;font-size:11px}
+.links a{color:var(--gray);transition:color .2s}
+.links a:hover{color:var(--white)}
+.cta{border:1px solid var(--chrome);padding:10px 16px;font-size:11px;color:var(--white);position:relative;transition:background .25s,color .25s}
+.cta:hover{background:var(--chrome);color:var(--void)}
+.cta.ghost{border-color:var(--deep);color:var(--chrome)}
+.menu{display:none;background:none;border:1px solid var(--deep);color:var(--chrome);padding:8px 12px;font-size:11px;cursor:pointer}
+@media (max-width:900px){
+  .links{position:fixed;inset:56px 0 auto 0;flex-direction:column;gap:0;background:rgba(8,8,10,.97);border-bottom:1px solid var(--deep);transform:translateY(-130%);transition:transform .35s}
+  .links.open{transform:none}
+  .links a{padding:18px var(--pad);border-top:1px solid var(--line);font-size:13px}
+  .menu{display:block}
+  nav .cta{display:none}
+}
+
+/* sections */
+section{position:relative;padding:clamp(64px,9vw,120px) var(--pad)}
+.sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:clamp(36px,6vw,72px);font-size:11px;color:var(--gray)}
+.sec-head b{color:var(--chrome);font-weight:700}
+.sec-head i{flex:1;height:1px;background:var(--deep);align-self:center}
+.brackets{position:relative}
+.brackets::before,.brackets::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--chrome);opacity:.7}
+.brackets::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
+.brackets::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:96px;padding-bottom:64px;overflow:hidden}
+.hero-inner{position:relative;z-index:2;display:grid;gap:20px;justify-items:center}
+.logo-wrap{position:relative;width:min(74vw,44vh,500px);aspect-ratio:1;perspective:900px}
+.logo-wrap img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:transform .15s ease-out;filter:drop-shadow(0 0 40px rgba(200,204,208,.18));will-change:transform}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 70s linear infinite;opacity:.8}
+.ring.r2{inset:-6%;width:112%;height:112%;animation-duration:110s;animation-direction:reverse;opacity:.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{font-size:clamp(26px,6.4vw,84px);letter-spacing:.01em}
+.sub{font-size:clamp(12px,1.5vw,15px);color:var(--chrome)}
+.sub .fr{color:var(--gray);margin-top:.2em}
+.boot{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gray);text-align:left;min-height:6.2em;min-width:min(88vw,380px);border-left:1px solid var(--deep);padding-left:14px;text-transform:uppercase}
+.boot span{display:block;white-space:nowrap}
+.caret::after{content:"_";animation:blink 1s steps(2) infinite;color:var(--chrome)}
+@keyframes blink{50%{opacity:0}}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hud{position:absolute;z-index:3;font-size:10px;color:var(--gray);display:flex;gap:10px;align-items:center}
+.hud.tl{top:84px;left:var(--pad)} .hud.tr{top:84px;right:var(--pad)} .hud.bl{bottom:26px;left:var(--pad)} .hud.br{bottom:26px;right:var(--pad)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (max-width:720px){.hud.tr,.hud.bl,.hud.br{display:none}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--deep);overflow:hidden;padding:14px 0;background:var(--black)}
+.marquee div{display:flex;gap:48px;white-space:nowrap;animation:slide 38s linear infinite;width:max-content;font-size:12px;color:var(--chrome)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* signal */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.pillars{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--deep)}
+.pillar{padding:22px;border:1px solid var(--deep);margin:-1px 0 0 -1px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.pillar b{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--chrome)}
+.pillar span{font-size:13px;color:var(--gray)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--deep);border:1px solid var(--deep);margin-top:clamp(50px,8vw,100px)}
+.stat{background:var(--void);padding:26px 20px}
+.stat strong{display:block;font-family:var(--mono);font-size:clamp(26px,4vw,48px);line-height:1}
+.stat small{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* protocol */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--deep)}
+.step{padding:34px 26px 40px 0;border-right:1px solid var(--deep);padding-left:26px}
+.step:first-child{padding-left:0}.step:last-child{border-right:0}
+.step .n{font-family:var(--mono);font-size:clamp(60px,9vw,120px);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--chrome);opacity:.55;transition:opacity .3s}
+.step:hover .n{opacity:1}
+.step h3{font-size:18px;margin:18px 0 10px;letter-spacing:.14em}
+.step p{font-size:14px;max-width:30ch}
+@media (max-width:820px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--deep);padding-left:0}}
+.rule{margin-top:clamp(40px,6vw,70px);padding:26px;border:1px solid var(--deep);display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.rule .en{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+
+/* drop */
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+@media (max-width:860px){.drop{grid-template-columns:1fr}}
+.shot{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#17181c 0%,var(--black) 70%);border:1px solid var(--deep)}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot .tag-n{position:absolute;left:14px;bottom:12px;font-size:10px;color:var(--gray)}
+.shot .tag-s{position:absolute;right:14px;top:12px;font-size:10px;color:var(--chrome)}
+.spec{margin:28px 0;border-top:1px solid var(--deep)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--deep);font-size:12px}
+.spec div span:first-child{color:var(--gray)}
+.spec div span:last-child{font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.note{font-size:12px;color:var(--gray);margin-top:16px}
+
+/* transmissions */
+.tx{border:1px solid var(--deep);padding:clamp(26px,5vw,60px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,4vw,50px);align-items:center;background:linear-gradient(120deg,rgba(43,46,51,.25),transparent 60%)}
+.disc{width:clamp(110px,16vw,190px);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at 50% 50%,#0c0c0e 0 2px,#15161a 2px 3px);border:1px solid var(--deep);display:grid;place-items:center;animation:spin 14s linear infinite}
+.disc::after{content:"";width:34%;height:34%;border-radius:50%;background:conic-gradient(from 0deg,#fff,var(--chrome),var(--gray),var(--chrome),#fff);}
+.tx h3{font-size:clamp(24px,4vw,48px)}
+.chip{display:inline-block;border:1px solid var(--chrome);padding:6px 12px;font-size:10px;color:var(--chrome);white-space:nowrap}
+@media (max-width:760px){.tx{grid-template-columns:1fr;justify-items:start}}
+.sigbtn{margin-top:24px;background:none;border:1px solid var(--deep);color:var(--chrome);padding:12px 16px;font-size:11px;cursor:pointer;transition:border-color .2s}
+.sigbtn:hover{border-color:var(--chrome)}
+
+/* builders */
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--deep);border:1px solid var(--deep)}
+.node{background:var(--void);padding:28px 22px 26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.node:hover{background:#101114}
+.node em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.14em}
+.node h3{font-size:22px;letter-spacing:.06em;margin:60px 0 8px}
+.node p{font-size:13px;color:var(--gray)}
+@media (max-width:900px){.roster{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.roster{grid-template-columns:1fr}}
+
+/* room code */
+.code{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.code div{padding:34px 26px;border:1px solid var(--deep);margin:-1px 0 0 -1px}
+.code b{display:block;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:15px;margin-bottom:12px;color:var(--chrome)}
+.code p{font-size:14px}
+@media (max-width:820px){.code{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding-bottom:clamp(80px,10vw,130px)}
+.contact h2{margin-bottom:26px}
+.mail{display:inline-block;margin-top:34px;font-family:var(--mono);font-size:clamp(14px,2.6vw,26px);letter-spacing:.08em;border-bottom:1px solid var(--chrome);padding-bottom:6px;word-break:break-all}
+.contact .lead{display:grid;justify-items:center;text-align:center}
+
+
+/* department routing */
+.dept{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--deep);border:1px solid var(--deep);margin-top:clamp(50px,7vw,90px);text-align:left}
+.dept a{background:var(--void);padding:24px 22px;display:flex;flex-direction:column;gap:8px;transition:background .25s}
+.dept a:hover{background:#101114}
+.dept em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+.dept b{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--chrome);word-break:break-all}
+.dept span{font-size:13px;color:var(--gray)}
+@media (max-width:900px){.dept{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dept{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:grid;gap:26px;font-size:11px;color:var(--gray)}
+.foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:var(--chrome)}
+.foot-links a:hover{color:var(--white)}
+.end{text-align:center;color:var(--gray);opacity:.6;font-size:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  body::before{animation:none}
+}
 </style>
 </head>
 <body>
-<div class="hud-shell">
-  <span class="bracket b-tl"></span>
-  <span class="bracket b-tr"></span>
-  <span class="bracket b-bl"></span>
-  <span class="bracket b-br"></span>
+<a class="skip mono" href="#signal">Skip to content</a>
 
-  <div class="top-bar">
-    <div><span class="status-dot"></span>NFFP-SYSTEMS.XYZ // 34.02° N, 6.84° W // RABAT–SALÉ</div>
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+<nav aria-label="Primary">
+  <a class="mark mono" href="#top" aria-label="NFFP SYSTEMS home"><img src="assets/icon-192.png" alt="" width="30" height="30"><span>NFFP SYSTEMS</span></a>
+  <div class="links mono" id="links">
+    <a href="#signal">Signal</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#drop">Drop 001</a>
+    <a href="#transmissions">Transmissions</a>
+    <a href="#builders">Builders</a>
+    <a href="shop.html">Shop</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance</a>
+  <button class="menu mono" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="hud tl mono"><span class="dot" aria-hidden="true"></span><span>Signal live // <span id="clock">--:--:--</span> Rabat</span></div>
+  <div class="hud tr mono">34.02° N, 6.84° W</div>
+  <div class="hud bl mono">Log 002 // Nodes: 50 max</div>
+  <div class="hud br mono">No cameras on the floor</div>
+
+  <div class="hero-inner">
+    <div class="logo-wrap" id="logo">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="#6E7278" stroke-width=".4" stroke-dasharray="1 3"/><g stroke="#C8CCD0" stroke-width=".5" opacity=".8"><path d="M100 0v10M100 190v10M0 100h10M190 100h10"/><path d="M29 29l7 7M171 29l-7 7M29 171l7-7M171 171l-7-7" opacity=".5"/></g></svg>
+      <svg class="ring r2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="none" stroke="#2B2E33" stroke-width=".5"/><circle cx="100" cy="1" r="1.2" fill="#C8CCD0"/><circle cx="199" cy="100" r="1" fill="#6E7278"/></svg>
+      <img src="assets/logo.webp" alt="NFFP SYSTEMS liquid-chrome emblem" width="900" height="900" fetchpriority="high">
+    </div>
+    <h1 class="tag chrome">Nothing is listed.</h1>
+    <div class="sub mono">
+      <p class="en">Observe the signal. Or step inside.</p>
+      <p class="fr" lang="fr">Observe le signal. Ou entre.</p>
+    </div>
+    <div class="boot" id="boot" aria-hidden="true"></div>
+    <div class="hero-ctas">
+      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance / Demander l'accès</a>
+      <a class="cta ghost mono" href="https://www.instagram.com/nffp.systems" rel="noopener">Observe the signal</a>
     </div>
   </div>
+</header>
 
-  <div class="hero">
-    <div class="logo-frame">
-      <img src="./logo.png" alt="NFFP SYSTEMS Liquid Chrome Emblem" />
+<div class="marquee mono" aria-hidden="true"><div>
+  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span><span>Rien n'est listé</span><span>//</span>
+  <span>Nothing is listed</span><span>//</span><span>01 garment = 01 access node</span><span>//</span><span>No spectators</span><span>//</span><span>Not a club. Not a retail brand.</span><span>//</span><span>Rabat–Salé</span><span>//</span><span>Rien n'est listé</span><span>//</span>
+</div></div>
+
+<main>
+<section id="signal">
+  <div class="sec-head mono"><b>01</b><span>Signal</span><i></i><span>Who we are</span></div>
+  <div class="split">
+    <div class="lead rv">
+      <h2 class="chrome">Sound.<br>Hardware.<br>Artifact.</h2>
+      <p class="en" style="margin-top:28px">An independent collective operating out of Rabat–Salé. We build sound, analog hardware, wearable artifacts and spatial worlds. Not a club. Not a retail brand.</p>
+      <p class="fr" lang="fr">Un collectif indépendant basé à Rabat–Salé. Nous construisons du son, du hardware analogique, des artefacts portables et des espaces. Pas un club. Pas une marque de retail.</p>
     </div>
-    <h1 class="hero-title">NFFP.SYSTEMS</h1>
-    <div class="hero-sub" data-en="NOTHING IS LISTED. // 01 GARMENT = 01 ACCESS NODE" data-fr="RIEN N'EST LISTÉ. // 01 VÊTEMENT = 01 NŒUD D'ACCÈS">
-      NOTHING IS LISTED. // 01 GARMENT = 01 ACCESS NODE
+    <div class="pillars rv">
+      <div class="pillar"><b>SOUND</b><span>Unlisted transmissions<br><span lang="fr">Transmissions non listées</span></span></div>
+      <div class="pillar"><b>HARDWARE</b><span>Analog, built by hand<br><span lang="fr">Analogique, fait main</span></span></div>
+      <div class="pillar"><b>ARTIFACT</b><span>Numbered garments<br><span lang="fr">Vêtements numérotés</span></span></div>
+      <div class="pillar"><b>SPACE</b><span>Closed-door rooms<br><span lang="fr">Espaces à huis clos</span></span></div>
     </div>
-    <p class="manifesto-copy"
-       data-en="Not a club. Not a retail brand. An independent sound, hardware, and spatial/AR ecosystem operating out of Rabat–Salé. No spectators—everyone involved builds sound, visuals, hardware, or 3D/AR, or steps inside as a verified node."
-       data-fr="Pas un club. Pas une marque commerciale. Un écosystème indépendant dédié au son, au hardware et au spatial/AR basé à Rabat–Salé. Aucun spectateur — chaque membre crée du son, des visuels, du hardware ou de la 3D/AR, ou entre comme nœud vérifié.">
-      Not a club. Not a retail brand. An independent sound, hardware, and spatial/AR ecosystem operating out of Rabat–Salé. No spectators—everyone involved builds sound, visuals, hardware, or 3D/AR, or steps inside as a verified node.
-    </p>
   </div>
-
-  <div class="divider">
-    <span>+</span><span class="line"></span><span>SYSTEM PROTOCOL // 50/50</span><span class="line"></span><span>+</span>
+  <div class="stats rv">
+    <div class="stat"><strong class="chrome">50</strong><small>Nodes maximum</small></div>
+    <div class="stat"><strong class="chrome">01=01</strong><small>Garment = access</small></div>
+    <div class="stat"><strong class="chrome">00</strong><small>Door sales</small></div>
+    <div class="stat"><strong class="chrome">00</strong><small>Cameras on the floor</small></div>
   </div>
+</section>
 
-  <div class="tx-box">
+<section id="protocol">
+  <div class="sec-head mono"><b>02</b><span>Protocol</span><i></i><span>How you enter</span></div>
+  <div class="steps rv">
+    <div class="step"><div class="n">01</div><h3>Signal</h3><p class="en">Observe. We publish fragments, never a schedule.</p><p class="fr" lang="fr">Observe. Nous publions des fragments, jamais un programme.</p></div>
+    <div class="step"><div class="n">02</div><h3>Clearance</h3><p class="en">Request access. Every request is verified by hand.</p><p class="fr" lang="fr">Demande l'accès. Chaque demande est vérifiée à la main.</p></div>
+    <div class="step"><div class="n">03</div><h3>Node</h3><p class="en">Receive your number. Your garment is your key.</p><p class="fr" lang="fr">Reçois ton numéro. Ton vêtement est ta clé.</p></div>
+  </div>
+  <div class="rule rv brackets">
+    <div><p class="en">No spectators.</p><p class="fr" lang="fr" style="font-size:13px">Pas de spectateurs.</p></div>
+    <p style="max-width:52ch;font-size:14px"><span class="en" style="font-family:var(--sans);text-transform:none;letter-spacing:0">Every participant either builds, or enters as a verified Node.</span><br><span class="fr" lang="fr">Chaque participant construit, ou entre comme Node vérifié.</span></p>
+  </div>
+</section>
+
+<section id="drop">
+  <div class="sec-head mono"><b>03</b><span>Drop 001</span><i></i><span>Allocation</span></div>
+  <div class="drop">
+    <div class="shot brackets rv">
+      <img src="assets/hoodie.webp" alt="Drop 001 black hoodie with liquid-chrome NFFP emblem" loading="lazy" width="1000" height="1000">
+      <span class="tag-s mono">Node 001–050</span>
+      <span class="tag-n mono">Woven QR tag = access key</span>
+    </div>
+    <div class="rv">
+      <h2 class="chrome">Drop 001</h2>
+      <p class="en" style="margin-top:24px;font-size:clamp(17px,2vw,22px);max-width:34ch">One garment. One access Node. Numbered 001 to 050.</p>
+      <p class="fr" lang="fr" style="max-width:38ch">Un vêtement. Un Node d'accès. Numéroté de 001 à 050.</p>
+      <div class="spec mono">
+        <div><span>Edition</span><span>50 pieces</span></div>
+        <div><span>Sizes / Tailles</span><span>M // L</span></div>
+        <div><span>Access / Accès</span><span>Woven QR tag</span></div>
+        <div><span>Terms / Conditions</span><span>Shared privately</span></div>
+      </div>
+      <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance / Demander l'accès</a>
+      <p class="note">Not every request is accepted. Terms are shared privately with cleared requests.<br><span lang="fr">Toutes les demandes ne sont pas acceptées. Les conditions sont communiquées en privé.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="transmissions">
+  <div class="sec-head mono"><b>04</b><span>Transmissions</span><i></i><span>Sound</span></div>
+  <div class="tx rv">
+    <div class="disc" aria-hidden="true"></div>
     <div>
-      <div class="tx-tag" data-en="01 // LAUNCH TRANSMISSION — 31.12.26" data-fr="01 // TRANSMISSION DE LANCEMENT — 31.12.26">
-        01 // LAUNCH TRANSMISSION — 31.12.26
-      </div>
-      <h2 class="tx-title" data-en="PRIVATE ROOM // CAPPED CAPACITY" data-fr="SALLE PRIVÉE // CAPACITÉ LIMITÉE">
-        PRIVATE ROOM // CAPPED CAPACITY
-      </h2>
-      <ul class="tx-rules" id="tx-rules-list">
-        <li>50 NODES ONLY (<s>||||</s> <s>||||</s> 50/50)</li>
-        <li>ZERO DOOR SALES — COORDINATES REVEALED POST-CLEARANCE</li>
-        <li>NO CAMERAS ON THE FLOOR — UNLISTED AUDIO TRANSMISSIONS</li>
-      </ul>
+      <p class="tiny mono" style="margin-bottom:12px">Debut EP</p>
+      <h3 class="chrome">Static Before<br>the Signal</h3>
+      <p class="en" style="margin-top:18px;max-width:40ch">Unreleased. The first listen is reserved for Nodes.</p>
+      <p class="fr" lang="fr" style="max-width:44ch">Inédit. La première écoute est réservée aux Nodes.</p>
+      <button class="sigbtn mono" id="sig" aria-pressed="false">Signal: off</button>
     </div>
-    <div class="countdown-panel">
-      <div class="countdown-label" data-en="SIGNAL LOCK // 31.12.26 22:00 WET" data-fr="VERROUILLAGE SIGNAL // 31.12.26 22:00 WET">
-        SIGNAL LOCK // 31.12.26 22:00 WET
-      </div>
-      <div class="countdown-timer" id="countdown">--D --H --M --S</div>
-      <div class="tally-badge">01 GARMENT = 01 ACCESS NODE</div>
-    </div>
+    <span class="chip mono">Unreleased / Inédit</span>
   </div>
+</section>
 
-  <div class="grid-3">
-    <div class="node-card">
-      <div class="node-index">MODULE 01 // AUDIO</div>
-      <h3 class="node-title" data-en="UNLISTED TRANSMISSIONS" data-fr="TRANSMISSIONS NON LISTÉES">UNLISTED TRANSMISSIONS</h3>
-      <p class="node-desc"
-         data-en="Nocturnal hardware sets, industrial electronic releases, and private room acoustics engineered for raw physical presence."
-         data-fr="Sets hardware nocturnes, sorties électroniques industrielles et acoustique de salle privée conçus pour une présence brute.">
-        Nocturnal hardware sets, industrial electronic releases, and private room acoustics engineered for raw physical presence.
-      </p>
-    </div>
-    <div class="node-card">
-      <div class="node-index">MODULE 02 // ARTIFACTS</div>
-      <h3 class="node-title" data-en="DROP 001 ACCESS NODES" data-fr="DROP 001 NŒUDS D'ACCÈS">DROP 001 ACCESS NODES</h3>
-      <p class="node-desc"
-         data-en="50 numbered physical garments (01/50–50/50) functioning as physical access keys to unlisted sound logs and closed-door sessions."
-         data-fr="50 pièces physiques numérotées (01/50–50/50) servant de clés d'accès physiques aux archives sonores et sessions privées.">
-        50 numbered physical garments (01/50–50/50) functioning as physical access keys to unlisted sound logs and closed-door sessions.
-      </p>
-    </div>
-    <div class="node-card">
-      <div class="node-index">MODULE 03 // SPATIAL</div>
-      <h3 class="node-title" data-en="3D / AR ARCHITECTURE" data-fr="ARCHITECTURE 3D / AR">3D / AR ARCHITECTURE</h3>
-      <p class="node-desc"
-         data-en="Open-source Web 3.0 infrastructure, interactive VR/AR character assets, and liquid-chrome visual systems."
-         data-fr="Infrastructure Web 3.0 open-source, personnages interactifs VR/AR et systèmes visuels chrome liquide.">
-        Open-source Web 3.0 infrastructure, interactive VR/AR character assets, and liquid-chrome visual systems.
-      </p>
-    </div>
+<section id="builders">
+  <div class="sec-head mono"><b>05</b><span>Builders</span><i></i><span>Core roster</span></div>
+  <div class="roster rv">
+    <div class="node"><em>NODE // 01</em><div><h3>Bluecybin</h3><p>Resident DJ. Analog hardware.<br><span lang="fr">DJ résident. Hardware analogique.</span></p></div></div>
+    <div class="node"><em>NODE // 02</em><div><h3>Beamsound</h3><p>Sound // production<br><span lang="fr">Son // production</span></p></div></div>
+    <div class="node"><em>NODE // 03</em><div><h3>3bi9us</h3><p>Sound // production<br><span lang="fr">Son // production</span></p></div></div>
+    <div class="node"><em>NODE // 04</em><div><h3>Maro</h3><p>Solo node<br><span lang="fr">Node solo</span></p></div></div>
   </div>
+  <p class="tiny mono" style="margin-top:20px">Affiliated label: Freak Vision</p>
+</section>
 
-  <div class="divider">
-    <span>+</span><span class="line"></span><span>DEPARTMENT ROUTING // @NFFP-SYSTEMS.XYZ</span><span class="line"></span><span>+</span>
+<section id="code">
+  <div class="sec-head mono"><b>06</b><span>Room code</span><i></i><span>Protocol on the floor</span></div>
+  <div class="code rv">
+    <div><b>No cameras</b><p class="en">Stickers over phone lenses at entry. The night is not content.</p><p class="fr" lang="fr">Des stickers sur les objectifs à l'entrée. La nuit n'est pas du contenu.</p></div>
+    <div><b>Nothing is listed</b><p class="en">No public listings, no open guestlists, no door sales.</p><p class="fr" lang="fr">Aucune annonce publique, aucune liste ouverte, aucune vente à la porte.</p></div>
+    <div><b>Private coordinates</b><p class="en">Locations are sent to cleared Nodes only.</p><p class="fr" lang="fr">Les lieux sont envoyés uniquement aux Nodes validés.</p></div>
   </div>
+</section>
 
-  <div class="dept-grid">
-    <div class="dept-item">
-      <span class="dept-label">01 // GENERAL SIGNAL</span>
-      <a class="dept-mail" href="mailto:signal@nffp-systems.xyz">signal@nffp-systems.xyz</a>
-    </div>
-    <div class="dept-item">
-      <span class="dept-label">02 // VENUES &amp; BOOKINGS</span>
-      <a class="dept-mail" href="mailto:bookings@nffp-systems.xyz">bookings@nffp-systems.xyz</a>
-    </div>
-    <div class="dept-item">
-      <span class="dept-label">03 // ARTIST &amp; NODE INTAKE</span>
-      <a class="dept-mail" href="mailto:nodes@nffp-systems.xyz">nodes@nffp-systems.xyz</a>
-    </div>
-    <div class="dept-item">
-      <span class="dept-label">04 // EPK &amp; PRESS</span>
-      <a class="dept-mail" href="mailto:press@nffp-systems.xyz">press@nffp-systems.xyz</a>
-    </div>
-    <div class="dept-item">
-      <span class="dept-label">05 // DROP 001 &amp; ARTIFACTS</span>
-      <a class="dept-mail" href="mailto:artifacts@nffp-systems.xyz">artifacts@nffp-systems.xyz</a>
-    </div>
-    <div class="dept-item">
-      <span class="dept-label">06 // GOVERNANCE &amp; OPS</span>
-      <a class="dept-mail" href="mailto:ops@nffp-systems.xyz">ops@nffp-systems.xyz</a>
-    </div>
+<section class="contact" id="contact">
+  <div class="sec-head mono"><b>07</b><span>Contact</span><i></i><span>Department routing</span></div>
+  <div class="lead rv">
+    <h2 class="chrome">Bring your craft.</h2>
+    <p class="en" style="margin-top:26px">Sound, visuals, hardware, garments, 3D. Send your portfolio and what you build. Spectators need not apply.</p>
+    <p class="fr" lang="fr">Son, visuels, hardware, vêtements, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.</p>
+    <a class="mail" href="mailto:nodes@nffp-systems.xyz?subject=NODE%20//%20Craft">nodes@nffp-systems.xyz</a>
   </div>
-
-     <div class="cta-grid">
-    <a class="cta-btn primary" href="https://www.instagram.com/nffp.systems/" target="https://www.instagram.com/nffp.systems/" rel="noopener"
-       data-en="01 // REQUEST CLEARANCE ➔ DM '31' ON @NFFP.SYSTEMS"
-       data-fr="01 // DEMANDER L'ACCÈS ➔ DM '31' SUR @NFFP.SYSTEMS">
-      01 // REQUEST CLEARANCE ➔ DM '31' ON @NFFP.SYSTEMS
-    </a>
-    <a class="cta-btn" href="./shop.html"
-       data-en="02 // ARTIFACT &amp; NODE ALLOCATION (50/50)"
-       data-fr="02 // ALLOCATION ARTEFACTS &amp; NŒUDS (50/50)">
-      02 // ARTIFACT &amp; NODE ALLOCATION (50/50)
-    </a>
-    <a class="cta-btn" href="https://micro.page/NFFP.SYSTEMS" target="_blank" rel="noopener"
-       data-en="03 // OFFICIAL SIGNAL HUB ➔ MICRO.PAGE/NFFP.SYSTEMS"
-       data-fr="03 // HUB OFFICIEL DU SIGNAL ➔ MICRO.PAGE/NFFP.SYSTEMS">
-      03 // OFFICIAL SIGNAL HUB ➔ MICRO.PAGE/NFFP.SYSTEMS
-    </a>
-    <button class="cta-btn" onclick="copyEmail()"
-       data-en="04 // NODE EXPANSION — COPY NODES@NFFP-SYSTEMS.XYZ"
-       data-fr="04 // EXPANSION NŒUDS — COPIER NODES@NFFP-SYSTEMS.XYZ">
-      04 // NODE EXPANSION — COPY NODES@NFFP-SYSTEMS.XYZ
-    </button>
+  <div class="dept rv">
+    <a href="mailto:signal@nffp-systems.xyz"><em>01 // Signal</em><b>signal@nffp-systems.xyz</b><span>General transmissions<br><span lang="fr">Transmissions générales</span></span></a>
+    <a href="mailto:bookings@nffp-systems.xyz"><em>02 // Bookings</em><b>bookings@nffp-systems.xyz</b><span>Venues, riders, artists<br><span lang="fr">Lieux, riders, artistes</span></span></a>
+    <a href="mailto:nodes@nffp-systems.xyz"><em>03 // Nodes</em><b>nodes@nffp-systems.xyz</b><span>Builder portfolios<br><span lang="fr">Portfolios de builders</span></span></a>
+    <a href="mailto:press@nffp-systems.xyz"><em>04 // Press</em><b>press@nffp-systems.xyz</b><span>Media and EPK<br><span lang="fr">Médias et EPK</span></span></a>
+    <a href="mailto:artifacts@nffp-systems.xyz"><em>05 // Artifacts</em><b>artifacts@nffp-systems.xyz</b><span>Drop 001, collectibles<br><span lang="fr">Drop 001, collectionnables</span></span></a>
+    <a href="mailto:ops@nffp-systems.xyz"><em>06 // Ops</em><b>ops@nffp-systems.xyz</b><span>Partnerships, grants, governance<br><span lang="fr">Partenariats, subventions, gouvernance</span></span></a>
   </div>
-  <div class="copy-feedback" id="copy-feedback"></div>
+</section>
+</main>
 
-  <div class="footer-bar">
-    <div>STATUS: ACTIVE // INNER NODES ONLY</div>
-    <div class="footer-links">
-      <a href="./shop.html">ARTIFACTS</a>
-      <a href="https://micro.page/nffp.systems" target="_blank" rel="noopener">HUB</a>
-      <a href="https://github.com/Nffp-systems" target="_blank" rel="noopener">GITHUB</a>
-      <a href="https://soundcloud.com/nffp-systems" target="_blank" rel="noopener">SOUNDCLOUD</a>
-      <a href="https://www.youtube.com/@nffp.systems" target="_blank" rel="noopener">YOUTUBE</a>
-      <a href="https://www.tiktok.com/@nffp.systems" target="_blank" rel="noopener">TIKTOK</a>
+<footer>
+  <div class="foot-row mono">
+    <div class="foot-links">
+      <a href="https://www.instagram.com/nffp.systems" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@nffp.systems" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@nffp.systems" rel="noopener">YouTube</a>
+      <a href="shop.html">Shop</a>
+      <a href="https://micro.page/nffp.systems" rel="noopener">Hub</a>
+      <a href="https://github.com/Nffp-systems" rel="noopener">GitHub</a>
     </div>
+    <span>34.02° N, 6.84° W // Rabat–Salé, Morocco</span>
   </div>
-
+  <p class="end mono">End of log 002 // NFFP SYSTEMS // Observe the signal. Or step inside.</p>
+</footer>
 
 <script>
-  const targetDate = new Date("2026-12-31T22:00:00+01:00").getTime();
-  function updateTimer() {
-    const now = Date.now();
-    const diff = targetDate - now;
-    const el = document.getElementById("countdown");
-    if (diff <= 0) {
-      el.textContent = "TRANSMISSION LIVE // DOORS SEALED";
-      return;
-    }
-    const d = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
-    const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
-    const m = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
-    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    el.textContent = `${d}D ${h}H ${m}M ${s}S`;
-  }
-  updateTimer();
-  setInterval(updateTimer, 1000);
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function setLang(lang) {
-    document.getElementById("btn-en").classList.toggle("active", lang === "en");
-    document.getElementById("btn-fr").classList.toggle("active", lang === "fr");
-    document.querySelectorAll("[data-en]").forEach(el => {
-      el.textContent = el.getAttribute(`data-${lang}`);
-    });
-    const rulesList = document.getElementById("tx-rules-list");
-    if (lang === "fr") {
-      rulesList.innerHTML = `
-        <li>50 NŒUDS UNIQUEMENT (<s>||||</s> <s>||||</s> 50/50)</li>
-        <li>ZÉRO VENTE SUR PLACE — COORDONNÉES RÉVÉLÉES APRÈS VALIDATION</li>
-        <li>AUCUNE CAMÉRA SUR LE FLOOR — TRANSMISSIONS SONORES NON LISTÉES</li>
-      `;
-    } else {
-      rulesList.innerHTML = `
-        <li>50 NODES ONLY (<s>||||</s> <s>||||</s> 50/50)</li>
-        <li>ZERO DOOR SALES — COORDINATES REVEALED POST-CLEARANCE</li>
-        <li>NO CAMERAS ON THE FLOOR — UNLISTED AUDIO TRANSMISSIONS</li>
-      `;
-    }
+  // mobile menu
+  var menu=document.getElementById('menu'), links=document.getElementById('links');
+  menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+  // Rabat clock
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){clock.textContent=new Date().toISOString().substr(11,8)}}
+  tick(); setInterval(tick,1000);
+
+  // boot terminal
+  var boot=document.getElementById('boot');
+  var lines=['> initializing signal','> location: 34.02 N, 6.84 W','> nodes: 50 // access: by clearance','> nothing is listed.'];
+  function paint(n,partial){boot.innerHTML='';for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=lines[i];boot.appendChild(s)}if(partial!==undefined){var s2=document.createElement('span');s2.className='caret';s2.textContent=partial;boot.appendChild(s2)}}
+  if(reduce){paint(lines.length)}else{
+    var li=0,ci=0;(function type(){
+      if(li>=lines.length){paint(lines.length,'');return}
+      ci++;paint(li,lines[li].slice(0,ci));
+      if(ci>=lines[li].length){li++;ci=0;setTimeout(type,380)}else setTimeout(type,34+Math.random()*40)
+    })();
   }
 
-  function copyEmail() {
-    navigator.clipboard.writeText("nodes@nffp-systems.xyz").then(() => {
-      document.getElementById("copy-feedback").textContent =
-        "TRANSMISSION COORDINATE COPIED: nodes@nffp-systems.xyz // SUBMIT PORTFOLIO & HANDLES";
-    });
+  // logo tilt
+  var logo=document.getElementById('logo'), img=logo.querySelector('img'), raf=0, tx=0,ty=0;
+  if(!reduce){
+    window.addEventListener('pointermove',function(e){
+      tx=(e.clientX/innerWidth-.5)*2; ty=(e.clientY/innerHeight-.5)*2;
+      if(!raf)raf=requestAnimationFrame(function(){raf=0;img.style.transform='rotateY('+(tx*10)+'deg) rotateX('+(-ty*8)+'deg)'})
+    },{passive:true});
   }
+
+  // reveal on scroll
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  // optional signal hiss (off by default, user-activated)
+  var btn=document.getElementById('sig'), ac=null, src=null, gain=null;
+  btn.addEventListener('click',function(){
+    var on=btn.getAttribute('aria-pressed')==='true';
+    if(on){gain.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(function(){try{src.stop()}catch(e){}ac.close();ac=null},450);btn.setAttribute('aria-pressed','false');btn.textContent='Signal: off';return}
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; ac=new AC();
+      var len=ac.sampleRate*3, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0), last=0;
+      for(var i=0;i<len;i++){var w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.5; if(Math.random()<.0006)d[i]+=(Math.random()-.5)*1.4}
+      src=ac.createBufferSource(); src.buffer=buf; src.loop=true;
+      var f=ac.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=.4;
+      gain=ac.createGain(); gain.gain.value=0; src.connect(f); f.connect(gain); gain.connect(ac.destination); src.start();
+      gain.gain.linearRampToValueAtTime(.10,ac.currentTime+1);
+      btn.setAttribute('aria-pressed','true'); btn.textContent='Signal: on';
+    }catch(e){btn.textContent='Signal: unavailable'}
+  });
+})();
 </script>
 </body>
 </html>
-
-  
