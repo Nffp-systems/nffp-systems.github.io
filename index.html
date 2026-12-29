@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicGroup","url":"https://nffp-systems.xyz/","name":"NFFP SYSTEMS","alternateName":"Not Free Free Party","description":"Independent sound, hardware and wearable-artifact collective in Rabat–Salé, Morocco.","email":"Contact.nffp@gmail.com","areaServed":"Rabat–Salé, Morocco","sameAs":["https://www.instagram.com/nffp.systems","https://www.tiktok.com/@nffp.systems","https://www.youtube.com/@nffp.systems","https://github.com/Nffp-systems"]}
+{"@context":"https://schema.org","@type":"MusicGroup","url":"https://nffp-systems.xyz/","name":"NFFP SYSTEMS","alternateName":"Not Free Free Party","description":"Independent sound, hardware and wearable-artifact collective in Rabat–Salé, Morocco.","email":"signal@nffp-systems.xyz","areaServed":"Rabat–Salé, Morocco","sameAs":["https://www.instagram.com/nffp.systems","https://www.tiktok.com/@nffp.systems","https://www.youtube.com/@nffp.systems","https://github.com/Nffp-systems"]}
 </script>
 <style>
 :root{
@@ -187,6 +187,17 @@ section{position:relative;padding:clamp(64px,9vw,120px) var(--pad)}
 .mail{display:inline-block;margin-top:34px;font-family:var(--mono);font-size:clamp(14px,2.6vw,26px);letter-spacing:.08em;border-bottom:1px solid var(--chrome);padding-bottom:6px;word-break:break-all}
 .contact .lead{display:grid;justify-items:center;text-align:center}
 
+
+/* department routing */
+.dept{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--deep);border:1px solid var(--deep);margin-top:clamp(50px,7vw,90px);text-align:left}
+.dept a{background:var(--void);padding:24px 22px;display:flex;flex-direction:column;gap:8px;transition:background .25s}
+.dept a:hover{background:#101114}
+.dept em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+.dept b{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--chrome);word-break:break-all}
+.dept span{font-size:13px;color:var(--gray)}
+@media (max-width:900px){.dept{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dept{grid-template-columns:1fr}}
+
 footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:grid;gap:26px;font-size:11px;color:var(--gray)}
 .foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
@@ -215,6 +226,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
     <a href="#drop">Drop 001</a>
     <a href="#transmissions">Transmissions</a>
     <a href="#builders">Builders</a>
+    <a href="shop.html">Shop</a>
     <a href="#contact">Contact</a>
   </div>
   <a class="cta mono" href="https://tally.so/r/e5QOae" rel="noopener">Request clearance</a>
@@ -349,12 +361,20 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 </section>
 
 <section class="contact" id="contact">
-  <div class="sec-head mono"><b>07</b><span>Contact</span><i></i><span>Build with us</span></div>
+  <div class="sec-head mono"><b>07</b><span>Contact</span><i></i><span>Department routing</span></div>
   <div class="lead rv">
     <h2 class="chrome">Bring your craft.</h2>
     <p class="en" style="margin-top:26px">Sound, visuals, hardware, garments, 3D. Send your portfolio and what you build. Spectators need not apply.</p>
     <p class="fr" lang="fr">Son, visuels, hardware, vêtements, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.</p>
-    <a class="mail" href="mailto:Contact.nffp@gmail.com?subject=NODE%20//%20Craft">Contact.nffp@gmail.com</a>
+    <a class="mail" href="mailto:nodes@nffp-systems.xyz?subject=NODE%20//%20Craft">nodes@nffp-systems.xyz</a>
+  </div>
+  <div class="dept rv">
+    <a href="mailto:signal@nffp-systems.xyz"><em>01 // Signal</em><b>signal@nffp-systems.xyz</b><span>General transmissions<br><span lang="fr">Transmissions générales</span></span></a>
+    <a href="mailto:bookings@nffp-systems.xyz"><em>02 // Bookings</em><b>bookings@nffp-systems.xyz</b><span>Venues, riders, artists<br><span lang="fr">Lieux, riders, artistes</span></span></a>
+    <a href="mailto:nodes@nffp-systems.xyz"><em>03 // Nodes</em><b>nodes@nffp-systems.xyz</b><span>Builder portfolios<br><span lang="fr">Portfolios de builders</span></span></a>
+    <a href="mailto:press@nffp-systems.xyz"><em>04 // Press</em><b>press@nffp-systems.xyz</b><span>Media and EPK<br><span lang="fr">Médias et EPK</span></span></a>
+    <a href="mailto:artifacts@nffp-systems.xyz"><em>05 // Artifacts</em><b>artifacts@nffp-systems.xyz</b><span>Drop 001, collectibles<br><span lang="fr">Drop 001, collectionnables</span></span></a>
+    <a href="mailto:ops@nffp-systems.xyz"><em>06 // Ops</em><b>ops@nffp-systems.xyz</b><span>Partnerships, grants, governance<br><span lang="fr">Partenariats, subventions, gouvernance</span></span></a>
   </div>
 </section>
 </main>
@@ -365,6 +385,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
       <a href="https://www.instagram.com/nffp.systems" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@nffp.systems" rel="noopener">TikTok</a>
       <a href="https://www.youtube.com/@nffp.systems" rel="noopener">YouTube</a>
+      <a href="shop.html">Shop</a>
       <a href="https://micro.page/nffp.systems" rel="noopener">Hub</a>
       <a href="https://github.com/Nffp-systems" rel="noopener">GitHub</a>
     </div>
