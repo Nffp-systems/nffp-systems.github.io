@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NFFP SYSTEMS // BLUECYBIN CHARACTER LAB</title>
+<meta name="description" content="Bluecybin, the first character of the NFFP world. Interactive 3D prototype: outfits and ski masks change, identity stays anonymous. Coming soon." />
+<link rel="icon" type="image/png" href="./logo.png" />
+<style>
+  :root {
+    --void: #08080A;
+    --panel: #0B0C0F;
+    --white: #F2F2F2;
+    --chrome: #C8CCD0;
+    --gray: #6E7278;
+    --line: rgba(200, 204, 208, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--void);
+    color: var(--white);
+    font-family: "JetBrains Mono", "Space Mono", "Courier New", monospace;
+    line-height: 1.55;
+    overflow-x: hidden;
+    padding: 24px 18px;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(200, 204, 208, 0.09), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  }
+  .hud-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    position: relative;
+    padding: 28px 24px;
+  }
+  .bracket {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--chrome);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .b-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .b-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .b-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .b-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .nav-group { display: flex; align-items: center; gap: 14px; }
+  .nav-link {
+    color: var(--chrome);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .nav-link:hover { border-color: var(--white); color: var(--white); }
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 9px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.2s ease;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    border-color: var(--white);
+    color: var(--void);
+    background: var(--white);
+    font-weight: 700;
+  }
+  .header-block {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .mini-logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 24px rgba(200, 204, 208, 0.15);
+  }
+  .mini-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; }
+  .page-title {
+    font-size: clamp(20px, 3.6vw, 30px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C8CCD0 65%, #7C8087 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .page-sub {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--chrome);
+    text-transform: uppercase;
+  }
+  .artifact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 780px) { .artifact-grid { grid-template-columns: 1fr; } }
+  .artifact-card {
+    border: 1px solid rgba(242, 242, 242, 0.28);
+    background: linear-gradient(160deg, rgba(200,204,208,0.05), rgba(8,8,10,0.95));
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .card-preview {
+    border: 1px solid var(--line);
+    background: #050507;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+    text-align: center;
+    padding: 12px;
+  }
+  .card-preview img {
+    max-height: 120px;
+    max-width: 120px;
+    object-fit: contain;
+    mix-blend-mode: lighten;
+    margin-bottom: 8px;
+  }
+  .preview-stamp {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .artifact-card{position:relative}
+  .card-preview.art{padding:0;height:210px;overflow:hidden}
+  .card-preview.art svg{width:100%;height:100%;display:block}
+  .card-preview{overflow:hidden}
+  .ribbon{position:absolute;top:30px;right:-54px;width:210px;transform:rotate(45deg);background:linear-gradient(180deg,#F2F2F2,#C8CCD0);color:#08080A;text-align:center;font-size:10px;font-weight:700;letter-spacing:.22em;padding:5px 0;z-index:3;box-shadow:0 2px 12px rgba(0,0,0,.55);pointer-events:none;text-transform:uppercase}
+  html[data-lang="ar"] .ribbon{letter-spacing:0!important}
+  .artifact-title {
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .artifact-desc {
+    font-family: "Inter", -apple-system, sans-serif;
+    font-size: 13px;
+    color: #C4C8D0;
+    margin-bottom: 14px;
+  }
+  .spec-list {
+    list-style: none;
+    font-size: 11px;
+    color: var(--chrome);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-bottom: 18px;
+  }
+  .spec-list li { margin-bottom: 5px; }
+  .spec-list li::before { content: "// "; color: var(--gray); }
+  .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+  .cta-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid var(--chrome);
+    padding: 13px 14px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+  .cta-btn.primary {
+    background: var(--white);
+    color: var(--void);
+    font-weight: 700;
+  }
+  .cta-btn:hover { background: var(--chrome); color: var(--void); }
+  .protocol-banner {
+    border: 1px solid var(--line);
+    background: #070709;
+    padding: 18px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: center;
+  }
+  @media (max-width: 720px) { .protocol-banner { grid-template-columns: 1fr; } }
+  .proto-cell-title { font-size: 11px; color: var(--white); letter-spacing: 0.14em; margin-bottom: 4px; text-transform: uppercase; }
+  .proto-cell-sub { font-size: 11px; color: var(--gray); }
+  .copy-feedback { text-align: center; font-size: 11px; color: var(--chrome); letter-spacing: 0.12em; min-height: 18px; margin-bottom: 12px; }
+  .footer-bar {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+  .footer-links a { color: var(--chrome); text-decoration: none; margin-left: 12px; }
+  .footer-links a:hover { color: var(--white); }
+  html[data-lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+  html[data-lang="ar"] *{letter-spacing:0!important;text-transform:none!important;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+
+  .lab { margin: 8px 0 28px; }
+  .viewer { position: relative; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 38%, #14171a 0%, #08080A 72%); height: min(72vh, 620px); min-height: 380px; cursor: grab; touch-action: pan-y; }
+  .viewer:active { cursor: grabbing; }
+  .viewer canvas { width: 100%; height: 100%; display: block; }
+  .viewer .hint { position: absolute; left: 14px; bottom: 12px; font-size: 10px; letter-spacing: .16em; color: var(--gray); pointer-events: none; }
+  .viewer .tag { position: absolute; left: 14px; top: 12px; font-size: 10px; letter-spacing: .16em; color: var(--gray); pointer-events: none; }
+  .ribbon{position:absolute;top:30px;right:-54px;width:210px;transform:rotate(45deg);background:linear-gradient(180deg,#F2F2F2,#C8CCD0);color:#08080A;text-align:center;font-size:10px;font-weight:700;letter-spacing:.22em;padding:5px 0;z-index:3;box-shadow:0 2px 12px rgba(0,0,0,.55);pointer-events:none;text-transform:uppercase}
+  html[data-lang="ar"] .ribbon{letter-spacing:0!important}
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 640px) { .ctl { grid-template-columns: 1fr; } }
+  .ctl-group { border: 1px solid var(--line); padding: 12px; background: var(--panel); }
+  .ctl-title { font-size: 10px; letter-spacing: .18em; color: var(--gray); margin-bottom: 10px; }
+  .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { font: inherit; font-size: 11px; letter-spacing: .12em; padding: 9px 12px; background: transparent; color: var(--chrome); border: 1px solid var(--line); cursor: pointer; text-transform: uppercase; }
+  .opt:hover, .opt.on { background: var(--white); color: var(--void); border-color: var(--white); }
+  html[data-lang="ar"] .opt { letter-spacing: 0; text-transform: none; }
+  .lab-note { margin-top: 18px; font-size: 11px; line-height: 1.7; color: var(--gray); letter-spacing: .06em; }
+  .lab-note b { color: var(--chrome); font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="hud-shell">
+  <span class="bracket b-tl"></span>
+  <span class="bracket b-tr"></span>
+  <span class="bracket b-bl"></span>
+  <span class="bracket b-br"></span>
+
+  <div class="top-bar">
+    <div class="nav-group">
+      <a class="nav-link" href="./shop.html">&lt;- SHOP</a>
+      <span>BLUECYBIN // CHARACTER LAB</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / Langue / اللغة"><button type="button" class="lang-btn active" data-l="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-l="fr" aria-pressed="false">FR</button><button type="button" class="lang-btn" data-l="ar" aria-pressed="false" lang="ar">الدارجة</button></div>
+  </div>
+
+  <div class="header-block">
+    <div class="mini-logo"><img src="./logo.png" alt="NFFP SYSTEMS Emblem" /></div>
+    <h1 class="page-title">BLUECYBIN // CHARACTER LAB</h1>
+    <div class="page-sub">THE FIRST CHARACTER OF THE NFFP WORLD // ANONYMOUS BY DESIGN</div>
+  </div>
+
+  <div class="lab">
+    <div class="viewer" id="viewer" aria-label="Interactive 3D prototype of the Bluecybin character">
+      <div class="ribbon">COMING SOON</div>
+      <span class="tag">PROTOTYPE 01 // WORK IN PROGRESS</span>
+      <span class="hint">DRAG TO ROTATE</span>
+    </div>
+    <div class="ctl">
+      <div class="ctl-group">
+        <div class="ctl-title">OUTFIT</div>
+        <div class="ctl-row" id="ctl-outfit">
+          <button type="button" class="opt on" data-k="field">FIELD OLIVE</button>
+          <button type="button" class="opt" data-k="puffer">NEON PUFFER</button>
+          <button type="button" class="opt" data-k="void">VOID BLACK</button>
+        </div>
+      </div>
+      <div class="ctl-group">
+        <div class="ctl-title">SKI MASK</div>
+        <div class="ctl-row" id="ctl-mask">
+          <button type="button" class="opt on" data-k="plain">PLAIN</button>
+          <button type="button" class="opt" data-k="neon">NEON</button>
+          <button type="button" class="opt" data-k="slot">SLOT</button>
+        </div>
+      </div>
+    </div>
+    <p class="lab-note">
+      <b>THE OUTFIT CHANGES. THE MASK CHANGES. THE IDENTITY DOES NOT.</b><br />
+      EARLY CONCEPT BUILT FOR THE NFFP OPEN WORLD. THE FINAL 3D MODEL AND THE PHYSICAL FIGURE ARE STILL IN PRODUCTION.<br />
+      NO SALE OPEN // NO PRICE // NOT AN INVESTMENT
+    </p>
+    <div class="btn-stack" style="margin-top:18px;max-width:420px">
+      <a class="cta-btn" href="mailto:artifacts@nffp-systems.xyz?subject=BLUECYBIN%20//%20NOTIFY%20ME">GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ</a>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div>NFFP-SYSTEMS.XYZ // NOTHING IS LISTED.</div>
+    <div class="footer-links"><a href="./shop.html">SHOP</a><a href="./index.html">PORTAL</a></div>
+  </div>
+</div>
+
+<script src="./assets/i18n.js"></script>
+<script type="module">
+import * as THREE from "./assets/vendor/three.module.min.js";
+const wrap = document.getElementById("viewer");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
+if (!renderer) { wrap.insertAdjacentHTML("beforeend", '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6E7278;font-size:11px;letter-spacing:.16em">3D NOT SUPPORTED ON THIS DEVICE</div>'); }
+else {
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+wrap.insertBefore(renderer.domElement, wrap.firstChild);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+camera.position.set(0, 1.05, 5.2); camera.lookAt(0, 0.92, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x151719, 0.85));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.5, 3.5, 3.5); scene.add(key);
+const rim = new THREE.DirectionalLight(0x8CFF7A, 1.4); rim.position.set(-3, 2, -3); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xC8CCD0, 0.6); fill.position.set(-3, 1, 3); scene.add(fill);
+
+const stage = new THREE.Group(); scene.add(stage);
+const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.05, 0.04, 64), new THREE.MeshStandardMaterial({ color: 0x0d0e11, roughness: .5, metalness: .6 }));
+disc.position.y = -0.02; stage.add(disc);
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 96), new THREE.MeshBasicMaterial({ color: 0xC8CCD0, side: THREE.DoubleSide }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002; stage.add(ring);
+for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2; const t = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.002, i % 3 ? 0.04 : 0.08), new THREE.MeshBasicMaterial({ color: 0x6E7278 })); t.position.set(Math.sin(a) * .88, 0.003, Math.cos(a) * .88); t.rotation.y = a; stage.add(t); }
+
+const OUTFITS = {
+  field:  { jacket: 0x4b5232, dark: 0x343a22, shirt: 0xb5b8bb, pants: 0x9a9da0, boots: 0x8a7455, lace: 0x9bff3a, strap: true,  panel: 0x4b5232 },
+  puffer: { jacket: 0x4a4f55, dark: 0x2c3036, shirt: 0x0b0d0c, pants: 0x111315, boots: 0x0a0b0c, lace: 0x333639, strap: false, panel: 0x1f4a2c },
+  void:   { jacket: 0x0e0f11, dark: 0x1a1c1f, shirt: 0x0a0a0b, pants: 0x0c0d0f, boots: 0x08080a, lace: 0x2a2d30, strap: false, panel: 0x16181b }
+};
+const GREEN = 0x8CFF7A, BLACK = 0x0a0a0b;
+let figure = null;
+const std = (c, r = .72, m = .05) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const glow = (c) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 2.2, roughness: .3 });
+function part(g, mat, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); return m; }
+function build(outfitKey, maskKey) {
+  const o = OUTFITS[outfitKey], f = new THREE.Group();
+  const jacket = std(o.jacket, .6), dark = std(o.dark, .7), shirt = std(o.shirt, .8), pants = std(o.pants, .8), boots = std(o.boots, .85), black = std(BLACK, .5, .1), glove = std(0x0b0b0b, .55, .1), panel = std(o.panel, .7);
+  for (const s of [-1, 1]) {
+    f.add(part(new THREE.BoxGeometry(.13, .14, .30), boots, s * .11, .07, .04));
+    f.add(part(new THREE.BoxGeometry(.14, .03, .32), std(0x050506, .9), s * .11, .015, .04));
+    f.add(part(new THREE.BoxGeometry(.07, .02, .1), std(o.lace, .5), s * .11, .152, .09));
+    f.add(part(new THREE.CapsuleGeometry(.085, .6, 6, 14), pants, s * .11, .52, 0));
+    f.add(part(new THREE.CylinderGeometry(.098, .098, .07, 14), pants, s * .11, .18, 0));
+    f.add(part(new THREE.BoxGeometry(.12, .12, .04), dark, s * .11, .5, .085));
+    f.add(part(new THREE.BoxGeometry(.05, .14, .1), pants, s * .2, .72, .02));
+    f.add(part(new THREE.CapsuleGeometry(.06, .46, 6, 12), jacket, s * .315, 1.14, 0, 1, 1, 1, 0, 0, -s * .07));
+    f.add(part(new THREE.SphereGeometry(.062, 14, 12), glove, s * .325, .84, .01, 1, 1.25, 1));
+    f.add(part(new THREE.SphereGeometry(.085, 14, 12), jacket, s * .265, 1.47, 0));
+    f.add(part(new THREE.BoxGeometry(.02, .1, .07), dark, s * .375, 1.32, 0));
+    f.add(part(new THREE.BoxGeometry(.11, .1, .06), panel, s * .12, 1.06, .165));
+    f.add(part(new THREE.BoxGeometry(.09, .09, .04), dark, s * .12, 1.36, .15));
+    f.add(part(new THREE.BoxGeometry(.01, .4, .012), std(maskKey === "neon" && outfitKey === "puffer" ? GREEN : 0x15171a, .4), s * .062, 1.24, .184));
+  }
+  const hips = part(new THREE.CylinderGeometry(.19, .2, .22, 20), pants, 0, .95, 0, 1, 1, .75); f.add(hips);
+  f.add(part(new THREE.CylinderGeometry(.2, .2, .04, 20), black, 0, 1.0, 0, 1, 1, .78));
+  f.add(part(new THREE.CylinderGeometry(.235, .25, .5, 22), jacket, 0, 1.25, 0, 1, 1, .75));
+  f.add(part(new THREE.BoxGeometry(.11, .4, .012), shirt, 0, 1.24, .182));
+  f.add(part(new THREE.SphereGeometry(.15, 18, 14), jacket, 0, 1.58, -.1, 1, .9, .9));
+  f.add(part(new THREE.CylinderGeometry(.14, .17, .1, 18), dark, 0, 1.5, 0, 1, 1, .85));
+  f.add(part(new THREE.CylinderGeometry(.06, .07, .12, 14), black, 0, 1.55, 0));
+  if (o.strap) {
+    f.add(part(new THREE.BoxGeometry(.04, .72, .02), std(0x111213, .8), -.02, 1.22, .196, 1, 1, 1, 0, 0, .72));
+    f.add(part(new THREE.BoxGeometry(.08, .13, .06), std(0x15171a, .8), -.24, 1.0, .1));
+  }
+  // head
+  f.add(part(new THREE.SphereGeometry(.115, 28, 22), black, 0, 1.68, 0, 1, 1.2, 1.05));
+  if (maskKey === "neon") {
+    for (const s of [-1, 1]) {
+      f.add(part(new THREE.BoxGeometry(.05, .013, .012), glow(GREEN), s * .045, 1.695, .122, 1, 1, 1, 0, 0, s * .28));
+      f.add(part(new THREE.BoxGeometry(.004, .12, .004), glow(GREEN), s * .08, 1.67, .09, 1, 1, 1, 0, s * .6, 0));
+    }
+    f.add(part(new THREE.BoxGeometry(.07, .055, .035), std(0x17191b, .5, .2), 0, 1.62, .115));
+  } else if (maskKey === "slot") {
+    f.add(part(new THREE.BoxGeometry(.19, .03, .02), std(0x1c1d20, .9), 0, 1.695, .118));
+    for (const s of [-1, 1]) f.add(part(new THREE.BoxGeometry(.03, .006, .006), std(0x3c4044, .6), s * .04, 1.695, .129));
+  }
+  f.position.y = 0;
+  return f;
+}
+function dispose(g) { g.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) n.material.dispose(); }); }
+let outfit = "field", mask = "plain";
+function rebuild() { const rot = figure ? figure.rotation.y : 0; if (figure) { stage.remove(figure); dispose(figure); } figure = build(outfit, mask); figure.rotation.y = rot; stage.add(figure); }
+rebuild();
+document.getElementById("ctl-outfit").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; outfit = b.dataset.k; e.currentTarget.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); rebuild(); });
+document.getElementById("ctl-mask").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; mask = b.dataset.k; e.currentTarget.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b)); rebuild(); });
+
+let dragging = false, lastX = 0, vel = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+wrap.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; wrap.setPointerCapture(e.pointerId); });
+wrap.addEventListener("pointermove", e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; figure.rotation.y += dx * .012; vel = dx * .012; });
+const end = () => { dragging = false; };
+wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
+function size() { const w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(wrap); size();
+(function loop() {
+  if (!dragging) { figure.rotation.y += still ? 0 : (0.006 + vel); vel *= 0.94; }
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+})();
+window.__lab = { setOutfit: k => { outfit = k; rebuild(); }, setMask: k => { mask = k; rebuild(); }, stop: () => { figure.rotation.y = 0; } };
+}
+</script>
+</body>
+</html>
