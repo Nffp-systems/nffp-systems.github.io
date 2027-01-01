@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFFP SYSTEMS // Signal</title>
+<meta name="robots" content="noindex">
+<noscript><meta http-equiv="refresh" content="0;url=broadcast.html?src=qr"></noscript>
+<style>html,body{height:100%;margin:0;background:#08080A;color:#C8CCD0;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em}main{height:100%;display:grid;place-content:center;text-align:center;font-size:12px;gap:12px}a{color:#F2F2F2}</style>
+<script>
+/* NFFP SYSTEMS // QR tag target. Every woven QR tag points here: https://nffp-systems.xyz/qr
+   The tag never changes. This page decides where it lands, by date.
+
+   DEFAULT: the broadcast channel.
+   SCHEDULE: pages the tags should open during a window, for a new track, EP, album, or a recurring or
+   announced event. The first entry whose window contains "now" wins. Outside every window, the default applies.
+   Write each time with its UTC offset so the switch happens at the right moment.
+     { from: "2027-02-01T18:00:00+01:00", to: "2027-02-08T23:59:00+01:00", url: "release.html", note: "EP premiere" }
+*/
+var DEFAULT_URL = "broadcast.html?src=qr";
+var SCHEDULE = [
+  /* add entries here */
+];
+(function () {
+  var now = Date.now(), url = DEFAULT_URL;
+  for (var i = 0; i < SCHEDULE.length; i++) {
+    var s = SCHEDULE[i], a = Date.parse(s.from), b = Date.parse(s.to);
+    if (!isNaN(a) && !isNaN(b) && now >= a && now < b) { url = s.url + (s.url.indexOf("?") < 0 ? "?src=qr" : "&src=qr"); break; }
+  }
+  window.__qrTarget = url;
+  location.replace(url);
+})();
+</script></head>
+<body><main><p>Tuning the signal...</p><a href="broadcast.html?src=qr">Continue to the broadcast</a></main></body></html>
