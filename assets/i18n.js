@@ -182,7 +182,7 @@
     "Unit 01 // Partner door": ["Unité 01 // Porte partenaires", "الوحدة 01 // باب الشركاء"],
     "Three lanes, one door": ["Trois voies, une porte", "ثلاث طرق، باب واحد"],
     "Partner door": ["Porte partenaires", "باب الشركاء"],
-    "NFFP SYSTEMS is an independent sound collective in Rabat–Salé. We build music, broadcast and objects, and we work with people who respect how we work.": ["NFFP SYSTEMS est un collectif sonore indépendant à Rabat–Salé. Nous construisons de la musique, de la diffusion et des objets, et nous travaillons avec celles et ceux qui respectent notre façon de faire.", "NFFP SYSTEMS كوليكتيف صوتي مستقل فالرباط–سلا. كنصاوبو الموسيقى والبث والأغراض، وكنخدمو مع اللي كيحترم طريقة خدمتنا."],
+    "NFFP SYSTEMS is an independent, artist-led cultural project in Rabat–Salé, becoming a non-profit association. We make music, host listening sessions and showcases, train young people with professionals, and work with people who respect how we work.": ["NFFP SYSTEMS est un projet culturel indépendant, porté par des artistes, à Rabat–Salé, en voie de devenir une association à but non lucratif. Nous faisons de la musique, organisons des séances d'écoute et des vitrines, formons les jeunes avec des professionnels, et travaillons avec celles et ceux qui respectent notre façon de faire.", "NFFP SYSTEMS مشروع ثقافي مستقل يقوده فنانون فالرباط–سلا، وغادي يولي جمعية بلا ربح. كنصاوبو الموسيقى، كننظمو جلسات الاستماع وعروض المواهب، وكنكونو الشباب مع محترفين، وكنخدمو مع اللي كيحترم طريقة خدمتنا."],
     "Pick the lane that fits. One message is enough.": ["Choisis la voie qui te correspond. Un message suffit.", "اختار الطريق اللي كيناسبك. رسالة وحدة كافية."],
     "Lane 01": ["Voie 01", "الطريق 01"],
     "Lane 02": ["Voie 02", "الطريق 02"],
