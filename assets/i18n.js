@@ -222,6 +222,14 @@
     "Ask for the press kit": ["Demander le kit presse", "طلب ملف الصحافة"],
     "End of log 003 // NFFP SYSTEMS // #Sale #Rabat": ["Fin du journal 003 // NFFP SYSTEMS // #Sale #Rabat", "نهاية السجل 003 // NFFP SYSTEMS // #Sale #Rabat"],
 
+    // ---- clearance
+    "Gate status": ["État de la porte", "حالة الباب"],
+    "Sealed": ["Scellée", "مسدودة"],
+    "Clearance closed": ["Clearance fermée", "Clearance تسدات"],
+    "Clearance is closed. Nodes will be contacted before any announcement.": ["La clearance est fermée. Les Nodes seront contactés avant toute annonce.", "الـ Clearance تسدات. Nodes غادي نتواصلو معاهم قبل أي إعلان."],
+    "Keep an eye on our social to stay connected to the signal.": ["Garde un œil sur nos réseaux pour rester connecté au signal.", "بقا تتبع الشبكات الاجتماعية ديالنا باش تبقى مربوط مع الـ Signal."],
+    "Gate sealed // NFFP SYSTEMS // #Sale #Rabat": ["Porte scellée // NFFP SYSTEMS // #Sale #Rabat", "الباب مسدود // NFFP SYSTEMS // #Sale #Rabat"],
+
     // ---- shop
     "<- PORTAL": ["<- PORTAIL", "<- البوابة"],
     "ARTIFACTS // 34.02° N, 6.84° W": ["ARTEFACTS // 34.02° N, 6.84° W", "القطع // 34.02° N, 6.84° W"],
