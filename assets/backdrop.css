@@ -26,8 +26,9 @@ nav{background-color:rgba(8,8,10,.8)}
 .lanes.doors .btn{margin-top:4px;text-align:center}
 @media (max-width:760px){.lanes.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes.doors .btn{padding-inline:8px}}
 /* Contact: the drawing shows around the emblem and behind the wall of Nodes */
-.contact .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.contact .stage.gl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 .contact .top,.contact .name,.contact .links,.contact footer{background-color:rgba(8,8,10,.86)}
 .contact .people h2,.contact .people>p,.contact .role p{text-shadow:0 0 6px #08080A,0 0 12px #08080A,0 0 20px #08080A}
-@media (max-width:760px){.contact .stage{-webkit-mask-image:none;mask-image:none}}
+.contact .stage img{mix-blend-mode:normal;-webkit-mask-image:radial-gradient(circle closest-side,#000 97.5%,transparent 99%);mask-image:radial-gradient(circle closest-side,#000 97.5%,transparent 99%)}
+@media (max-width:760px){.contact .stage.gl{-webkit-mask-image:none;mask-image:none}}
 footer{background-color:rgba(8,8,10,.84)}
