@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="contact">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +32,7 @@ h1,h2,.wide{font-family:Cinzel,Alex,Georgia,serif;font-weight:900;line-height:1.
 :lang(ar) h2,:lang(ar) .wide{line-height:1.3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/backdrop.css?v=ee5b0ced">
 </head>
 <body>
 <style>
@@ -146,7 +147,7 @@ const draw=()=>{const t=T[l],h=document.documentElement;h.lang=l==='ary'?'ar':l;
  $('door').textContent=t['d_'+r];$('hint').textContent=t.h[r];$('msg').value=typed[r]??t.m[r];$('said').textContent='';link()};
 const link=()=>$('mail').href='mailto:'+addr()+'?subject='+encodeURIComponent(T.en['d_'+r]+' // NFFP')+'&body='+encodeURIComponent($('msg').value);
 const copy=async(x,ok)=>{try{await navigator.clipboard.writeText(x);$('said').textContent=T[l][ok]}catch{$('said').textContent=T[l].fail}};
-all('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('lang',l)}catch{}draw()});
+all('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('nffp_lang',l==='ary'?'ar':l)}catch{}draw()});
 $('msg').oninput=()=>{typed[r]=$('msg').value;link()};
 $('dm').onclick=()=>{copy($('msg').value,'opened')};$('cmail').onclick=()=>copy(addr(),'copied');
 
@@ -203,7 +204,7 @@ all('[data-r]').forEach(b=>b.onclick=()=>{r=b.dataset.r;draw();if(still)paint()}
 const paint=()=>{order.forEach((k,i)=>on[i]=k===r?1:0);render(1800)};
 let seen={};const eye=new IntersectionObserver(es=>es.forEach(e=>seen[e.target.id]=e.isIntersecting));eye.observe(host);eye.observe(wall);
 const loop=t=>{if(seen.stage){order.forEach((k,i)=>on[i]+=((k===r?1:0)-on[i])*.07);render(t)}if(seen.wall)wave(t);requestAnimationFrame(loop)};
-let k;try{k=localStorage.getItem('lang')}catch{}const nl=(navigator.language||'').slice(0,2);l=T[k]?k:nl==='fr'?'fr':nl==='ar'?'ary':'en';draw();
+let k;try{k=localStorage.getItem('nffp_lang');if(k==='ar')k='ary'}catch{}const nl=(navigator.language||'').slice(0,2);l=T[k]?k:nl==='fr'?'fr':nl==='ar'?'ary':'en';draw();
 if(still){const size=new ResizeObserver(paint);size.observe(host);paint();wave(3000)}else requestAnimationFrame(loop);
 document.fonts?.ready.then(measure);
 }

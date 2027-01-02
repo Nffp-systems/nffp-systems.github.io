@@ -17,7 +17,17 @@ html.home.past::after{opacity:1}
 .home .hud,.home .sec-head,.home .note,.home .tag,.home .sub{filter:drop-shadow(0 0 5px #08080A) drop-shadow(0 0 5px #08080A)}
 nav{background-color:rgba(8,8,10,.8)}
 .home .hud{background:rgba(8,8,10,.86);padding:5px 8px;filter:none}
-/* the chrome emblem in the opening panel of Broadcast and Partners */
+/* the chrome emblem in the opening panel of Broadcast, Partners and Clearance */
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center}
 .intro .emblem{display:block;width:clamp(170px,21vw,270px);height:auto;filter:drop-shadow(0 0 30px rgba(166,228,250,.16))}
 @media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.intro .emblem{grid-row:1;justify-self:center;width:min(56vw,230px)}}
+/* four equal doors on Clearance */
+.lanes.doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lanes.doors .btn{margin-top:4px;text-align:center}
+@media (max-width:760px){.lanes.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes.doors .btn{padding-inline:8px}}
+/* Contact: the drawing shows around the emblem and behind the wall of Nodes */
+.contact .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.contact .top,.contact .name,.contact .links,.contact footer{background-color:rgba(8,8,10,.86)}
+.contact .people h2,.contact .people>p,.contact .role p{text-shadow:0 0 6px #08080A,0 0 12px #08080A,0 0 20px #08080A}
+@media (max-width:760px){.contact .stage{-webkit-mask-image:none;mask-image:none}}
+footer{background-color:rgba(8,8,10,.84)}
