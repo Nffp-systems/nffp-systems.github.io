@@ -17,3 +17,7 @@ html.home.past::after{opacity:1}
 .home .hud,.home .sec-head,.home .note,.home .tag,.home .sub{filter:drop-shadow(0 0 5px #08080A) drop-shadow(0 0 5px #08080A)}
 nav{background-color:rgba(8,8,10,.8)}
 .home .hud{background:rgba(8,8,10,.86);padding:5px 8px;filter:none}
+/* the chrome emblem in the opening panel of Broadcast and Partners */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center}
+.intro .emblem{display:block;width:clamp(170px,21vw,270px);height:auto;filter:drop-shadow(0 0 30px rgba(166,228,250,.16))}
+@media (max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.intro .emblem{grid-row:1;justify-self:center;width:min(56vw,230px)}}
