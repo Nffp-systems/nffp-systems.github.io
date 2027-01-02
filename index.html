@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -225,6 +225,7 @@ html[data-lang="ar"] .mono,html[data-lang="ar"] .chrome{font-family:"Noto Sans A
 @media (max-width:1480px){.langs{margin-left:auto;margin-right:10px}}
 .mark,nav .cta{white-space:nowrap}
 </style>
+<link rel="stylesheet" href="/assets/backdrop.css">
 </head>
 <body>
 <a class="skip mono" href="#signal">Skip to content</a>
@@ -469,6 +470,9 @@ html[data-lang="ar"] .mono,html[data-lang="ar"] .chrome{font-family:"Noto Sans A
     }catch(e){btn.textContent=NFFP_I18N.tr('Signal: unavailable')}
   });
 })();
+</script>
+<script>
+(function(){var h=document.documentElement,e=document.querySelector('.hero');if(e&&'IntersectionObserver'in window)new IntersectionObserver(function(x){h.classList.toggle('past',!x[0].isIntersecting)},{rootMargin:'-35% 0px 0px 0px'}).observe(e)})();
 </script>
 </body>
 </html>
