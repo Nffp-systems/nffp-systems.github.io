@@ -64,53 +64,7 @@ h2{font-size:clamp(22px,3vw,34px);line-height:1.1;margin-bottom:10px}
 .eyebrow{font-size:11px;color:var(--gray)}
 .note{font-size:10px;color:var(--gray);margin-top:12px;line-height:1.7}
 
-/* lamp */
-.lamp{display:inline-flex;align-items:center;gap:8px;font-size:11px}
-.lamp i{width:10px;height:10px;border-radius:50%;background:var(--deep);box-shadow:inset 0 0 0 1px #000}
-.lamp.on i{background:var(--signal);box-shadow:0 0 10px var(--signal)}
-
-/* stage */
-.stage{position:relative;aspect-ratio:16/9;background:#050506;border:1px solid var(--deep);overflow:hidden;margin-top:22px}
-.stage canvas,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.stage .hud{position:absolute;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--chrome);pointer-events:none;z-index:2}
-.stage .hud.top{top:10px}.stage .hud.bot{bottom:10px}
-.meter{display:flex;gap:3px}
-.meter span{width:9px;height:12px;background:#17191c}
-.meter span.l{background:var(--chrome)}
-.meter span.h{background:var(--white)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tabs button{background:transparent;border:1px solid var(--deep);padding:8px 12px;font-size:10px;cursor:pointer;color:var(--gray)}
-.tabs button[aria-pressed="true"]{border-color:var(--chrome);color:var(--white)}
-
-/* knob + footswitches */
-.picker{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:8px}
-.knob-wrap{display:grid;place-items:center;gap:14px}
-.knob{position:relative;width:min(180px,46vw);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;
-  background:radial-gradient(circle at 35% 28%,#3a3e44,#14161a 62%,#08080a);box-shadow:0 0 0 6px #0b0c0f,0 0 0 7px var(--deep),0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);
-  transform:rotate(var(--r,-120deg));transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.knob::after{content:"";position:absolute;left:50%;top:9%;width:4px;height:22%;margin-left:-2px;background:var(--white);border-radius:2px}
-.knob-label{font-size:11px;color:var(--chrome);text-align:center;min-height:1.6em}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.mode{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;text-align:left;background:linear-gradient(180deg,#14161a,#0b0c0e);border:1px solid var(--deep);border-radius:4px;padding:14px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.mode:hover{border-color:var(--chrome)}
-.mode i{grid-row:1/3;width:11px;height:11px;border-radius:50%;margin-top:5px;background:#17191c;box-shadow:inset 0 0 0 1px #000}
-.mode[aria-checked="true"]{border-color:var(--chrome)}
-.mode[aria-checked="true"] i{background:var(--chrome);box-shadow:0 0 10px rgba(200,204,208,.6)}
-.mode b{font-weight:400;font-size:11px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.mode span{font-size:12px;color:var(--gray);line-height:1.5}
-.mode-desc{margin-top:18px;color:var(--chrome);font-size:14px;min-height:3em}
-
-/* patchbay */
-.patch{width:100%;height:auto;display:block;margin:6px 0 4px}
-.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
-.plat{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--deep);padding:14px 16px;font-size:11px;background:#0b0c0e;transition:border-color .2s}
-a.plat:hover{border-color:var(--chrome)}
-.plat .st{display:flex;align-items:center;gap:8px;color:var(--gray);font-size:9px}
-.plat .st i{width:8px;height:8px;border-radius:50%;background:#17191c;box-shadow:inset 0 0 0 1px #000}
-.plat.open .st i{background:var(--chrome)}
-.plat.open .st{color:var(--chrome)}
-.plat.off{opacity:.62}
-
+.rk-clock{font:600 15px Hanken,Alex,sans-serif;color:var(--chrome);font-variant-numeric:tabular-nums;white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rk-lead{margin-top:22px}
 /* schedule + chain + code */
 .sched-row{display:grid;grid-template-columns:150px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
 .empty{padding:18px 0;color:var(--gray);font-size:12px}
@@ -145,9 +99,10 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knob{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/rack/rack.css?v=1">
 <link rel="stylesheet" href="/assets/backdrop.css?v=109f6385">
 </head>
-<body>
+<body class="bc">
 <a class="skip mono" href="#main">Skip to content</a>
 
 <nav aria-label="Primary">
@@ -163,84 +118,58 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 
 <main id="main">
 
-<!-- UNIT 01 // MAIN OUTPUT -->
-<section class="unit" aria-labelledby="h-main">
-  <div class="unit-head mono"><span>Unit 01 // Main output</span><span><span id="clock">--:--:--</span> Rabat</span></div>
+<section aria-labelledby="h-main">
   <div class="intro"><div>
-  <p class="eyebrow mono">Broadcast channel</p>
   <h1 id="h-main">Broadcast</h1>
   <p class="lead">Live shows and DJ mixes from Rabat–Salé, on every major platform at once. The floor stays private. The signal does not.</p>
-  </div><img class="emblem" src="assets/logo.webp" alt="NFFP SYSTEMS" width="270" height="270"></div>
+  </div><p class="rk-clock"><span id="clock">--:--:--</span> <span>Rabat</span></p></div>
 
-  <div class="stage" id="stage">
-    <canvas id="cv" width="960" height="540" role="img" aria-label="Signal preview"></canvas>
-    <div class="hud top mono"><span class="lamp" id="lamp"><i aria-hidden="true"></i><span id="lamp-t">Off air</span></span><span id="mode-t">Waveform</span></div>
-    <div class="hud bot mono"><span id="next-t">Next transmission: to be announced</span><span class="meter" id="meter" aria-hidden="true"></span></div>
-  </div>
-  <div class="tabs mono" id="tabs" role="group" aria-label="Platform" hidden></div>
-  <p class="note mono">The preview runs on a simulated signal until a transmission is on air.</p>
-</section>
-
-<!-- UNIT 02 // FACE OF THE SIGNAL -->
-<section class="unit" aria-labelledby="h-face">
-  <div class="unit-head mono"><span>Unit 02 // Face of the signal</span><span>Artist selects</span></div>
-  <h2 id="h-face">Every artist chooses the face of the signal.</h2>
-  <p class="lead">No faces required. Pick how a show looks, turn the knob to preview it, and send your choice with your booking.</p>
-  <div class="picker">
-    <div class="knob-wrap">
-      <button class="knob" id="knob" type="button" aria-label="Face of the signal: step to the next mode"></button>
-      <div class="knob-label mono" id="knob-l">1 / 6</div>
-    </div>
-    <div class="modes" id="modes" role="radiogroup" aria-label="Face of the signal"></div>
-  </div>
-  <p class="mode-desc" id="mode-d"></p>
-  <a class="btn mono" id="send" href="mailto:bookings@nffp-systems.xyz?subject=Broadcast">Bookings</a>
-</section>
-
-<!-- UNIT 03 // PATCHBAY -->
-<section class="unit" aria-labelledby="h-patch">
-  <div class="unit-head mono"><span>Unit 03 // Patchbay</span><span>One source, every platform</span></div>
-  <h2 id="h-patch">One source. Every platform.</h2>
-  <p class="lead">We stream once and the signal is split to every major platform at the same time. Watch where you already are.</p>
-  <svg class="patch" viewBox="0 0 960 190" role="img" aria-label="One source split to multiple platforms" fill="none" stroke="#C8CCD0" stroke-width="1.6" stroke-linecap="round">
-    <circle cx="48" cy="95" r="14" stroke="#6E7278"/><circle cx="48" cy="95" r="5" fill="#C8CCD0" stroke="none"/>
-    <rect x="380" y="55" width="200" height="80" stroke="#2B2E33" fill="#0b0c0e"/>
-    <circle cx="396" cy="71" r="3" fill="#2B2E33" stroke="none"/><circle cx="564" cy="71" r="3" fill="#2B2E33" stroke="none"/>
-    <path d="M62 95 C 190 150, 260 140, 380 95" />
-    <g stroke="#6E7278">
-      <path d="M580 85 C 700 85, 760 18, 900 18"/><path d="M580 90 C 700 90, 760 48, 900 48"/><path d="M580 95 C 700 95, 760 76, 900 76"/>
-      <path d="M580 95 C 700 95, 760 114, 900 114"/><path d="M580 100 C 700 100, 760 142, 900 142"/><path d="M580 105 C 700 105, 760 172, 900 172"/>
-    </g>
-    <g fill="#0b0c0e" stroke="#C8CCD0">
-      <circle cx="912" cy="18" r="9"/><circle cx="912" cy="48" r="9"/><circle cx="912" cy="76" r="9"/>
-      <circle cx="912" cy="114" r="9"/><circle cx="912" cy="142" r="9"/><circle cx="912" cy="172" r="9"/>
-    </g>
-    <g fill="#C8CCD0" stroke="none" font-family="Space Mono,monospace" font-size="11" letter-spacing="2">
-      <text x="30" y="132">SOURCE</text><text x="418" y="100">MULTISTREAM</text>
-    </g>
-  </svg>
-  <div class="plats mono" id="plats">
-    <a class="plat open" href="https://www.youtube.com/@nffp.systems" rel="noopener"><span>YouTube</span><span class="st"><i aria-hidden="true"></i><span>Channel open</span></span></a>
-    <a class="plat open" href="https://www.tiktok.com/@nffp.systems" rel="noopener"><span>TikTok</span><span class="st"><i aria-hidden="true"></i><span>Channel open</span></span></a>
-    <a class="plat open" href="https://www.instagram.com/nffp.systems" rel="noopener"><span>Instagram</span><span class="st"><i aria-hidden="true"></i><span>Channel open</span></span></a>
-    <div class="plat off"><span>Twitch</span><span class="st"><i aria-hidden="true"></i><span>Not patched yet</span></span></div>
-    <div class="plat off"><span>Kick</span><span class="st"><i aria-hidden="true"></i><span>Not patched yet</span></span></div>
-    <div class="plat off"><span>Mixcloud</span><span class="st"><i aria-hidden="true"></i><span>Not patched yet</span></span></div>
-    <div class="plat off"><span>SoundCloud</span><span class="st"><i aria-hidden="true"></i><span>Not patched yet</span></span></div>
-    <div class="plat off"><span>Facebook</span><span class="st"><i aria-hidden="true"></i><span>Not patched yet</span></span></div>
-  </div>
+<div class="rack" id="rack" data-logo="assets/logo.webp">
+ <div class="row r1">
+  <div class="mod c3 m-signal"><h3>Signal</h3>
+   <button type="button" class="key" id="key"><img src="assets/logo.webp" alt=""></button>
+   <div class="air" id="lamp"><i aria-hidden="true"></i><span id="lamp-t">Off air</span></div>
+   <div class="vol"><div class="ctl"><div class="k cr mid" data-p="vol"></div><span class="lab">Volume</span><span class="val"></span></div><div class="vu" id="vu" aria-hidden="true"></div></div></div>
+  <div class="mod c6 m-screen"><h3>Screen</h3>
+   <div class="crt" id="crt"><canvas id="cv" width="960" height="600" role="img" aria-label="Signal preview"></canvas></div>
+   <div class="tabs" id="tabs" role="group" aria-label="Platform" hidden></div>
+   <div class="scr"><strong id="mode-t">Waveform</strong><span id="src-t" dir="auto"></span></div><div class="scr"><span id="next-t" dir="auto"></span></div></div>
+  <div class="mod c3 m-face"><h3>Face</h3>
+   <button type="button" class="k wh mid" id="facek"></button>
+   <p class="desc" id="face-d"></p>
+   <div class="faces" id="faces" role="radiogroup" aria-label="Face of the signal"><button type="button" role="radio">Waveform</button><button type="button" role="radio">Spectrum</button><button type="button" role="radio">Sigil</button><button type="button" role="radio">Gear cam</button><button type="button" role="radio">Masked</button><button type="button" role="radio">Void</button></div>
+   <a class="send" id="send" href="mailto:bookings@nffp-systems.xyz?subject=Broadcast">Book with this face</a></div>
+ </div>
+ <div class="row r2">
+  <div class="mod c6 m-pulse"><h3>Pulse</h3>
+   <div class="lane ln0"><span class="lab">Kick</span></div><div class="lane ln1"><span class="lab">Hat</span></div><div class="lane ln2"><span class="lab">Bass</span></div>
+   <div class="pulse-b"><div class="ctl"><div class="k bk " data-p="bpm"></div><span class="lab">Tempo</span><span class="val"></span></div><div class="ctl"><div class="k bk " data-p="swing"></div><span class="lab">Swing</span><span class="val"></span></div><div class="pats"><div id="pats" role="radiogroup" aria-label="Pattern"><button type="button" role="radio">1</button><button type="button" role="radio">2</button><button type="button" role="radio">3</button><button type="button" role="radio">4</button></div><span class="lab">Pattern</span></div></div></div>
+  <div class="mod c3 m-bass"><h3>Root</h3><div class="ctl"><div class="k bk big" data-p="pitch"></div><span class="lab">Pitch</span><span class="val"></span></div><div class="pair"><div class="ctl"><div class="k bk " data-p="decay"></div><span class="lab">Decay</span><span class="val"></span></div><div class="ctl"><div class="k bk " data-p="shape"></div><span class="lab">Shape</span><span class="val"></span></div></div><div class="jacks"><div class="jk"><button type="button" class="jack in" data-j="pitchin"></button><span class="lab">Pitch in</span></div></div></div>
+  <div class="mod c3 m-heat"><h3>Heat</h3><div class="ctl"><div class="k cr big" data-p="cut"></div><span class="lab">Cutoff</span><span class="val"></span></div><div class="pair"><div class="ctl"><div class="k cr " data-p="res"></div><span class="lab">Resonance</span><span class="val"></span></div><div class="jk" style="align-self:center"><div class="jk"><button type="button" class="jack in" data-j="cutin"></button><span class="lab">Cutoff in</span></div></div></div></div>
+ </div>
+ <div class="row r3">
+  <div class="mod c3 m-nerve"><h3>Nerve</h3><div class="pair"><div class="ctl"><div class="k cr " data-p="rate"></div><span class="lab">Speed</span><span class="val"></span></div><div class="ctl"><div class="k cr " data-p="depth"></div><span class="lab">Depth</span><span class="val"></span></div></div><div class="jacks"><div class="jk"><button type="button" class="jack out" data-j="slow"></button><span class="lab out-lab">Slow</span></div><div class="jk"><button type="button" class="jack out" data-j="fast"></button><span class="lab out-lab">Fast</span></div><div class="jk"><button type="button" class="jack out" data-j="rand"></button><span class="lab out-lab">Random</span></div><div class="jk"><button type="button" class="jack out" data-j="kick"></button><span class="lab out-lab">Kick</span></div></div></div>
+  <div class="mod c2 m-static"><h3>Static</h3><div class="pair"><div class="ctl"><div class="k wh " data-p="stat"></div><span class="lab">Level</span><span class="val"></span></div><div class="ctl"><div class="k wh " data-p="col"></div><span class="lab">Colour</span><span class="val"></span></div></div><div class="jacks"><div class="jk"><button type="button" class="jack in" data-j="statin"></button><span class="lab">Level in</span></div></div></div>
+  <div class="mod c3 m-river"><h3>River</h3><div class="pair"><div class="ctl"><div class="k wh " data-p="time"></div><span class="lab">Time</span><span class="val"></span></div><div class="ctl"><div class="k wh " data-p="ret"></div><span class="lab">Echo</span><span class="val"></span></div></div><div class="jacks"><div class="jk"><button type="button" class="jack in" data-j="rivin"></button><span class="lab">Echo in</span></div></div></div>
+  <div class="mod c4 m-patch"><h3>Every platform</h3><div class="plats"><a href="https://www.youtube.com/@nffp.systems" rel="noopener"><span class="jack" aria-hidden="true"></span><span>YouTube</span><small>Channel open</small></a><a href="https://www.tiktok.com/@nffp.systems" rel="noopener"><span class="jack" aria-hidden="true"></span><span>TikTok</span><small>Channel open</small></a><a href="https://www.instagram.com/nffp.systems" rel="noopener"><span class="jack" aria-hidden="true"></span><span>Instagram</span><small>Channel open</small></a></div></div>
+ </div>
+ <svg class="cables" id="cables" fill="none" stroke-linecap="round" aria-hidden="true"></svg>
+</div>
+<p class="hint"><span>Turn the knobs. Tap the steps. Pull a cable from Nerve into another module.</span><button type="button" id="zero">Reset the rack</button></p>
+<p class="sr" id="say" role="status"></p>
+<p class="lead rk-lead">No faces required. Every artist chooses the face of the signal. We stream once, and the signal goes to every platform at the same time.</p>
 </section>
 
 <!-- UNIT 04 // SCHEDULE -->
 <section class="unit" aria-labelledby="h-sched">
-  <div class="unit-head mono"><span>Unit 04 // Schedule</span><span>Rabat time</span></div>
+  <div class="unit-head mono"><span>Unit 01 // Schedule</span><span>Rabat time</span></div>
   <h2 id="h-sched">Next transmissions</h2>
   <div id="sched"><p class="empty mono">No transmission scheduled. Signal off.</p></div>
 </section>
 
 <!-- UNIT 05 // SIGNAL CHAIN -->
 <section class="unit" aria-labelledby="h-chain">
-  <div class="unit-head mono"><span>Unit 05 // Signal chain</span><span>Where this goes</span></div>
+  <div class="unit-head mono"><span>Unit 02 // Signal chain</span><span>Where this goes</span></div>
   <h2 id="h-chain">The channel grows in stages.</h2>
   <div class="chain">
     <div class="stg now"><div class="n mono"><span>Stage 01</span><i aria-hidden="true"></i></div><h3>Live shows and DJ mixes</h3><p>Resident and guest sets, streamed live from Rabat–Salé.</p><div class="n mono"><span>Now</span></div></div>
@@ -252,7 +181,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 
 <!-- UNIT 06 // BROADCAST CODE -->
 <section class="unit" aria-labelledby="h-code">
-  <div class="unit-head mono"><span>Unit 06 // Broadcast code</span><span>Rules of the channel</span></div>
+  <div class="unit-head mono"><span>Unit 03 // Broadcast code</span><span>Rules of the channel</span></div>
   <h2 id="h-code">Broadcast code</h2>
   <div class="code">
     <div><b>Public signal, private floor</b><p>Broadcasts are open to everyone. Closed-door rooms stay closed.</p></div>
@@ -290,201 +219,7 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
    To list shows, add entries to SCHEDULE: { start: "2027-01-15T21:00:00+01:00", alias: "UNLISTED", mode: "Waveform" } */
 var CHANNEL = { live: false, sources: {} };
 var SCHEDULE = [];
-
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var t = function (s) { return window.NFFP_I18N ? window.NFFP_I18N.tr(s) : s; };
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* clock (Rabat) */
-  var clock = $("clock");
-  function tick() {
-    try { clock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Casablanca", hour12: false }); } catch (e) {}
-  }
-  tick(); setInterval(tick, 1000);
-
-  /* modes */
-  var MODES = [
-    { k: "Waveform", d: "Oscilloscope trace of the live audio." },
-    { k: "Spectrum", d: "Level bars across the frequency range." },
-    { k: "Sigil", d: "The NFFP mark, pulsing with the kick." },
-    { k: "Gear cam", d: "Close-up of hands, decks, knobs and cables. Faces out of frame." },
-    { k: "Masked", d: "Artist on camera behind a mask or as a silhouette." },
-    { k: "Void", d: "Black screen, audio only. Pure signal." }
-  ];
-  var idx = 0, modesEl = $("modes"), knob = $("knob");
-
-  MODES.forEach(function (m, i) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "mode"; b.setAttribute("role", "radio");
-    b.innerHTML = '<i aria-hidden="true"></i><b></b><span></span>';
-    b.addEventListener("click", function () { setMode(i); });
-    modesEl.appendChild(b);
-  });
-
-  function renderLabels() {
-    var kids = modesEl.children;
-    MODES.forEach(function (m, i) {
-      kids[i].children[1].textContent = t(m.k);
-      kids[i].children[2].textContent = t(m.d);
-      kids[i].setAttribute("aria-checked", i === idx ? "true" : "false");
-    });
-    $("mode-t").textContent = t(MODES[idx].k);
-    $("mode-d").textContent = t(MODES[idx].d);
-    $("knob-l").textContent = (idx + 1) + " / " + MODES.length;
-    $("next-t").textContent = nextText();
-    $("lamp-t").textContent = CHANNEL.live ? t("On air") : t("Off air");
-    var subj = encodeURIComponent("Broadcast // face of the signal: " + MODES[idx].k);
-    $("send").setAttribute("href", "mailto:bookings@nffp-systems.xyz?subject=" + subj);
-  }
-  function setMode(i) {
-    idx = (i + MODES.length) % MODES.length;
-    knob.style.setProperty("--r", (-120 + idx * 48) + "deg");
-    renderLabels();
-  }
-  knob.addEventListener("click", function () { setMode(idx + 1); });
-  knob.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setMode(idx + 1); }
-    if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setMode(idx - 1); }
-  });
-
-  /* schedule */
-  function nextShow() {
-    var now = Date.now(), best = null;
-    SCHEDULE.forEach(function (s) { var d = Date.parse(s.start); if (d >= now && (!best || d < Date.parse(best.start))) best = s; });
-    return best;
-  }
-  function fmt(s) {
-    try { return new Date(s).toLocaleString("en-GB", { timeZone: "Africa/Casablanca", weekday: "short", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return s; }
-  }
-  function nextText() {
-    if (CHANNEL.live) return t("Transmission in progress");
-    var n = nextShow();
-    return n ? t("Next transmission:") + " " + fmt(n.start) : t("Next transmission: to be announced");
-  }
-  function renderSchedule() {
-    var list = SCHEDULE.filter(function (s) { return Date.parse(s.start) >= Date.now() - 4 * 3600e3; })
-      .sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
-    if (!list.length) return;
-    var root = $("sched"); root.textContent = "";
-    list.forEach(function (s) {
-      var r = document.createElement("div"); r.className = "sched-row mono";
-      var a = document.createElement("span"); a.textContent = fmt(s.start);
-      var b = document.createElement("span"); b.textContent = s.alias || t("Unlisted");
-      var c = document.createElement("span"); c.textContent = t(s.mode || "Waveform");
-      r.appendChild(a); r.appendChild(b); r.appendChild(c); root.appendChild(r);
-    });
-  }
-
-  /* live player */
-  var SRC = {
-    youtube: function (id) { return /^[\w-]{11}$/.test(id) && "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0"; },
-    twitch: function (id) { return /^\w{3,25}$/.test(id) && "https://player.twitch.tv/?channel=" + id + "&parent=" + location.hostname + "&autoplay=true"; },
-    kick: function (id) { return /^[\w-]{3,25}$/.test(id) && "https://player.kick.com/" + id; },
-    mixcloud: function (id) { return /^\/[\w\-\/]+\/$/.test(id) && "https://www.mixcloud.com/widget/iframe/?feed=" + encodeURIComponent(id) + "&autoplay=1&light=0"; }
-  };
-  var LABEL = { youtube: "YouTube", twitch: "Twitch", kick: "Kick", mixcloud: "Mixcloud" };
-  function mount(name) {
-    var url = SRC[name] && SRC[name](CHANNEL.sources[name]);
-    if (!url) return;
-    var old = $("stage").querySelector("iframe"); if (old) old.remove();
-    var f = document.createElement("iframe");
-    f.src = url; f.title = LABEL[name]; f.allow = "autoplay; fullscreen; encrypted-media"; f.setAttribute("allowfullscreen", "");
-    $("stage").insertBefore(f, $("cv"));
-    $("cv").style.visibility = "hidden";
-    Array.prototype.forEach.call($("tabs").children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-p") === name ? "true" : "false"); });
-  }
-  function setupLive() {
-    var names = Object.keys(CHANNEL.sources).filter(function (n) { return SRC[n]; });
-    if (!CHANNEL.live || !names.length) return;
-    $("lamp").classList.add("on");
-    var tabs = $("tabs"); tabs.hidden = false;
-    names.forEach(function (n) {
-      var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-p", n); b.setAttribute("aria-pressed", "false");
-      b.textContent = LABEL[n]; b.addEventListener("click", function () { mount(n); }); tabs.appendChild(b);
-    });
-    mount(names[0]);
-  }
-
-  /* meter */
-  var meter = $("meter"), segs = [];
-  for (var i = 0; i < 12; i++) { var s = document.createElement("span"); meter.appendChild(s); segs.push(s); }
-
-  /* canvas preview (simulated signal) */
-  var cv = $("cv"), cx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  var logo = new Image(); logo.src = "assets/logo.webp";
-  function kick(time) { var p = (time * 124 / 60) % 1; return Math.exp(-p * 6); }
-  function frame(ms) {
-    var time = ms / 1000, k = kick(time), mid = H / 2, m = MODES[idx].k;
-    cx.fillStyle = "#050506"; cx.fillRect(0, 0, W, H);
-    cx.strokeStyle = "rgba(200,204,208,.07)"; cx.lineWidth = 1;
-    for (var gx = 0; gx <= W; gx += 60) { cx.beginPath(); cx.moveTo(gx, 0); cx.lineTo(gx, H); cx.stroke(); }
-    for (var gy = 0; gy <= H; gy += 60) { cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W, gy); cx.stroke(); }
-    cx.font = "14px 'Space Mono',monospace"; cx.textAlign = "center";
-
-    if (m === "Waveform") {
-      cx.strokeStyle = "#C8CCD0"; cx.lineWidth = 2; cx.beginPath();
-      for (var x = 0; x <= W; x += 3) {
-        var a = (0.25 + 0.75 * k) * 110;
-        var y = mid + Math.sin(x * 0.02 + time * 6) * a * 0.6 + Math.sin(x * 0.07 - time * 9) * a * 0.3 + Math.sin(x * 0.19 + time * 14) * a * 0.12;
-        if (x === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
-      }
-      cx.stroke();
-    } else if (m === "Spectrum") {
-      var n = 40, bw = W / n;
-      for (var j = 0; j < n; j++) {
-        var f = j / n, v = (0.18 + 0.8 * k * (1 - f) + 0.25 * Math.abs(Math.sin(time * 3 + j * 0.9))) * (1 - f * 0.55);
-        var h = Math.min(v, 1) * (H * 0.7);
-        cx.fillStyle = "#C8CCD0"; cx.fillRect(j * bw + 4, H - 40 - h, bw - 8, h);
-        cx.fillStyle = "#F2F2F2"; cx.fillRect(j * bw + 4, H - 44 - h, bw - 8, 3);
-      }
-    } else if (m === "Sigil") {
-      for (var r = 0; r < 3; r++) {
-        var rr = 120 + ((time * 40 + r * 70) % 210) + k * 14;
-        cx.strokeStyle = "rgba(200,204,208," + (0.5 - (rr - 120) / 420) + ")"; cx.lineWidth = 1.5;
-        cx.beginPath(); cx.arc(W / 2, mid, rr, 0, 6.283); cx.stroke();
-      }
-      if (logo.complete && logo.naturalWidth) {
-        var s2 = (170 + k * 12) / logo.naturalHeight * 1.0, lw = logo.naturalWidth * s2, lh = logo.naturalHeight * s2;
-        cx.drawImage(logo, W / 2 - lw / 2, mid - lh / 2, lw, lh);
-      } else { cx.fillStyle = "#C8CCD0"; cx.fillText("NFFP SYSTEMS", W / 2, mid); }
-    } else if (m === "Gear cam" || m === "Masked") {
-      cx.strokeStyle = "#6E7278"; cx.lineWidth = 2;
-      var bx = 90, by = 70, bl = 36;
-      [[bx, by, 1, 1], [W - bx, by, -1, 1], [bx, H - by, 1, -1], [W - bx, H - by, -1, -1]].forEach(function (c) {
-        cx.beginPath(); cx.moveTo(c[0], c[1] + c[3] * bl); cx.lineTo(c[0], c[1]); cx.lineTo(c[0] + c[2] * bl, c[1]); cx.stroke();
-      });
-      cx.beginPath(); cx.moveTo(W / 2 - 14, mid); cx.lineTo(W / 2 + 14, mid); cx.moveTo(W / 2, mid - 14); cx.lineTo(W / 2, mid + 14); cx.stroke();
-      cx.fillStyle = "#C8CCD0";
-      cx.fillText(t("Camera input").toUpperCase(), W / 2, mid - 40);
-      cx.fillStyle = "#6E7278";
-      cx.fillText((m === "Gear cam" ? t("Hands and gear only") : t("Mask or silhouette")).toUpperCase(), W / 2, mid + 50);
-    } else {
-      cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
-      cx.fillStyle = "#6E7278"; cx.fillText(t("Audio only").toUpperCase(), W / 2, mid + 4);
-    }
-    var lit = Math.round((m === "Void" ? 0.4 : 0.25 + 0.7 * k) * 12);
-    for (var q = 0; q < 12; q++) segs[q].className = q < lit ? (q > 9 ? "h" : "l") : "";
-  }
-  var raf = null;
-  function loop(ms) { frame(ms); raf = requestAnimationFrame(loop); }
-  function start() {
-    if (CHANNEL.live || reduce) { frame(1000); return; }
-    if (!raf) raf = requestAnimationFrame(loop);
-  }
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } } else start();
-  });
-  logo.onload = function () { if (reduce || CHANNEL.live) frame(1000); };
-
-  /* re-render texts after a language change */
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("[data-l]")) setTimeout(function () { renderLabels(); if (reduce) frame(1000); }, 0);
-  });
-
-  setMode(0); renderSchedule(); setupLive(); start();
-  setTimeout(renderLabels, 0);
-})();
 </script>
+<script src="assets/rack/rack.js?v=1"></script>
 </body>
 </html>
