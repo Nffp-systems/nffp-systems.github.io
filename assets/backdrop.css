@@ -1,4 +1,4 @@
-/* NFFP black sheet: void black with the emblem and its nerves in pastel cyan #A8E6F0.
+/* NFFP black sheet: void black with the emblem and connected sound modules in pastel cyan blue #A6E4FA.
    Fixed behind every page. The cyan is used only here. */
 html{background:#08080A!important}
 body{background-color:transparent!important}
@@ -15,3 +15,5 @@ html.home.past::after{opacity:1}
 /* keep small text readable where it crosses the drawing */
 .home .pillar,.home .step,.home .rule,.home .tx,.home .spec,.home .boot{background-color:rgba(8,8,10,.84)}
 .home .hud,.home .sec-head,.home .note,.home .tag,.home .sub{filter:drop-shadow(0 0 5px #08080A) drop-shadow(0 0 5px #08080A)}
+nav,body>header{background-color:rgba(8,8,10,.8)}
+.home .hud{background:rgba(8,8,10,.86);padding:5px 8px;filter:none}
