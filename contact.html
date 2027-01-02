@@ -158,7 +158,7 @@ const draw=()=>{
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
- $('msg').textContent=t.m[r];const a=mails[r]+'@nffp-systems.xyz';$('mail').textContent='WRITE TO '+mails[r].toUpperCase();$('mail').href='mailto:'+a;$('said').textContent='';
+ $('msg').textContent=t.m[r];const a=mails[r]+'@nffp-systems.xyz';$('mail').textContent=({en:'WRITE TO ',fr:'ÉCRIRE À ',ary:'كتب لـ '})[l]+mails[r].toUpperCase();$('mail').href='mailto:'+a;$('said').textContent='';
 };
 const copy=async x=>{try{await navigator.clipboard.writeText(x);$('said').textContent=T[l].copied}catch{$('said').textContent=T[l].fail}};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('lang',l)}catch{}draw()});
