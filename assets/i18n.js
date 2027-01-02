@@ -54,6 +54,7 @@
     "Node key": ["Clé Node", "مفتاح Node"],
     "Closed-door rooms": ["Espaces à huis clos", "قاعات مغلقة"],
     "Artists and creatives we are looking for": ["Artistes et créatifs que nous cherchons", "فنانين ومبدعين كنقلبو عليهم"],
+    "Write to us": ["Nous écrire", "كتب لينا"],
     "Write to Nodes": ["Écrire à Nodes", "كتب لـ Nodes"],
     "Door sales": ["Ventes à la porte", "بيع فالباب"],
     "Cameras on the floor": ["Caméras sur le floor", "كاميرات فالقاعة"],
