@@ -230,6 +230,11 @@
     "Keep an eye on our social to stay connected to the signal.": ["Garde un œil sur nos réseaux pour rester connecté au signal.", "بقا تتبع الشبكات الاجتماعية ديالنا باش تبقى مربوط مع الـ Signal."],
     "Gate sealed // NFFP SYSTEMS // #Sale #Rabat": ["Porte scellée // NFFP SYSTEMS // #Sale #Rabat", "الباب مسدود // NFFP SYSTEMS // #Sale #Rabat"],
 
+    "Node access": ["Accès Node", "دخول Node"],
+    "Node keys: garments and artifacts": ["Clés Node : vêtements et artefacts", "مفاتيح Node: حوايج وقطع فنية"],
+    "Key = access": ["Clé = accès", "المفتاح = الدخول"],
+    "<- NODE ACCESS": ["<- ACCÈS NODE", "<- دخول Node"],
+    "NODE ACCESS": ["ACCÈS NODE", "دخول Node"],
     // ---- shop
     "<- PORTAL": ["<- PORTAIL", "<- البوابة"],
     "ARTIFACTS // 34.02° N, 6.84° W": ["ARTEFACTS // 34.02° N, 6.84° W", "القطع // 34.02° N, 6.84° W"],
