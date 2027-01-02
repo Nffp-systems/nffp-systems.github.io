@@ -1,0 +1,19 @@
+/* NFFP black sheet: void black with the emblem and connected sound modules in pastel cyan blue #A6E4FA.
+   Fixed behind every page. The cyan is used only here. */
+html{background:#08080A!important}
+body{background-color:transparent!important}
+html::before,html.home::after{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:url(sheet.webp) center/cover no-repeat}
+html.home::before{background-image:url(sheet-home.webp)}
+html.home::after{opacity:0;transition:opacity 1.2s}
+html.home.past::after{opacity:1}
+@media (max-aspect-ratio:3/4){
+  html::before,html.home::after{background-image:url(sheet-phone.webp)}
+  html.home::before{background-image:url(sheet-home-phone.webp)}
+}
+@media (prefers-reduced-motion:reduce){html.home::after{transition:none}}
+@media print{html::before,html.home::after{display:none}}
+/* keep small text readable where it crosses the drawing */
+.home .pillar,.home .step,.home .rule,.home .tx,.home .spec,.home .boot{background-color:rgba(8,8,10,.84)}
+.home .hud,.home .sec-head,.home .note,.home .tag,.home .sub{filter:drop-shadow(0 0 5px #08080A) drop-shadow(0 0 5px #08080A)}
+nav{background-color:rgba(8,8,10,.8)}
+.home .hud{background:rgba(8,8,10,.86);padding:5px 8px;filter:none}
