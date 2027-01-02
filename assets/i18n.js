@@ -1,6 +1,6 @@
 /* NFFP SYSTEMS // language switch. One language at a time: EN (default), FR, AR (Moroccan Darija).
    Source text in the HTML is English. Each entry: "english text": ["french", "darija"].
-   Darija is written in Arabic script. Brand terms (Node, Signal, Clearance) stay in Latin. */
+   Darija is written in Arabic script. Brand terms (Node, Signal, Clearance, Drop 001) stay in Latin. */
 (function () {
   var D = {
     "WRITE TO ARTIFACTS": ["ÉCRIRE À ARTIFACTS", "كتب لـ ARTIFACTS"],
@@ -14,7 +14,7 @@
     "Skip to content": ["Aller au contenu", "تخطى للمحتوى"],
     "Signal": ["Signal", "Signal"],
     "Protocol": ["Protocole", "البروتوكول"],
-    "First key": ["Première clé", "المفتاح الأول"],
+    "Drop 001": ["Drop 001", "Drop 001"],
     "Transmissions": ["Transmissions", "Transmissions"],
     "Builders": ["Builders", "Builders"],
     "Shop": ["Boutique", "المتجر"],
@@ -51,7 +51,7 @@
     "Analog, built by hand": ["Analogique, fait main", "أنالوغ، مصاوب بالإيد"],
     "Node key": ["Clé Node", "مفتاح Node"],
     "Closed-door rooms": ["Espaces à huis clos", "قاعات مغلقة"],
-    "Nodes maximum": ["Nodes maximum", "Node كحد أقصى"],
+    "Artists and creatives we are looking for": ["Artistes et créatifs que nous cherchons", "فنانين ومبدعين كنقلبو عليهم"],
     "Write to Nodes": ["Écrire à Nodes", "كتب لـ Nodes"],
     "Door sales": ["Ventes à la porte", "بيع فالباب"],
     "Cameras on the floor": ["Caméras sur le floor", "كاميرات فالقاعة"],
@@ -70,7 +70,9 @@
     "Allocation": ["Allocation", "التخصيص"],
     "Node 001–050": ["Node 001–050", "Node 001–050"],
     "Woven QR tag = access key": ["Tag QR tissé = clé d'accès", "بطاقة QR منسوجة = مفتاح الدخول"],
-    "One key. One Node. Numbered 001 to 050.": ["Une clé. Un Node. Numérotée de 001 à 050.", "مفتاح واحد. Node وحدة. مرقم من 001 حتى 050."],
+    "One garment. One Node. Numbered 001 to 050.": ["Un vêtement. Un Node. Numéroté de 001 à 050.", "قطعة وحدة. Node وحدة. مرقمة من 001 حتى 050."],
+    "Nodes 001 to 050 are the artists and creatives we are looking for.": ["Les Nodes 001 à 050 sont les artistes et créatifs que nous cherchons.", "الـ Nodes من 001 حتى 050 هما الفنانين والمبدعين اللي كنقلبو عليهم."],
+    "We are multilingual. This site reads in English, French and Darija, and we speak more languages than these three.": ["Nous sommes multilingues. Ce site se lit en anglais, en français et en darija, et nous parlons d'autres langues que ces trois-là.", "حنا كنهضرو بزاف ديال اللغات. هاد الموقع كيتقرا بالإنجليزية والفرنسية والدارجة، وكنهضرو بلغات خرين من غير هاد التلاتة."],
     "Edition": ["Édition", "الإصدار"], "50 pieces": ["50 pièces", "50 قطعة"],
     "Sizes": ["Tailles", "المقاسات"], "M // L": ["M // L", "M // L"],
     "Access": ["Accès", "الدخول"], "Woven QR tag": ["Tag QR tissé", "بطاقة QR منسوجة"],
@@ -249,8 +251,8 @@
     "ARTIFACT 01 // PHYSICAL": ["ARTEFACT 01 // PHYSIQUE", "القطعة 01 // مادية"],
     "EDITION: 01/50 — 50/50": ["ÉDITION : 01/50 — 50/50", "الإصدار: 01/50 — 50/50"],
     "SERIALIZED TAG // 01/50–50/50 // RABAT–SALÉ": ["TAG SÉRIALISÉ // 01/50–50/50 // RABAT–SALÉ", "بطاقة مرقمة // 01/50–50/50 // الرباط–سلا"],
-    "NUMBERED NODE KEY": ["CLÉ NODE NUMÉROTÉE", "مفتاح Node مرقم"],
-    "The key is the membership pass. Each one is individually numbered and grants verified entry to closed-door rooms and unlisted sound transmissions.": ["La clé est le pass de membre. Chacune est numérotée et donne accès aux salles privées et aux transmissions sonores non listées.", "المفتاح هو بطاقة العضوية. كل واحد مرقم وكيفتح ليك القاعات المغلقة والإرسالات الصوتية الخاصة."],
+    "DROP 001 // NUMBERED NODE GARMENT": ["DROP 001 // VÊTEMENT NODE NUMÉROTÉ", "DROP 001 // قطعة Node مرقمة"],
+    "The garment is the membership pass for Nodes 001 to 050, the artists and creatives we are looking for. Each one is individually numbered and grants verified entry to closed-door rooms and unlisted sound transmissions.": ["Le vêtement est le pass de membre des Nodes 001 à 050, les artistes et créatifs que nous cherchons. Chacun est numéroté et donne accès aux salles privées et aux transmissions sonores non listées.", "القطعة هي بطاقة العضوية ديال الـ Nodes من 001 حتى 050، الفنانين والمبدعين اللي كنقلبو عليهم. كل وحدة مرقمة وكتعطي الدخول للقاعات المغلقة والإرسالات الصوتية اللي ماشي معلنة."],
     "INDIVIDUALLY NUMBERED CHASSIS (01/50 TO 50/50)": ["CHÂSSIS NUMÉROTÉS INDIVIDUELLEMENT (01/50 À 50/50)", "كل قطعة مرقمة بوحدها (من 01/50 حتى 50/50)"],
     "INCLUDES VERIFIED ACCESS NODE PASS FOR PRIVATE ROOMS": ["INCLUT UN PASS NODE VÉRIFIÉ POUR LES SALLES PRIVÉES", "فيها Pass ديال Node مفحوص للقاعات الخاصة"],
     "LOCAL HANDOFF IN RABAT–SALÉ OR TRACKED DISPATCH": ["REMISE EN MAIN PROPRE À RABAT–SALÉ OU ENVOI SUIVI", "التسليم باليد فالرباط–سلا ولا شحن بالتتبع"],
