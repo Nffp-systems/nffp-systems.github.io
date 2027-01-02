@@ -1,13 +1,20 @@
 /* NFFP SYSTEMS // language switch. One language at a time: EN (default), FR, AR (Moroccan Darija).
    Source text in the HTML is English. Each entry: "english text": ["french", "darija"].
-   Darija is written in Arabic script. Brand terms (Node, Signal, Clearance, Drop 001) stay in Latin. */
+   Darija is written in Arabic script. Brand terms (Node, Signal, Clearance) stay in Latin. */
 (function () {
   var D = {
+    "WRITE TO ARTIFACTS": ["ÉCRIRE À ARTIFACTS", "كتب لـ ARTIFACTS"],
+    "Write to Signal": ["Écrire à Signal", "كتب لـ Signal"],
+    "Write to Bookings": ["Écrire à Bookings", "كتب لـ Bookings"],
+    "Write to Press": ["Écrire à Press", "كتب لـ Press"],
+    "Write to Artifacts": ["Écrire à Artifacts", "كتب لـ Artifacts"],
+    "Write to Ops": ["Écrire à Ops", "كتب لـ Ops"],
+    "Write to Bluecybin": ["Écrire à Bluecybin", "كتب لـ Bluecybin"],
     // ---- shared / nav / footer
     "Skip to content": ["Aller au contenu", "تخطى للمحتوى"],
     "Signal": ["Signal", "Signal"],
     "Protocol": ["Protocole", "البروتوكول"],
-    "Drop 001": ["Drop 001", "Drop 001"],
+    "First key": ["Première clé", "المفتاح الأول"],
     "Transmissions": ["Transmissions", "Transmissions"],
     "Builders": ["Builders", "Builders"],
     "Shop": ["Boutique", "المتجر"],
@@ -26,7 +33,7 @@
     "Observe the signal. Or step inside.": ["Observe le signal. Ou entre.", "شوف Signal. ولا دخل."],
     "Observe the signal": ["Observer le signal", "شوف Signal"],
     "Nothing is listed": ["Rien n'est listé", "ما كاين والو معلن"],
-    "01 garment = 01 access node": ["01 vêtement = 01 node d'accès", "01 قطعة = 01 Node ديال الدخول"],
+    "01 key = 01 Node": ["01 clé = 01 Node", "01 مفتاح = 01 Node"],
     "No spectators": ["Pas de spectateurs", "ما كاين متفرجين"],
     "Not a club. Not a retail brand.": ["Pas un club. Pas une marque de retail.", "ماشي كلوب. ماشي ماركة ديال البيع."],
     "Rabat–Salé": ["Rabat–Salé", "الرباط–سلا"],
@@ -36,16 +43,16 @@
     "Sound.": ["Son.", "الصوت."],
     "Hardware.": ["Hardware.", "الهاردوير."],
     "Artifact.": ["Artefact.", "القطعة."],
-    "An independent collective operating out of Rabat–Salé. We build sound, analog hardware, wearable artifacts and spatial worlds. Not a club. Not a retail brand.": [
-      "Un collectif indépendant basé à Rabat–Salé. Nous construisons du son, du hardware analogique, des artefacts portables et des espaces. Pas un club. Pas une marque de retail.",
+    "An independent collective operating out of Rabat–Salé. We build sound, analog hardware, artifacts and spatial worlds. Not a club. Not a retail brand.": [
+      "Un collectif indépendant basé à Rabat–Salé. Nous construisons du son, du hardware analogique, des artefacts et des espaces. Pas un club. Pas une marque de retail.",
       "كوليكتيف مستقل خدام من الرباط–سلا. كنصاوبو الصوت، الهاردوير الأنالوغ، قطع كتلبس، وفضاءات. ماشي كلوب. ماشي ماركة ديال البيع."],
     "SOUND": ["SON", "الصوت"], "HARDWARE": ["HARDWARE", "الهاردوير"], "ARTIFACT": ["ARTEFACT", "القطعة"], "SPACE": ["ESPACE", "الفضاء"],
     "Unlisted transmissions": ["Transmissions non listées", "إرسالات ماشي معلنة"],
     "Analog, built by hand": ["Analogique, fait main", "أنالوغ، مصاوب بالإيد"],
-    "Numbered garments": ["Vêtements numérotés", "حوايج مرقمة"],
+    "Node key": ["Clé Node", "مفتاح Node"],
     "Closed-door rooms": ["Espaces à huis clos", "قاعات مغلقة"],
     "Nodes maximum": ["Nodes maximum", "Node كحد أقصى"],
-    "Garment = access": ["Vêtement = accès", "القطعة = الدخول"],
+    "Write to Nodes": ["Écrire à Nodes", "كتب لـ Nodes"],
     "Door sales": ["Ventes à la porte", "بيع فالباب"],
     "Cameras on the floor": ["Caméras sur le floor", "كاميرات فالقاعة"],
 
@@ -55,7 +62,7 @@
     "Node": ["Node", "Node"],
     "Observe. We publish fragments, never a schedule.": ["Observe. Nous publions des fragments, jamais un programme.", "شوف. كننشرو غير مقاطع، عمرنا ما كننشرو البرنامج."],
     "Request access. Every request is verified by hand.": ["Demande l'accès. Chaque demande est vérifiée à la main.", "صيفط الطلب ديالك. كل طلب كيتفحص بالإيد."],
-    "Receive your number. Your garment is your key.": ["Reçois ton numéro. Ton vêtement est ta clé.", "كتاخد النمرة ديالك. القطعة ديالك هي المفتاح."],
+    "Receive your number. Your key is your pass.": ["Reçois ton numéro. Ta clé est ton pass.", "كتاخد النمرة ديالك. المفتاح ديالك هو الـ Pass."],
     "No spectators.": ["Pas de spectateurs.", "ما كاين متفرجين."],
     "Every participant either builds, or enters as a verified Node.": ["Chaque participant construit, ou entre comme Node vérifié.", "كل مشارك إما كيصاوب، ولا كيدخل Node مفحوص."],
 
@@ -63,7 +70,7 @@
     "Allocation": ["Allocation", "التخصيص"],
     "Node 001–050": ["Node 001–050", "Node 001–050"],
     "Woven QR tag = access key": ["Tag QR tissé = clé d'accès", "بطاقة QR منسوجة = مفتاح الدخول"],
-    "One garment. One access Node. Numbered 001 to 050.": ["Un vêtement. Un Node d'accès. Numéroté de 001 à 050.", "قطعة وحدة. Node وحدة ديال الدخول. مرقمة من 001 حتى 050."],
+    "One key. One Node. Numbered 001 to 050.": ["Une clé. Un Node. Numérotée de 001 à 050.", "مفتاح واحد. Node وحدة. مرقم من 001 حتى 050."],
     "Edition": ["Édition", "الإصدار"], "50 pieces": ["50 pièces", "50 قطعة"],
     "Sizes": ["Tailles", "المقاسات"], "M // L": ["M // L", "M // L"],
     "Access": ["Accès", "الدخول"], "Woven QR tag": ["Tag QR tissé", "بطاقة QR منسوجة"],
@@ -78,11 +85,10 @@
     "Unreleased": ["Inédit", "ما خرجش"],
 
     // ---- home: 05 builders
-    "Core roster": ["Équipe principale", "الفريق الأساسي"],
+    "Roster": ["Artistes", "الفنانين"],
     "Resident DJ. Analog hardware.": ["DJ résident. Hardware analogique.", "DJ مقيم. هاردوير أنالوغ."],
     "Sound // production": ["Son // production", "الصوت // الإنتاج"],
     "Solo node": ["Node solo", "Node سولو"],
-    "Affiliated label: Freak Vision": ["Label affilié : Freak Vision", "ليبل تابع: Freak Vision"],
 
     // ---- home: 06 room code
     "Room code": ["Code de la salle", "قوانين القاعة"],
@@ -96,14 +102,14 @@
     // ---- home: 07 contact
     "Department routing": ["Départements", "الأقسام"],
     "Bring your craft.": ["Apporte ton savoir-faire.", "جيب الحرفة ديالك."],
-    "Sound, visuals, hardware, garments, 3D. Send your portfolio and what you build. Spectators need not apply.": ["Son, visuels, hardware, vêtements, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.", "الصوت، الصورة، الهاردوير، الحوايج، 3D. صيفط البورتفوليو ديالك وشنو كتصاوب. المتفرجين ماشي هنا."],
+    "Sound, visuals, hardware, artifacts, 3D. Send your portfolio and what you build. Spectators need not apply.": ["Son, visuels, hardware, artefacts, 3D. Envoie ton portfolio et ce que tu construis. Les spectateurs s'abstiennent.", "الصوت، الصورة، الهاردوير، القطع الفنية، 3D. صيفط البورتفوليو ديالك وشنو كتصاوب. المتفرجين ماشي هنا."],
     "01 // Signal": ["01 // Signal", "01 // Signal"], "02 // Bookings": ["02 // Réservations", "02 // الحجوزات"], "03 // Nodes": ["03 // Nodes", "03 // Nodes"],
     "04 // Press": ["04 // Presse", "04 // الصحافة"], "05 // Artifacts": ["05 // Artefacts", "05 // القطع"], "06 // Ops": ["06 // Ops", "06 // Ops"],
     "07 // Bluecybin": ["07 // Bluecybin", "07 // Bluecybin"],
     "The human sentiment of the system": ["Le sentiment humain du système", "الإحساس الإنساني ديال السيستيم"],
     "General transmissions": ["Transmissions générales", "رسائل عامة"], "Venues, riders, artists": ["Lieux, riders, artistes", "فضاءات، ريدرز، فنانين"],
     "Builder portfolios": ["Portfolios de builders", "بورتفوليوهات ديال Builders"], "Media and EPK": ["Médias et EPK", "الإعلام وEPK"],
-    "Drop 001, collectibles": ["Drop 001, collectionnables", "Drop 001، المقتنيات"], "Partnerships, grants, governance": ["Partenariats, subventions, gouvernance", "الشراكات، الدعم، الحكامة"],
+    "Node keys, collectibles": ["Clés Node, collectionnables", "مفاتيح Node، المقتنيات"], "Partnerships, grants, governance": ["Partenariats, subventions, gouvernance", "الشراكات، الدعم، الحكامة"],
 
     // ---- broadcast
     "Portal": ["Portail", "البوابة"],
@@ -231,7 +237,7 @@
     "Gate sealed // NFFP SYSTEMS // #Sale #Rabat": ["Porte scellée // NFFP SYSTEMS // #Sale #Rabat", "الباب مسدود // NFFP SYSTEMS // #Sale #Rabat"],
 
     "Node access": ["Accès Node", "دخول Node"],
-    "Node keys: garments and artifacts": ["Clés Node : vêtements et artefacts", "مفاتيح Node: حوايج وقطع فنية"],
+    "Numbered membership passes": ["Pass de membre numérotés", "بطاقات عضوية مرقمة"],
     "Key = access": ["Clé = accès", "المفتاح = الدخول"],
     "<- NODE ACCESS": ["<- ACCÈS NODE", "<- دخول Node"],
     "NODE ACCESS": ["ACCÈS NODE", "دخول Node"],
@@ -239,27 +245,27 @@
     "<- PORTAL": ["<- PORTAIL", "<- البوابة"],
     "ARTIFACTS // 34.02° N, 6.84° W": ["ARTEFACTS // 34.02° N, 6.84° W", "القطع // 34.02° N, 6.84° W"],
     "ARTIFACT & NODE ALLOCATION": ["ALLOCATION ARTEFACTS & NODES", "تخصيص القطع و Nodes"],
-    "01 GARMENT = 01 ACCESS NODE // STRICTLY 50/50": ["01 VÊTEMENT = 01 NODE D'ACCÈS // STRICTEMENT 50/50", "01 قطعة = 01 Node ديال الدخول // 50/50 بالضبط"],
+    "01 KEY = 01 NODE // STRICTLY 50/50": ["01 CLÉ = 01 NODE // STRICTEMENT 50/50", "01 مفتاح = 01 Node // 50/50 بالضبط"],
     "ARTIFACT 01 // PHYSICAL": ["ARTEFACT 01 // PHYSIQUE", "القطعة 01 // مادية"],
     "EDITION: 01/50 — 50/50": ["ÉDITION : 01/50 — 50/50", "الإصدار: 01/50 — 50/50"],
     "SERIALIZED TAG // 01/50–50/50 // RABAT–SALÉ": ["TAG SÉRIALISÉ // 01/50–50/50 // RABAT–SALÉ", "بطاقة مرقمة // 01/50–50/50 // الرباط–سلا"],
-    "DROP 001 // HEAVYWEIGHT NODE GARMENT": ["DROP 001 // PIÈCE NODE HEAVYWEIGHT", "DROP 001 // قطعة Node ثقيلة"],
-    "Not retail merch. Each individually numbered heavyweight garment acts as a physical key granting verified entry to closed-door rooms and unlisted sound transmissions.": ["Pas du merch commercial. Chaque pièce heavyweight numérotée sert de clé physique donnant accès aux salles privées et transmissions sonores non listées.", "ماشي ميرش ديال البيع. كل قطعة ثقيلة مرقمة هي مفتاح حقيقي كيفتح ليك القاعات المغلقة والإرسالات الصوتية الخاصة."],
+    "NUMBERED NODE KEY": ["CLÉ NODE NUMÉROTÉE", "مفتاح Node مرقم"],
+    "The key is the membership pass. Each one is individually numbered and grants verified entry to closed-door rooms and unlisted sound transmissions.": ["La clé est le pass de membre. Chacune est numérotée et donne accès aux salles privées et aux transmissions sonores non listées.", "المفتاح هو بطاقة العضوية. كل واحد مرقم وكيفتح ليك القاعات المغلقة والإرسالات الصوتية الخاصة."],
     "INDIVIDUALLY NUMBERED CHASSIS (01/50 TO 50/50)": ["CHÂSSIS NUMÉROTÉS INDIVIDUELLEMENT (01/50 À 50/50)", "كل قطعة مرقمة بوحدها (من 01/50 حتى 50/50)"],
     "INCLUDES VERIFIED ACCESS NODE PASS FOR PRIVATE ROOMS": ["INCLUT UN PASS NODE VÉRIFIÉ POUR LES SALLES PRIVÉES", "فيها Pass ديال Node مفحوص للقاعات الخاصة"],
     "LOCAL HANDOFF IN RABAT–SALÉ OR TRACKED DISPATCH": ["REMISE EN MAIN PROPRE À RABAT–SALÉ OU ENVOI SUIVI", "التسليم باليد فالرباط–سلا ولا شحن بالتتبع"],
-    "REQUEST SERIAL ALLOCATION ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ": ["DEMANDER UN NUMÉRO ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ", "طلب النمرة ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"],
+    "REQUEST SERIAL ALLOCATION ➔ ARTIFACTS": ["DEMANDER UN NUMÉRO ➔ ARTIFACTS", "طلب النمرة ➔ ARTIFACTS"],
     "VERIFY AVAILABILITY VIA DM @NFFP.SYSTEMS": ["VÉRIFIER LA DISPONIBILITÉ PAR DM @NFFP.SYSTEMS", "تأكد من التوفر فالـ DM @NFFP.SYSTEMS"],
     "ARTIFACT 02 // DIGITAL + XR": ["ARTEFACT 02 // NUMÉRIQUE + XR", "القطعة 02 // رقمية + XR"],
     "COMING SOON": ["BIENTÔT", "قريبا"],
     "ERC-1155 // BASE & POLYGON // 3D + AUDIO KEY": ["ERC-1155 // BASE & POLYGON // CLÉ 3D + AUDIO", "ERC-1155 // BASE & POLYGON // مفتاح 3D + صوت"],
     "GENESIS ACCESS NODE (50/50 TOKEN)": ["NODE D'ACCÈS GENESIS (JETON 50/50)", "GENESIS ACCESS NODE (توكن 50/50)"],
-    "Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Drop 001 clearance.": ["Clé d'accès cryptographique sur Base / Polygon associant l'emblème 3D chrome liquide aux archives audio privées et à la priorité Drop 001.", "مفتاح دخول مشفر على Base / Polygon كيجمع الشعار 3D كروم سائل مع تسجيلات صوتية خاصة وأولوية فـ Drop 001."],
+    "Cryptographic access key on Base / Polygon pairing the 3D liquid-chrome neuron emblem with token-gated audio logs and priority Node clearance.": ["Clé d'accès cryptographique sur Base / Polygon associant l'emblème 3D chrome liquide aux archives audio privées et à la priorité Node.", "مفتاح دخول مشفر على Base / Polygon كيجمع الشعار 3D كروم سائل مع تسجيلات صوتية خاصة وأولوية ديال Node."],
     "01 TOKEN = 01 ACCESS NODE (HARD-CAPPED AT 50)": ["01 JETON = 01 NODE D'ACCÈS (PLAFOND FIXE : 50)", "01 توكن = 01 Node ديال الدخول (الحد 50 ما كيتعداش)"],
     "UNLOCKS UNLISTED TRANSMISSIONS & SPATIAL/AR ROOMS": ["DÉBLOQUE LES TRANSMISSIONS NON LISTÉES & SALLES SPATIALES/AR", "كيفتح الإرسالات الخاصة وقاعات AR"],
     "LOW-GAS EVM DEPLOYMENT (BASE / POLYGON)": ["DÉPLOIEMENT EVM À FAIBLES FRAIS (BASE / POLYGON)", "نشر EVM بغاز قليل (BASE / POLYGON)"],
     "MINT PORTAL // COMING SOON": ["PORTAIL MINT // BIENTÔT", "بوابة MINT // قريبا"],
-    "COPY ARTIFACTS@NFFP-SYSTEMS.XYZ": ["COPIER ARTIFACTS@NFFP-SYSTEMS.XYZ", "نسخ ARTIFACTS@NFFP-SYSTEMS.XYZ"],
+    "COPY THE ARTIFACTS ADDRESS": ["COPIER L'ADRESSE ARTIFACTS", "نسخ عنوان ARTIFACTS"],
     "ARTIFACT 03 // PHYSICAL": ["ARTEFACT 03 // PHYSIQUE", "القطعة 03 // مادية"],
     "STATUS: COMING SOON": ["STATUT : BIENTÔT", "الحالة: قريبا"],
     "3D PRINT // RENDER PENDING": ["IMPRESSION 3D // RENDU EN ATTENTE", "طباعة 3D // الصورة غادي توصل"],
@@ -269,7 +275,7 @@
     "PHYSICAL FIGURE, 3D-PRINTED": ["FIGURINE PHYSIQUE, IMPRIMÉE EN 3D", "تمثال مادي، مطبوع 3D"],
     "EDITION SIZE AND FINISH: TO BE ANNOUNCED": ["TIRAGE ET FINITION : À ANNONCER", "عدد النسخ والتشطيب: غادي يتعلنو"],
     "NO SALE OPEN // NO PRICE PUBLISHED": ["AUCUNE VENTE OUVERTE // AUCUN PRIX PUBLIÉ", "ما كاين حتى بيع مفتوح // ما كاين حتى ثمن معلن"],
-    "GET NOTIFIED ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ": ["ÊTRE PRÉVENU ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ", "توصل بالخبر ➔ ARTIFACTS@NFFP-SYSTEMS.XYZ"],
+    "GET NOTIFIED ➔ ARTIFACTS": ["ÊTRE PRÉVENU ➔ ARTIFACTS", "توصل بالخبر ➔ ARTIFACTS"],
     "ARTIFACT 04 // DIGITAL": ["ARTEFACT 04 // NUMÉRIQUE", "القطعة 04 // رقمية"],
     "NFT // RENDER PENDING": ["NFT // RENDU EN ATTENTE", "NFT // الصورة غادي توصل"],
     "BLUECYBIN CHARACTER // DIGITAL EDITION": ["PERSONNAGE BLUECYBIN // ÉDITION NUMÉRIQUE", "شخصية Bluecybin // نسخة رقمية"],
@@ -330,7 +336,7 @@
     "DIRECT DESK": ["BUREAU DIRECT", "المكتب المباشر"],
     "NFFP-SYSTEMS.XYZ // NOTHING IS LISTED.": ["NFFP-SYSTEMS.XYZ // RIEN N'EST LISTÉ.", "NFFP-SYSTEMS.XYZ // ما كاين والو معلن."],
     "PORTAL": ["PORTAIL", "البوابة"], "HUB": ["HUB", "HUB"], "GITHUB": ["GITHUB", "GITHUB"], "INSTAGRAM": ["INSTAGRAM", "INSTAGRAM"],
-    "COPIED: artifacts@nffp-systems.xyz // INCLUDE PREFERRED SERIAL (01–50) & CITY": ["COPIÉ : artifacts@nffp-systems.xyz // INDIQUE TON NUMÉRO (01–50) & TA VILLE", "تنسخ: artifacts@nffp-systems.xyz // زيد النمرة اللي بغيتي (01–50) والمدينة"]
+    "ADDRESS COPIED // INCLUDE PREFERRED SERIAL (01–50) & CITY": ["ADRESSE COPIÉE // INDIQUE TON NUMÉRO (01–50) & TA VILLE", "تنسخ العنوان // زيد النمرة اللي بغيتي (01–50) والمدينة"]
   };
   var IDX = { en: -1, fr: 0, ar: 1 };
   var origTitle = document.title;
@@ -363,8 +369,8 @@
 
   var DESC = {
     en: null,
-    fr: "NFFP SYSTEMS est un collectif indépendant de son, de hardware et d'artefacts portables à Rabat–Salé. 50 Nodes seulement. Rien n'est listé.",
-    ar: "NFFP SYSTEMS كوليكتيف مستقل ديال الصوت والهاردوير والقطع اللي كتتلبس فالرباط–سلا. 50 Node غير. ما كاين والو معلن."
+    fr: "NFFP SYSTEMS est un collectif indépendant de son, de hardware et d'artefacts à Rabat–Salé. 50 Nodes seulement. Rien n'est listé.",
+    ar: "NFFP SYSTEMS كوليكتيف مستقل ديال الصوت والهاردوير والقطع الفنية فالرباط–سلا. 50 Node غير. ما كاين والو معلن."
   };
   var metaDesc = document.querySelector('meta[name="description"]');
   var origDesc = metaDesc && metaDesc.getAttribute("content");
