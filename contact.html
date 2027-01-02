@@ -99,7 +99,7 @@ h1{font-size:clamp(40px,11vw,84px);line-height:1;letter-spacing:-.05em;font-weig
 <button class="btn" type="button" id="copy" data-t="copy">Copy the message</button>
 <a class="btn go" href="https://ig.me/m/The_Bluecybin" rel="noopener" data-t="dm">Open Instagram DM</a>
 </div>
-<div class="mail"><span data-t="or">Or by email:</span><a class="ltr" id="mail" href="mailto:bluecybin@nffp-systems.xyz">bluecybin@nffp-systems.xyz</a><button type="button" id="cmail" data-t="cmail">Copy address</button></div>
+<div class="mail"><span data-t="or">Or by email:</span><a class="ltr" id="mail" href="mailto:bluecybin@nffp-systems.xyz">WRITE TO BLUECYBIN</a><button type="button" id="cmail" data-t="cmail">Copy address</button></div>
 <p id="said" role="status" aria-live="polite"></p>
 </div></div></section>
 
@@ -158,12 +158,12 @@ const draw=()=>{
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
- $('msg').textContent=t.m[r];const a=mails[r]+'@nffp-systems.xyz';$('mail').textContent=a;$('mail').href='mailto:'+a;$('said').textContent='';
+ $('msg').textContent=t.m[r];const a=mails[r]+'@nffp-systems.xyz';$('mail').textContent='WRITE TO '+mails[r].toUpperCase();$('mail').href='mailto:'+a;$('said').textContent='';
 };
 const copy=async x=>{try{await navigator.clipboard.writeText(x);$('said').textContent=T[l].copied}catch{$('said').textContent=T[l].fail}};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem('lang',l)}catch{}draw()});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{r=b.dataset.r;draw()});
-$('copy').onclick=()=>copy($('msg').textContent);$('cmail').onclick=()=>copy($('mail').textContent);
+$('copy').onclick=()=>copy($('msg').textContent);$('cmail').onclick=()=>copy($('mail').href.slice(7));
 let k;try{k=localStorage.getItem('lang')}catch{}
 const n=(navigator.language||'').slice(0,2);l=T[k]?k:n==='fr'?'fr':n==='ar'?'ary':'en';draw();
 }
