@@ -3,6 +3,8 @@
    Darija is written in Arabic script. Brand terms (Node, Signal, Clearance, Drop 001) stay in Latin. */
 (function () {
   var D = {
+    "CLEARANCE CLOSED": ["CLEARANCE FERMÉE", "Clearance تسدات"],
+    "OBSERVE THE SIGNAL": ["OBSERVER LE SIGNAL", "شوف Signal"],
     "WRITE TO ARTIFACTS": ["ÉCRIRE À ARTIFACTS", "كتب لـ ARTIFACTS"],
     "Write to Signal": ["Écrire à Signal", "كتب لـ Signal"],
     "Write to Bookings": ["Écrire à Bookings", "كتب لـ Bookings"],

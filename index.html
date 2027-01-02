@@ -64,14 +64,14 @@ h2{font-size:clamp(30px,5.6vw,68px)}
 nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:linear-gradient(to bottom,rgba(8,8,10,.92),rgba(8,8,10,0));backdrop-filter:blur(3px)}
 .mark{display:flex;align-items:center;gap:10px;font-size:12px}
 .mark img{width:30px;height:30px}
-.links{display:flex;gap:26px;font-size:11px}
+.links{display:flex;gap:20px;font-size:11px;white-space:nowrap}
 .links a{color:var(--gray);transition:color .2s}
 .links a:hover{color:var(--white)}
 .cta{border:1px solid var(--chrome);padding:10px 16px;font-size:11px;color:var(--white);position:relative;transition:background .25s,color .25s}
 .cta:hover{background:var(--chrome);color:var(--void)}
 .cta.ghost{border-color:var(--deep);color:var(--chrome)}
 .menu{display:none;background:none;border:1px solid var(--deep);color:var(--chrome);padding:8px 12px;font-size:11px;cursor:pointer}
-@media (max-width:900px){
+@media (max-width:1480px){
   .links{position:fixed;inset:56px 0 auto 0;flex-direction:column;gap:0;background:rgba(8,8,10,.97);border-bottom:1px solid var(--deep);transform:translateY(-130%);transition:transform .35s}
   .links.open{transform:none}
   .links a{padding:18px var(--pad);border-top:1px solid var(--line);font-size:13px}
@@ -222,7 +222,8 @@ footer{border-top:1px solid var(--deep);padding:44px var(--pad) 60px;display:gri
 html[data-lang="ar"] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
 html[data-lang="ar"] *{letter-spacing:0!important;text-transform:none!important}
 html[data-lang="ar"] .mono,html[data-lang="ar"] .chrome{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
-@media (max-width:860px){.langs{margin-left:auto}}
+@media (max-width:1480px){.langs{margin-left:auto;margin-right:10px}}
+.mark,nav .cta{white-space:nowrap}
 </style>
 </head>
 <body>
